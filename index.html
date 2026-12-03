@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fluppi Birds</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐥</text></svg>">
+<style>
+:root{--bg:#f3e9dc;--ink:#2b2a3a;--muted:#6d6a7c;--btn:#ff7a59;--btn-ink:#2b2a3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17172a;--ink:#f3e9dc;--muted:#a9a6bd;--btn:#ff8f70;--btn-ink:#17172a}}
+:root[data-theme="dark"]{--bg:#17172a;--ink:#f3e9dc;--muted:#a9a6bd;--btn:#ff8f70;--btn-ink:#17172a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+h1{margin:0;font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;letter-spacing:.5px}
+p{margin:0;color:var(--muted);font-size:.95rem}
+#wrap{position:relative;width:min(100%,420px);aspect-ratio:2/3;max-height:calc(100% - 90px);border-radius:22px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+canvas{width:100%;height:100%;display:block;cursor:pointer}
+#panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;background:rgba(20,18,40,.45)}
+#panel.hide{display:none}
+#panel h2{margin:0;font-size:2rem}
+#panel .s{font-size:1.1rem}
+button{font:inherit;font-weight:700;font-size:1.1rem;padding:10px 26px;border:0;border-radius:999px;background:var(--btn);color:var(--btn-ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<h1>Fluppi Birds</h1>
+<div id="wrap">
+  <canvas id="c" width="400" height="600" aria-label="Гра Fluppi Birds"></canvas>
+  <div id="panel">
+    <h2 id="ph">Fluppi Birds</h2>
+    <div class="s" id="ps">Торкніться, клікніть або натисніть пробіл, щоб злетіти</div>
+    <button id="go">Грати</button>
+  </div>
+</div>
+<p>Пролітайте між крижаними сталактитами</p>
+<script>
+(function(){
+var cv=document.getElementById('c'),ctx=cv.getContext('2d'),W=400,H=600;
+var panel=document.getElementById('panel'),ph=document.getElementById('ph'),ps=document.getElementById('ps'),go=document.getElementById('go');
+var GROUND=520,GAP=160,SPEED=1.7,GRAV=0.19,JUMP=-5.8,MAXFALL=4.5;
+var best=0;
+try{best=parseInt(localStorage.getItem('fluppi-best'),10)||0}catch(e){}
+var state='ready',bird,pipes,score,frame,clouds=[],hills=[],shake=0,parts=[];
+for(var i=0;i<5;i++)clouds.push({x:Math.random()*W,y:40+Math.random()*200,s:.6+Math.random()*.8});
+
+function reset(){
+  bird={x:110,y:260,vy:0,rot:0,flap:0};
+  pipes=[];score=0;frame=0;parts=[];
+}
+function addPipe(x){
+  var top=70+Math.random()*(GROUND-GAP-140);
+  pipes.push({x:x,top:top,passed:false});
+}
+function start(){
+  reset();addPipe(W+40);addPipe(W+40+210);
+  state='play';panel.classList.add('hide');bird.vy=JUMP;
+}
+function flap(){
+  if(state==='play'){bird.vy=JUMP;bird.flap=8;for(var i=0;i<4;i++)parts.push({x:bird.x-10,y:bird.y+8,vx:-1-Math.random()*1.5,vy:Math.random()-.2,l:18})}
+  else if(state==='ready')start();
+}
+function die(){
+  if(state!=='play')return;
+  state='dead';shake=10;
+  if(score>best){best=score;try{localStorage.setItem('fluppi-best',String(best))}catch(e){}}
+  setTimeout(function(){
+    ph.textContent='Падіння!';
+    ps.textContent='Рахунок: '+score+' · Рекорд: '+best;
+    go.textContent='Ще раз';
+    panel.classList.remove('hide');go.focus();
+  },650);
+}
+go.addEventListener('click',function(e){e.stopPropagation();start()});
+cv.addEventListener('pointerdown',function(e){e.preventDefault();flap()});
+window.addEventListener('keydown',function(e){
+  if(e.code==='Space'||e.code==='ArrowUp'){
+    if(document.activeElement===go)return;
+    e.preventDefault();
+    if(state==='dead'&&!panel.classList.contains('hide'))start();else flap();
+  }
+});
+
+function update(){
+  frame++;
+  clouds.forEach(function(c){c.x-=.2*c.s;if(c.x<-80)c.x=W+80});
+  parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.l--});
+  parts=parts.filter(function(p){return p.l>0});
+  if(state==='ready'){bird.y=260+Math.sin(frame/12)*8;bird.flap=Math.max(0,bird.flap-1);return}
+  if(bird.flap>0)bird.flap--;
+  bird.vy=Math.min(bird.vy+GRAV,MAXFALL);bird.y+=bird.vy;
+  bird.rot=Math.max(-.4,Math.min(.9,bird.vy/8));
+  if(state==='dead'){if(bird.y>GROUND-14){bird.y=GROUND-14;bird.vy=0}return}
+  pipes.forEach(function(p){p.x-=SPEED});
+  if(pipes.length&&pipes[0].x<-70)pipes.shift();
+  if(pipes[pipes.length-1].x<W-210)addPipe(W+10);
+  pipes.forEach(function(p){
+    if(!p.passed&&p.x+26<bird.x){p.passed=true;score++}
+    var r=13,bx=bird.x,by=bird.y;
+    if(bx+r>p.x&&bx-r<p.x+52){
+      if(by-r<p.top||by+r>p.top+GAP)die();
+    }
+  });
+  if(bird.y>GROUND-14){bird.y=GROUND-14;die()}
+  if(bird.y<-20){bird.y=-20;bird.vy=0}
+}
+
+function sky(){
+  var g=ctx.createLinearGradient(0,0,0,GROUND);
+  g.addColorStop(0,'#3b3a72');g.addColorStop(.55,'#d9708c');g.addColorStop(1,'#ffc58a');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#ffe9c2';ctx.beginPath();ctx.arc(290,380,44,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.55)';
+  clouds.forEach(function(c){
+    ctx.beginPath();
+    ctx.ellipse(c.x,c.y,38*c.s,12*c.s,0,0,7);
+    ctx.ellipse(c.x+18*c.s,c.y-8*c.s,24*c.s,12*c.s,0,0,7);
+    ctx.fill();
+  });
+  ctx.fillStyle='#5a3f7a';
+  ctx.beginPath();ctx.moveTo(0,GROUND);
+  for(var x=0;x<=W;x+=20){ctx.lineTo(x,GROUND-50-Math.sin(x/53)*22-Math.sin(x/21)*6)}
+  ctx.lineTo(W,GROUND);ctx.fill();
+}
+
+function icicle(x,top,flip){
+  /* a crystal column: body + pointed tip toward the gap */
+  var w=52,tip=34;
+  ctx.save();
+  var g=ctx.createLinearGradient(x,0,x+w,0);
+  g.addColorStop(0,'#9fe3f0');g.addColorStop(.5,'#e9fbff');g.addColorStop(1,'#6cc1d8');
+  ctx.fillStyle=g;
+  ctx.beginPath();
+  if(!flip){ctx.moveTo(x,-2);ctx.lineTo(x+w,-2);ctx.lineTo(x+w,top-tip);ctx.lineTo(x+w/2,top);ctx.lineTo(x,top-tip)}
+  else{var y=top;ctx.moveTo(x,GROUND);ctx.lineTo(x+w,GROUND);ctx.lineTo(x+w,y+tip);ctx.lineTo(x+w/2,y);ctx.lineTo(x,y+tip)}
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(43,42,58,.55)';ctx.lineWidth=2;ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.7)';ctx.beginPath();
+  if(!flip){ctx.moveTo(x+12,6);ctx.lineTo(x+12,top-50)}else{ctx.moveTo(x+12,top+50);ctx.lineTo(x+12,GROUND-6)}
+  ctx.stroke();
+  ctx.restore();
+}
+
+function fluppi(){
+  ctx.save();
+  ctx.translate(bird.x,bird.y);ctx.rotate(bird.rot);
+  /* tail tuft */
+  ctx.fillStyle='#ffb347';
+  ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-24,-6);ctx.lineTo(-20,2);ctx.lineTo(-25,9);ctx.lineTo(-12,6);ctx.fill();
+  /* fluffy body */
+  ctx.fillStyle='#ffd45e';
+  ctx.beginPath();
+  for(var a=0;a<Math.PI*2;a+=.2){
+    var r=15+Math.sin(a*8)*1.6;
+    var px=Math.cos(a)*r*1.05,py=Math.sin(a)*r;
+    a===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+  }
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#2b2a3a';ctx.lineWidth=2;ctx.stroke();
+  /* head tuft */
+  ctx.fillStyle='#ff7a59';
+  ctx.beginPath();ctx.moveTo(-2,-14);ctx.lineTo(0,-24);ctx.lineTo(4,-15);ctx.lineTo(9,-22);ctx.lineTo(9,-12);ctx.fill();
+  /* wing */
+  var wy=bird.flap>0?-7:3;
+  ctx.fillStyle='#ffa23a';
+  ctx.beginPath();ctx.ellipse(-4,wy+3,9,6,bird.flap>0?-.7:.4,0,7);ctx.fill();ctx.stroke();
+  /* eye */
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(7,-4,5,0,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#2b2a3a';ctx.beginPath();ctx.arc(8.5,-4,2.2,0,7);ctx.fill();
+  /* beak */
+  ctx.fillStyle='#ff7a59';
+  ctx.beginPath();ctx.moveTo(13,0);ctx.lineTo(23,3);ctx.lineTo(13,7);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.restore();
+}
+
+function draw(){
+  ctx.save();
+  if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85;if(shake<.5)shake=0}
+  sky();
+  pipes.forEach(function(p){icicle(p.x,p.top,false);icicle(p.x,p.top+GAP,true)});
+  /* ground */
+  ctx.fillStyle='#2b2a3a';ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.fillStyle='#8fd694';ctx.fillRect(0,GROUND,W,10);
+  ctx.fillStyle='#4f9a6b';
+  var off=(frame*SPEED)%24;
+  for(var x=-off;x<W;x+=24)ctx.fillRect(x,GROUND+10,12,6);
+  parts.forEach(function(p){ctx.fillStyle='rgba(255,236,170,'+(p.l/18)+')';ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill()});
+  fluppi();
+  if(state!=='ready'){
+    ctx.font='800 56px "Baloo 2","Trebuchet MS",sans-serif';ctx.textAlign='center';
+    ctx.lineWidth=7;ctx.strokeStyle='#2b2a3a';ctx.strokeText(score,W/2,90);
+    ctx.fillStyle='#fff';ctx.fillText(score,W/2,90);
+  }
+  ctx.restore();
+}
+
+reset();
+function loop(){update();draw();requestAnimationFrame(loop)}
+loop();
+})();
+</script>
+</body>
+</html>
