@@ -149,6 +149,36 @@
             box-shadow: 0 4px 0 #8a6800;
         }
 
+        .retro-btn.locked {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(0.7);
+            background: linear-gradient(180deg, #23273d 0%, #171a29 100%);
+            box-shadow: 0 3px 0 #0d0f1a;
+        }
+
+        .retro-btn.locked:hover,
+        .retro-btn.locked:active {
+            filter: grayscale(0.7);
+            transform: none;
+            box-shadow: 0 3px 0 #0d0f1a;
+        }
+
+        .retro-btn.completed {
+            border-color: #4cd96499;
+        }
+
+        .progress-badge {
+            display: inline-block;
+            font-size: 9px;
+            color: var(--accent-gold);
+            background: rgba(251, 208, 0, 0.1);
+            border: 1px solid rgba(251, 208, 0, 0.35);
+            border-radius: 999px;
+            padding: 6px 12px;
+            margin: 0 0 14px;
+        }
+
         /* Контейнер игрового поля */
         .canvas-wrapper {
             position: relative;
@@ -197,8 +227,8 @@
             background: linear-gradient(180deg, #1f243b 0%, #141729 100%);
             border: 3px solid var(--accent-gold);
             border-radius: 16px;
-            padding: 24px 28px;
-            max-width: 560px;
+            padding: 22px 24px;
+            max-width: 600px;
             width: 95%;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
         }
@@ -362,7 +392,8 @@
             <div class="overlay active" id="startOverlay">
                 <div class="overlay-card">
                     <h1 class="game-title">СУПЕР ВАСЯ</h1>
-                    <p class="overlay-subtitle">Классическое приключение Васи в 3 уникальных мирах:<br>Солнечная долина, Тёмное подземелье и Огненная крепость!</p>
+                    <p class="overlay-subtitle">Приключение Васи в 6 уникальных мирах:<br>проходи уровни по порядку, чтобы открыть следующие!</p>
+                    <div class="progress-badge" id="progressBadge">Открыто уровней: 1 / 6</div>
                     <div class="controls-grid">
                         <div><b>← → / A D</b> — Движение</div>
                         <div><b>Пробел / Z / W / ↑</b> — Прыжок</div>
@@ -370,11 +401,7 @@
                         <div><b>P / Esc / R</b> — Пауза / Рестарт</div>
                     </div>
                     <button class="retro-btn primary" id="btnStartGame">▶ НАЧАТЬ ИГРУ</button>
-                    <div class="level-buttons">
-                        <button class="retro-btn" data-select-level="0">1-1 Долина</button>
-                        <button class="retro-btn" data-select-level="1">1-2 Подземелье</button>
-                        <button class="retro-btn" data-select-level="2">1-3 Крепость</button>
-                    </div>
+                    <div class="level-buttons" id="startLevelButtons"></div>
                 </div>
             </div>
 
@@ -396,11 +423,7 @@
                         <button class="retro-btn green" id="btnResume">▶ ПРОДОЛЖИТЬ</button>
                         <button class="retro-btn" id="btnPauseRestart">↻ ЗАНОВО</button>
                     </div>
-                    <div class="level-buttons">
-                        <button class="retro-btn" data-select-level="0">1-1 Долина</button>
-                        <button class="retro-btn" data-select-level="1">1-2 Подземелье</button>
-                        <button class="retro-btn" data-select-level="2">1-3 Крепость</button>
-                    </div>
+                    <div class="level-buttons" id="pauseLevelButtons"></div>
                 </div>
             </div>
 
@@ -637,10 +660,23 @@
             }
         }
 
+        const LEVEL_META = [
+            { id: '1-1', shortName: 'Долина', name: 'Солнечная долина' },
+            { id: '1-2', shortName: 'Подземелье', name: 'Тёмное подземелье' },
+            { id: '1-3', shortName: 'Небо', name: 'Небесные вершины' },
+            { id: '2-1', shortName: 'Лёд', name: 'Ледяные пики' },
+            { id: '2-2', shortName: 'Ночь', name: 'Ночной лес' },
+            { id: '2-3', shortName: 'Крепость', name: 'Огненная крепость' }
+        ];
+        const TOTAL_LEVELS = LEVEL_META.length;
+
         function buildLevelData(index) {
             if (index === 0) return buildLevel1();
             if (index === 1) return buildLevel2();
-            return buildLevel3();
+            if (index === 2) return buildLevel3();
+            if (index === 3) return buildLevel4();
+            if (index === 4) return buildLevel5();
+            return buildLevel6();
         }
 
         // --- УРОВЕНЬ 1: СОЛНЕЧНАЯ ДОЛИНА ---
@@ -808,8 +844,197 @@
             };
         }
 
-        // --- УРОВЕНЬ 3: ОГНЕННАЯ КРЕПОСТЬ ---
+        // --- УРОВЕНЬ 3: НЕБЕСНЫЕ ВЕРШИНЫ ---
         function buildLevel3() {
+            const cols = 140;
+            const grid = createEmptyGrid(cols);
+
+            fillRect(grid, 0, 13, 23, 2, T.GROUND);
+            fillRect(grid, 30, 13, 23, 2, T.GROUND);
+            fillRect(grid, 61, 13, 22, 2, T.GROUND);
+            fillRect(grid, 86, 12, 3, 1, T.HARD);
+            fillRect(grid, 92, 13, 48, 2, T.GROUND);
+
+            grid[9][10] = T.Q_MUSH;
+            grid[9][12] = T.Q_COIN;
+            grid[9][13] = T.Q_COIN;
+            fillRect(grid, 16, 11, 3, 2, T.HARD);
+
+            fillRect(grid, 35, 9, 5, 1, T.BRICK);
+            grid[9][37] = T.Q_COIN;
+            addPipe(grid, 43, 11);
+
+            for (let c = 54; c <= 58; c++) grid[8][c] = T.COIN;
+
+            addStairs(grid, 64, 3, true);
+            fillRect(grid, 70, 9, 6, 1, T.BRICK);
+            grid[9][72] = T.Q_MUSH;
+            grid[9][74] = T.Q_COIN;
+            for (let c = 71; c <= 74; c++) grid[6][c] = T.COIN;
+
+            addPipe(grid, 98, 11);
+            fillRect(grid, 105, 9, 4, 1, T.BRICK);
+            grid[9][106] = T.Q_COIN;
+            grid[9][107] = T.Q_COIN;
+
+            addStairs(grid, 114, 6, true);
+            grid[12][125] = T.HARD;
+
+            const platforms = [
+                { x: 23.5 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 23 * TILE, maxX: 27 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 70, vy: 0 },
+                { x: 54 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 53 * TILE, maxX: 58 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 80, vy: 0 }
+            ];
+
+            const enemies = [
+                { type: 'goomba', x: 14 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 38 * TILE, y: 12 * TILE },
+                { type: 'koopa',  x: 48 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 75 * TILE, y: 12 * TILE },
+                { type: 'koopa',  x: 105 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 110 * TILE, y: 12 * TILE }
+            ];
+
+            return {
+                id: '1-3',
+                name: 'Небесные вершины',
+                theme: 'sky',
+                cols,
+                grid,
+                enemies,
+                platforms,
+                fireballs: [],
+                flagCol: 125,
+                castleCol: 130,
+                timeLimit: 320
+            };
+        }
+
+        // --- УРОВЕНЬ 4: ЛЕДЯНЫЕ ПИКИ ---
+        function buildLevel4() {
+            const cols = 145;
+            const grid = createEmptyGrid(cols);
+
+            fillRect(grid, 0, 13, 29, 2, T.GROUND);
+            fillRect(grid, 32, 13, 25, 2, T.GROUND);
+            fillRect(grid, 66, 13, 27, 2, T.GROUND);
+            fillRect(grid, 102, 13, 43, 2, T.GROUND);
+
+            grid[9][11] = T.Q_MUSH;
+            grid[9][12] = T.Q_COIN;
+            fillRect(grid, 18, 11, 2, 2, T.HARD);
+            for (let c = 29; c <= 31; c++) grid[9][c] = T.COIN;
+
+            addPipe(grid, 38, 11);
+            fillRect(grid, 43, 9, 4, 1, T.BRICK);
+            grid[9][44] = T.Q_COIN;
+            grid[9][45] = T.Q_COIN;
+            addPipe(grid, 50, 11);
+
+            addStairs(grid, 70, 3, true);
+            fillRect(grid, 73, 13, 2, 2, T.EMPTY);
+            addStairs(grid, 75, 3, false);
+
+            grid[9][83] = T.Q_MUSH;
+            fillRect(grid, 86, 9, 4, 1, T.BRICK);
+            grid[9][88] = T.Q_COIN;
+
+            fillRect(grid, 107, 11, 2, 2, T.HARD);
+            addStairs(grid, 118, 6, true);
+            grid[12][129] = T.HARD;
+
+            const platforms = [
+                { x: 58 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 57 * TILE, maxX: 63 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 85, vy: 0 },
+                { x: 94 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 93 * TILE, maxX: 99 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 90, vy: 0 }
+            ];
+
+            const enemies = [
+                { type: 'goomba', x: 23 * TILE, y: 12 * TILE },
+                { type: 'koopa',  x: 44 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 54 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 82 * TILE, y: 12 * TILE },
+                { type: 'koopa',  x: 90 * TILE, y: 12 * TILE },
+                { type: 'koopa',  x: 112 * TILE, y: 12 * TILE }
+            ];
+
+            return {
+                id: '2-1',
+                name: 'Ледяные пики',
+                theme: 'ice',
+                cols,
+                grid,
+                enemies,
+                platforms,
+                fireballs: [],
+                flagCol: 129,
+                castleCol: 134,
+                timeLimit: 330
+            };
+        }
+
+        // --- УРОВЕНЬ 5: НОЧНОЙ ЛЕС ---
+        function buildLevel5() {
+            const cols = 145;
+            const grid = createEmptyGrid(cols);
+
+            fillRect(grid, 0, 13, 31, 2, T.GROUND);
+            fillRect(grid, 34, 13, 29, 2, T.GROUND);
+            fillRect(grid, 72, 13, 27, 2, T.GROUND);
+            fillRect(grid, 102, 13, 43, 2, T.GROUND);
+
+            grid[9][9] = T.Q_MUSH;
+            grid[9][10] = T.Q_COIN;
+            addPipe(grid, 18, 11);
+            addPipe(grid, 26, 11);
+
+            fillRect(grid, 38, 9, 8, 1, T.BRICK);
+            grid[9][40] = T.Q_COIN;
+            grid[9][42] = T.Q_MUSH;
+            grid[9][44] = T.Q_COIN;
+            fillRect(grid, 40, 6, 4, 1, T.BRICK);
+            for (let c = 40; c <= 43; c++) grid[5][c] = T.COIN;
+
+            fillRect(grid, 76, 11, 2, 2, T.HARD);
+            addPipe(grid, 84, 11);
+            fillRect(grid, 92, 11, 2, 2, T.HARD);
+
+            grid[9][106] = T.Q_COIN;
+            grid[9][107] = T.Q_COIN;
+            addPipe(grid, 111, 11);
+            addStairs(grid, 118, 6, true);
+            grid[12][129] = T.HARD;
+
+            const platforms = [
+                { x: 64 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 63 * TILE, maxX: 69 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 90, vy: 0 }
+            ];
+
+            const enemies = [
+                { type: 'goomba', x: 14 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 22 * TILE, y: 12 * TILE },
+                { type: 'koopa',  x: 41 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 52 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 58 * TILE, y: 12 * TILE },
+                { type: 'koopa',  x: 80 * TILE, y: 12 * TILE },
+                { type: 'goomba', x: 89 * TILE, y: 12 * TILE },
+                { type: 'koopa',  x: 108 * TILE, y: 12 * TILE }
+            ];
+
+            return {
+                id: '2-2',
+                name: 'Ночной лес',
+                theme: 'night',
+                cols,
+                grid,
+                enemies,
+                platforms,
+                fireballs: [],
+                flagCol: 129,
+                castleCol: 134,
+                timeLimit: 340
+            };
+        }
+
+        // --- УРОВЕНЬ 6: ОГНЕННАЯ КРЕПОСТЬ ---
+        function buildLevel6() {
             const cols = 145;
             const grid = createEmptyGrid(cols);
 
@@ -891,7 +1116,7 @@
             ];
 
             return {
-                id: '1-3',
+                id: '2-3',
                 name: 'Огненная крепость',
                 theme: 'castle',
                 cols,
@@ -1064,7 +1289,81 @@
             updateHUD();
         }
 
+        const UNLOCK_STORAGE_KEY = 'super_vasya_unlocked_level';
+
+        function loadUnlockedProgress() {
+            try {
+                const raw = localStorage.getItem(UNLOCK_STORAGE_KEY);
+                const parsed = parseInt(raw, 10);
+                if (!Number.isNaN(parsed) && parsed >= 0) {
+                    return Math.min(TOTAL_LEVELS, parsed);
+                }
+            } catch (e) {}
+            return 0;
+        }
+
+        function saveUnlockedProgress(val) {
+            try {
+                localStorage.setItem(UNLOCK_STORAGE_KEY, String(val));
+            } catch (e) {}
+        }
+
+        let unlockedProgress = loadUnlockedProgress();
+
+        function unlockAfterClear(clearedIdx) {
+            const nextProgress = Math.min(TOTAL_LEVELS, clearedIdx + 1);
+            if (nextProgress > unlockedProgress) {
+                unlockedProgress = nextProgress;
+                saveUnlockedProgress(unlockedProgress);
+                renderLevelButtons();
+            }
+        }
+
+        function renderLevelButtons() {
+            const unlockedCount = Math.min(TOTAL_LEVELS, unlockedProgress + 1);
+            const badge = document.getElementById('progressBadge');
+            if (badge) {
+                badge.textContent = unlockedProgress >= TOTAL_LEVELS
+                    ? `Все ${TOTAL_LEVELS} уровней пройдены! ★`
+                    : `Открыто уровней: ${unlockedCount} / ${TOTAL_LEVELS}`;
+            }
+
+            ['startLevelButtons', 'pauseLevelButtons'].forEach((containerId) => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                const isPause = containerId === 'pauseLevelButtons';
+                container.textContent = '';
+
+                LEVEL_META.forEach((meta, idx) => {
+                    const isUnlocked = idx <= unlockedProgress;
+                    const isCompleted = idx < unlockedProgress;
+                    const btn = document.createElement('button');
+                    btn.className = 'retro-btn' + (isUnlocked ? (isCompleted ? ' completed' : '') : ' locked');
+                    btn.disabled = !isUnlocked;
+
+                    if (isUnlocked) {
+                        btn.textContent = (isCompleted ? '✓ ' : '') + `${meta.id} ${meta.shortName}`;
+                        btn.title = meta.name;
+                        btn.addEventListener('click', () => {
+                            if (idx > unlockedProgress) return;
+                            if (isPause && game.state === 'paused') {
+                                sfx.init();
+                                startLevelWithTransition(idx, player.isBig);
+                            } else {
+                                startNewGame(idx);
+                            }
+                        });
+                    } else {
+                        btn.textContent = `🔒 ${meta.id} ${meta.shortName}`;
+                        btn.title = 'Пройдите предыдущий уровень, чтобы открыть этот';
+                    }
+                    container.appendChild(btn);
+                });
+            });
+        }
+
         function startLevelWithTransition(index, keepBig = false) {
+            if (index < 0 || index >= TOTAL_LEVELS || index > unlockedProgress) return;
             loadLevel(index, keepBig);
             game.state = 'transition';
             game.stateTimer = 1.8;
@@ -1075,6 +1374,9 @@
         }
 
         function startNewGame(startLevelIdx = 0) {
+            if (startLevelIdx < 0 || startLevelIdx >= TOTAL_LEVELS || startLevelIdx > unlockedProgress) {
+                return;
+            }
             sfx.init();
             game.score = 0;
             game.coins = 0;
@@ -1356,6 +1658,7 @@
         function triggerLevelClear() {
             game.state = 'levelClear';
             game.stateTimer = 2.6;
+            unlockAfterClear(game.levelIndex);
             const heightRatio = Math.max(0, Math.min(1, (12 * TILE - player.y) / (9 * TILE)));
             const bonus = Math.round((500 + heightRatio * 4500) / 100) * 100;
             addScore(bonus, player.x, player.y, `+${bonus}`);
@@ -1595,7 +1898,7 @@
 
                 game.stateTimer -= dt;
                 if (game.stateTimer <= 0) {
-                    if (game.levelIndex < 2) {
+                    if (game.levelIndex < TOTAL_LEVELS - 1) {
                         startLevelWithTransition(game.levelIndex + 1, player.isBig);
                     } else {
                         game.state = 'victory';
@@ -1642,19 +1945,29 @@
         // =========================================================================
         function drawBackground() {
             const theme = game.level ? game.level.theme : 'overworld';
-            if (theme === 'overworld') {
+            if (theme === 'overworld' || theme === 'sky') {
                 const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
-                sky.addColorStop(0, '#4d9be6');
-                sky.addColorStop(1, '#9cd4ff');
+                sky.addColorStop(0, theme === 'sky' ? '#1d4ed8' : '#3b82f6');
+                sky.addColorStop(1, theme === 'sky' ? '#bae6fd' : '#a5d8ff');
                 ctx.fillStyle = sky;
                 ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
-                // Облака и холмы с параллаксом
+                // Солнце
+                ctx.fillStyle = 'rgba(253, 224, 71, 0.9)';
+                ctx.beginPath();
+                ctx.arc(VIEW_W - 95, 72, 30, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'rgba(253, 224, 71, 0.22)';
+                ctx.beginPath();
+                ctx.arc(VIEW_W - 95, 72, 44, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Облака с параллаксом
                 const cloudOffset = game.cameraX * 0.25;
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
                 for (let i = 0; i < 12; i++) {
                     const cx = ((i * 260 - cloudOffset) % (VIEW_W + 300) + (VIEW_W + 300)) % (VIEW_W + 300) - 120;
-                    const cy = 54 + (i % 3) * 38;
+                    const cy = 54 + (i % 3) * 40;
                     ctx.beginPath();
                     ctx.arc(cx, cy, 20, 0, Math.PI * 2);
                     ctx.arc(cx + 20, cy - 8, 24, 0, Math.PI * 2);
@@ -1662,23 +1975,146 @@
                     ctx.fill();
                 }
 
-                const hillOffset = game.cameraX * 0.45;
-                ctx.fillStyle = '#38a148';
+                if (theme === 'overworld') {
+                    const hillOffset = game.cameraX * 0.45;
+                    for (let i = 0; i < 10; i++) {
+                        const hx = ((i * 340 - hillOffset) % (VIEW_W + 400) + (VIEW_W + 400)) % (VIEW_W + 400) - 160;
+                        ctx.fillStyle = '#2f8f3e';
+                        ctx.beginPath();
+                        ctx.arc(hx + 70, 13 * TILE, 82, Math.PI, 0);
+                        ctx.fill();
+                        ctx.fillStyle = '#3eb550';
+                        ctx.beginPath();
+                        ctx.arc(hx + 70, 13 * TILE, 64, Math.PI, 0);
+                        ctx.fill();
+                    }
+                } else {
+                    // Далёкие облачные хребты внизу для Небесных вершин
+                    const mistOffset = game.cameraX * 0.35;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                    for (let i = 0; i < 14; i++) {
+                        const mx = ((i * 180 - mistOffset) % (VIEW_W + 240) + (VIEW_W + 240)) % (VIEW_W + 240) - 100;
+                        ctx.beginPath();
+                        ctx.arc(mx, VIEW_H - 10, 56, Math.PI, 0);
+                        ctx.fill();
+                    }
+                }
+            } else if (theme === 'ice') {
+                const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+                sky.addColorStop(0, '#0f294a');
+                sky.addColorStop(0.6, '#38bdf8');
+                sky.addColorStop(1, '#e0f2fe');
+                ctx.fillStyle = sky;
+                ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+                // Заснеженные горы
+                const mOffset = game.cameraX * 0.3;
                 for (let i = 0; i < 10; i++) {
-                    const hx = ((i * 340 - hillOffset) % (VIEW_W + 400) + (VIEW_W + 400)) % (VIEW_W + 400) - 160;
+                    const mx = ((i * 260 - mOffset) % (VIEW_W + 320) + (VIEW_W + 320)) % (VIEW_W + 320) - 140;
+                    ctx.fillStyle = '#3b82f6';
                     ctx.beginPath();
-                    ctx.arc(hx + 70, 13 * TILE, 75, Math.PI, 0);
+                    ctx.moveTo(mx, 13 * TILE);
+                    ctx.lineTo(mx + 95, 190);
+                    ctx.lineTo(mx + 190, 13 * TILE);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.fillStyle = '#f0f9ff';
+                    ctx.beginPath();
+                    ctx.moveTo(mx + 95, 190);
+                    ctx.lineTo(mx + 62, 265);
+                    ctx.lineTo(mx + 95, 252);
+                    ctx.lineTo(mx + 128, 265);
+                    ctx.closePath();
                     ctx.fill();
                 }
-            } else if (theme === 'underground') {
-                ctx.fillStyle = '#0c1020';
+
+                // Снежинки
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                for (let i = 0; i < 28; i++) {
+                    const sx = (i * 73 + game.animTime * 22 + Math.sin(game.animTime + i) * 14) % VIEW_W;
+                    const sy = (i * 59 + game.animTime * 48) % VIEW_H;
+                    ctx.fillRect(sx, sy, 3, 3);
+                }
+            } else if (theme === 'night') {
+                const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+                sky.addColorStop(0, '#070b1e');
+                sky.addColorStop(1, '#1b254b');
+                ctx.fillStyle = sky;
                 ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+                // Звёзды и луна
+                for (let i = 0; i < 36; i++) {
+                    const sx = (i * 113 + 37) % VIEW_W;
+                    const sy = (i * 67 + 19) % 240;
+                    const alpha = 0.4 + 0.5 * Math.abs(Math.sin(game.animTime * 2 + i));
+                    ctx.fillStyle = `rgba(255, 255, 224, ${alpha.toFixed(2)})`;
+                    ctx.fillRect(sx, sy, 2, 2);
+                }
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(VIEW_W - 105, 75, 24, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#0c1330';
+                ctx.beginPath();
+                ctx.arc(VIEW_W - 95, 69, 21, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Силуэты ёлок и светлячки
+                const tOffset = game.cameraX * 0.4;
+                ctx.fillStyle = '#0f2430';
+                for (let i = 0; i < 16; i++) {
+                    const tx = ((i * 150 - tOffset) % (VIEW_W + 200) + (VIEW_W + 200)) % (VIEW_W + 200) - 80;
+                    ctx.beginPath();
+                    ctx.moveTo(tx, 13 * TILE);
+                    ctx.lineTo(tx + 35, 260 + (i % 3) * 20);
+                    ctx.lineTo(tx + 70, 13 * TILE);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.fillStyle = 'rgba(163, 230, 53, 0.85)';
+                for (let i = 0; i < 14; i++) {
+                    const fx = ((i * 130 - game.cameraX * 0.6 + Math.sin(game.animTime * 2 + i) * 20) % VIEW_W + VIEW_W) % VIEW_W;
+                    const fy = 260 + (i % 4) * 34 + Math.cos(game.animTime * 3 + i) * 10;
+                    ctx.fillRect(fx, fy, 3, 3);
+                }
+            } else if (theme === 'underground') {
+                const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+                grad.addColorStop(0, '#090d1a');
+                grad.addColorStop(1, '#121933');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+                // Фоновые каменные колонны пещеры
+                const cOffset = game.cameraX * 0.3;
+                ctx.fillStyle = 'rgba(30, 41, 82, 0.35)';
+                for (let i = 0; i < 12; i++) {
+                    const cx = ((i * 220 - cOffset) % (VIEW_W + 240) + (VIEW_W + 240)) % (VIEW_W + 240) - 80;
+                    ctx.fillRect(cx, 64, 34, VIEW_H - 128);
+                }
             } else {
                 const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
                 grad.addColorStop(0, '#16090c');
-                grad.addColorStop(1, '#331012');
+                grad.addColorStop(1, '#3b1114');
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+                // Факелы крепости на фоне
+                const tOffset = game.cameraX * 0.5;
+                for (let i = 0; i < 10; i++) {
+                    const tx = ((i * 240 - tOffset) % (VIEW_W + 260) + (VIEW_W + 260)) % (VIEW_W + 260) - 60;
+                    ctx.fillStyle = '#4b5563';
+                    ctx.fillRect(tx, 210, 6, 22);
+                    const flicker = Math.sin(game.animTime * 14 + i) * 2;
+                    ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
+                    ctx.beginPath();
+                    ctx.arc(tx + 3, 204, 18 + flicker, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath();
+                    ctx.arc(tx + 3, 204, 6 + flicker * 0.4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
             }
         }
 
@@ -1705,16 +2141,40 @@
                     const y = r * TILE + getBumpOffset(c, r);
 
                     if (tile === T.GROUND) {
-                        if (theme === 'overworld') {
+                        if (theme === 'overworld' || theme === 'sky') {
                             ctx.fillStyle = '#8b4513';
                             ctx.fillRect(x, y, TILE, TILE);
                             if (r === 13) {
-                                ctx.fillStyle = '#43b047';
+                                ctx.fillStyle = theme === 'sky' ? '#10b981' : '#43b047';
                                 ctx.fillRect(x, y, TILE, 8);
-                                ctx.fillStyle = '#2d8a31';
+                                ctx.fillStyle = theme === 'sky' ? '#059669' : '#2d8a31';
                                 ctx.fillRect(x, y + 6, TILE, 3);
                             }
                             ctx.strokeStyle = '#5a2b09';
+                            ctx.lineWidth = 1;
+                            ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, TILE - 1);
+                        } else if (theme === 'ice') {
+                            ctx.fillStyle = '#0369a1';
+                            ctx.fillRect(x, y, TILE, TILE);
+                            if (r === 13) {
+                                ctx.fillStyle = '#f0f9ff';
+                                ctx.fillRect(x, y, TILE, 8);
+                                ctx.fillStyle = '#7dd3fc';
+                                ctx.fillRect(x, y + 6, TILE, 4);
+                            }
+                            ctx.strokeStyle = '#0c4a6e';
+                            ctx.lineWidth = 1;
+                            ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, TILE - 1);
+                        } else if (theme === 'night') {
+                            ctx.fillStyle = '#3f2e21';
+                            ctx.fillRect(x, y, TILE, TILE);
+                            if (r === 13) {
+                                ctx.fillStyle = '#0d9488';
+                                ctx.fillRect(x, y, TILE, 8);
+                                ctx.fillStyle = '#115e59';
+                                ctx.fillRect(x, y + 6, TILE, 3);
+                            }
+                            ctx.strokeStyle = '#1f1610';
                             ctx.lineWidth = 1;
                             ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, TILE - 1);
                         } else if (theme === 'underground') {
@@ -1729,9 +2189,17 @@
                             ctx.strokeRect(x + 0.5, y + 0.5, TILE - 1, TILE - 1);
                         }
                     } else if (tile === T.BRICK) {
-                        ctx.fillStyle = theme === 'underground' ? '#2563eb' : '#c84c0c';
+                        const brickMain = theme === 'underground' ? '#2563eb'
+                            : theme === 'ice' ? '#0284c7'
+                            : theme === 'night' ? '#475569'
+                            : '#c84c0c';
+                        const brickDark = theme === 'underground' ? '#1d4ed8'
+                            : theme === 'ice' ? '#0369a1'
+                            : theme === 'night' ? '#334155'
+                            : '#9c3605';
+                        ctx.fillStyle = brickMain;
                         ctx.fillRect(x, y, TILE, TILE);
-                        ctx.fillStyle = theme === 'underground' ? '#1d4ed8' : '#9c3605';
+                        ctx.fillStyle = brickDark;
                         ctx.fillRect(x, y + 14, TILE, 3);
                         ctx.fillRect(x + 15, y, 3, 14);
                         ctx.fillRect(x + 7, y + 17, 3, 15);
@@ -1757,12 +2225,15 @@
                         ctx.lineWidth = 2;
                         ctx.strokeRect(x + 1, y + 1, TILE - 2, TILE - 2);
                     } else if (tile === T.HARD) {
-                        ctx.fillStyle = theme === 'castle' ? '#52525b' : '#92400e';
+                        ctx.fillStyle = theme === 'castle' ? '#52525b'
+                            : theme === 'ice' ? '#38bdf8'
+                            : theme === 'night' ? '#334155'
+                            : '#92400e';
                         ctx.fillRect(x, y, TILE, TILE);
-                        ctx.strokeStyle = '#18181b';
+                        ctx.strokeStyle = theme === 'ice' ? '#0c4a6e' : '#18181b';
                         ctx.lineWidth = 1.5;
                         ctx.strokeRect(x + 1, y + 1, TILE - 2, TILE - 2);
-                        ctx.fillStyle = '#ffffff22';
+                        ctx.fillStyle = theme === 'ice' ? '#e0f2fe88' : '#ffffff22';
                         ctx.fillRect(x + 3, y + 3, TILE - 6, 4);
                     } else if (tile === T.PIPE_TL || tile === T.PIPE_TR || tile === T.PIPE_BL || tile === T.PIPE_BR) {
                         const isTop = tile === T.PIPE_TL || tile === T.PIPE_TR;
@@ -1947,43 +2418,93 @@
             if (player.invulnTimer > 0 && Math.floor(game.animTime * 18) % 2 === 0) return;
 
             ctx.save();
-            const px = player.x;
-            const py = player.y;
+            const px = Math.round(player.x);
+            const py = Math.round(player.y);
             const pw = player.w;
             const ph = player.h;
             const big = player.isBig;
+            const dir = player.facing;
 
-            // Ноги (с анимацией ходьбы)
-            const legShift = player.onGround ? Math.sin(player.walkFrame * 2.2) * 3 : 3;
-            ctx.fillStyle = '#78350f';
-            ctx.fillRect(px + 3 + legShift, py + ph - 6, 8, 6);
-            ctx.fillRect(px + pw - 11 - legShift, py + ph - 6, 8, 6);
+            // Тень под Васей, когда он на земле
+            if (player.onGround) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+                ctx.beginPath();
+                ctx.ellipse(px + pw / 2, py + ph + 1, pw * 0.48, 3, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
 
-            // Синий комбинезон
-            ctx.fillStyle = '#2563eb';
-            ctx.fillRect(px + 3, py + (big ? 22 : 14), pw - 6, big ? 18 : 11);
+            // Переворачиваем систему координат по горизонтали относительно центра Васи
+            ctx.translate(px + pw / 2, py);
+            ctx.scale(dir, 1);
 
-            // Красная рубашка
-            ctx.fillStyle = '#e52521';
-            ctx.fillRect(px + 2, py + (big ? 16 : 10), pw - 4, big ? 9 : 7);
+            const hw = pw / 2;
+            const running = player.onGround && Math.abs(player.vx) > 15;
+            const stride = !player.onGround ? 4 : running ? Math.sin(player.walkFrame * 2.3) * 4 : 0;
 
-            // Голова
-            ctx.fillStyle = '#fed7aa';
-            ctx.fillRect(px + 4, py + (big ? 5 : 3), pw - 8, big ? 13 : 10);
+            // Задняя рука
+            ctx.fillStyle = '#b91c1c';
+            ctx.fillRect(-hw + 1 - stride * 0.5, big ? 17 : 11, 5, big ? 10 : 7);
+            ctx.fillStyle = '#fde68a';
+            ctx.fillRect(-hw + 1 - stride * 0.5, big ? 25 : 16, 4, 4);
 
-            // Кепка Васи
-            ctx.fillStyle = '#e52521';
-            ctx.fillRect(px + 3, py, pw - 6, big ? 7 : 5);
-            const visorX = player.facing > 0 ? px + pw - 6 : px;
-            ctx.fillRect(visorX, py + (big ? 4 : 3), 6, 3);
-
-            // Глаз и усы
-            const eyeX = player.facing > 0 ? px + pw - 9 : px + 6;
-            ctx.fillStyle = '#111827';
-            ctx.fillRect(eyeX, py + (big ? 8 : 5), 3, 3);
-            const stacheX = player.facing > 0 ? px + pw - 11 : px + 5;
+            // Ноги и ботинки
+            ctx.fillStyle = '#1e3a8a';
+            ctx.fillRect(-7 - stride * 0.6, ph - (big ? 12 : 9), 6, big ? 7 : 5);
+            ctx.fillRect(1 + stride * 0.6, ph - (big ? 12 : 9), 6, big ? 7 : 5);
             ctx.fillStyle = '#451a03';
-            ctx.fillRect(stacheX, py + (big ? 13 : 9), 6, 2);
+            ctx.fillRect(-8 - stride * 0.6, ph - 5, 8, 5);
+            ctx.fillRect(1 + stride * 0.6, ph - 5, 8, 5);
+
+            // Синий комбинезон + лямки + золотые пуговицы
+            const bodyTop = big ? 16 : 10;
+            ctx.fillStyle = '#dc2626';
+            ctx.fillRect(-hw + 2, bodyTop, pw - 4, big ? 10 : 7);
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(-hw + 3, bodyTop + (big ? 6 : 4), pw - 6, big ? 14 : 9);
+            ctx.fillRect(-hw + 4, bodyTop + 1, 3, big ? 6 : 4);
+            ctx.fillRect(hw - 7, bodyTop + 1, 3, big ? 6 : 4);
+            ctx.fillStyle = '#facc15';
+            ctx.fillRect(-hw + 5, bodyTop + (big ? 7 : 4), 2, 2);
+            ctx.fillRect(hw - 6, bodyTop + (big ? 7 : 4), 2, 2);
+
+            // Передняя рука (поднята вверх в прыжке)
+            const armY = !player.onGround ? (big ? 10 : 6) : (big ? 18 : 11) + stride * 0.4;
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(-1 + stride * 0.4, armY, 6, big ? 9 : 6);
+            ctx.fillStyle = '#fde68a';
+            ctx.fillRect(0 + stride * 0.4, armY + (big ? 7 : 5), 5, 4);
+
+            // Голова, ухо, волосы, нос, глаз и усы
+            const headY = big ? 4 : 2;
+            const headH = big ? 13 : 10;
+            ctx.fillStyle = '#fed7aa';
+            ctx.fillRect(-hw + 4, headY, pw - 8, headH);
+            // Волосы сзади
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(-hw + 3, headY + 2, 4, headH - 3);
+            // Нос
+            ctx.fillStyle = '#fdba74';
+            ctx.fillRect(hw - 4, headY + (big ? 5 : 4), 4, big ? 4 : 3);
+            // Глаз (белок + зрачок)
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(2, headY + (big ? 3 : 2), 4, big ? 4 : 3);
+            ctx.fillStyle = '#111827';
+            ctx.fillRect(4, headY + (big ? 4 : 2), 2, big ? 3 : 3);
+            // Усы
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(1, headY + (big ? 9 : 7), 8, 2);
+            ctx.fillRect(3, headY + (big ? 8 : 6), 4, 1);
+
+            // Фирменная кепка Васи с эмблемой и козырьком
+            ctx.fillStyle = '#e52521';
+            ctx.fillRect(-hw + 3, 0, pw - 6, big ? 7 : 5);
+            ctx.fillStyle = '#b91c1c';
+            ctx.fillRect(-hw + 2, big ? 4 : 3, pw - 1, 3);
+            // Белая нашивка на кепке
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 1, 5, big ? 4 : 3);
+            ctx.fillStyle = '#e52521';
+            ctx.fillRect(2, 2, 1, big ? 2 : 1);
 
             ctx.restore();
         }
@@ -2055,17 +2576,7 @@
             btnSound.textContent = sfx.muted ? '🔇 БЕЗ ЗВУКА' : '🔊 ЗВУК';
         });
 
-        document.querySelectorAll('[data-select-level]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const idx = Number(btn.dataset.selectLevel) || 0;
-                if (game.state === 'paused') {
-                    sfx.init();
-                    startLevelWithTransition(idx, player.isBig);
-                } else {
-                    startNewGame(idx);
-                }
-            });
-        });
+        renderLevelButtons();
 
         function bindTouchButton(id, onDown, onUp) {
             const el = document.getElementById(id);
