@@ -36,8 +36,6 @@
     }
   ];
 
-  var activeFilter = 'all';
-
   function isSafeUrl(url) {
     if (typeof url !== 'string' || !url.trim()) return false;
     var trimmed = url.trim();
@@ -120,12 +118,8 @@
 
     grid.textContent = '';
 
-    var filtered = GAMES.filter(function (game) {
-      return activeFilter === 'all' || game.genre === activeFilter;
-    });
-
     var activeCount = 0;
-    filtered.forEach(function (game) {
+    GAMES.forEach(function (game) {
       if (isSafeUrl(game.url)) activeCount++;
       grid.appendChild(createGameCard(game));
     });
@@ -135,37 +129,9 @@
     }
   }
 
-  function bindControls() {
-    var filterBtns = document.querySelectorAll('.filter-btn');
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activeFilter = btn.getAttribute('data-filter') || 'all';
-        filterBtns.forEach(function (other) {
-          other.classList.toggle('is-active', other === btn);
-        });
-        render();
-      });
-    });
-
-    var randomBtn = document.getElementById('random-game-btn');
-    if (randomBtn) {
-      randomBtn.addEventListener('click', function () {
-        var playable = GAMES.filter(function (g) { return isSafeUrl(g.url); });
-        if (!playable.length) return;
-        var chosen = playable[Math.floor(Math.random() * playable.length)];
-        window.location.href = chosen.url;
-      });
-    }
-  }
-
-  function init() {
-    bindControls();
-    render();
-  }
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', render);
   } else {
-    init();
+    render();
   }
 })();

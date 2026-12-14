@@ -154,99 +154,6 @@ h1 {
   max-width: 600px;
 }
 
-.ticker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(15, 9, 36, 0.85);
-  border: 2px solid rgba(255, 204, 0, 0.45);
-  border-radius: 999px;
-  padding: 8px 16px;
-  max-width: 100%;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-}
-
-.ticker-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 10px var(--green);
-  flex-shrink: 0;
-  animation: pulseDot 1.6s ease-in-out infinite;
-}
-
-@keyframes pulseDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.25); opacity: 0.65; }
-}
-
-.ticker-text {
-  font-family: "Inter", sans-serif;
-  font-size: 0.8rem;
-  color: var(--ink);
-  line-height: 1.35;
-}
-
-.hub-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.filter-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.filter-btn,
-.random-btn {
-  font-family: "Press Start 2P", monospace;
-  font-size: 0.55rem;
-  padding: 10px 13px;
-  border: 3px solid var(--line);
-  cursor: pointer;
-  transition: transform 0.1s ease, background-color 0.14s ease, box-shadow 0.14s ease;
-}
-
-.filter-btn {
-  background: rgba(27, 17, 60, 0.9);
-  color: var(--muted);
-  box-shadow: 0 4px 0 var(--line);
-}
-
-.filter-btn:hover {
-  color: var(--ink);
-  transform: translateY(-2px);
-}
-
-.filter-btn.is-active {
-  background: var(--cyan);
-  color: #090517;
-  box-shadow: 0 4px 0 var(--line), 0 0 14px rgba(39, 225, 255, 0.35);
-}
-
-.random-btn {
-  background: linear-gradient(180deg, #ff5e99 0%, #e11d74 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 0 var(--line), 0 0 16px rgba(255, 77, 141, 0.35);
-}
-
-.random-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-}
-
-.random-btn:active,
-.filter-btn:active {
-  transform: translateY(2px);
-}
-
 .games-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -484,11 +391,5 @@ h1 {
 
   .games-grid {
     gap: 22px;
-  }
-
-  .filter-btn,
-  .random-btn {
-    font-size: 0.5rem;
-    padding: 9px 10px;
   }
 }
