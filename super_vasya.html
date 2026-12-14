@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Супер Вася — Классический Платформер</title>
+    <title>Супер Вася — Класичний Платформер</title>
     <!-- Пиксельный шрифт с поддержкой кириллицы -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -475,28 +475,28 @@
                     <span class="hud-value" id="hudScore">000000</span>
                 </div>
                 <div class="hud-item">
-                    <span class="hud-label">МОНЕТЫ</span>
+                    <span class="hud-label">МОНЕТИ</span>
                     <span class="hud-value gold" id="hudCoins">×00</span>
                 </div>
                 <div class="hud-item">
-                    <span class="hud-label">УРОВЕНЬ</span>
+                    <span class="hud-label">РІВЕНЬ</span>
                     <span class="hud-value" id="hudLevel">1-1</span>
                 </div>
                 <div class="hud-item">
-                    <span class="hud-label">ЖИЗНИ</span>
+                    <span class="hud-label">ЖИТТЯ</span>
                     <span class="hud-value red" id="hudLives">♥ 3</span>
                 </div>
                 <div class="hud-item">
-                    <span class="hud-label">ВРЕМЯ</span>
+                    <span class="hud-label">ЧАС</span>
                     <span class="hud-value" id="hudTime">300</span>
                 </div>
             </div>
             <div class="hud-actions">
-                <a class="retro-btn" href="index.html" style="text-decoration:none;" title="Вернуться в Arcade Hub">🏠 ХАБ</a>
-                <button class="retro-btn" id="btnWide" title="Открыть почти на весь экран (F)">⛶ ЭКРАН</button>
-                <button class="retro-btn" id="btnSound" title="Включить/выключить звук">🔊 ЗВУК</button>
+                <a class="retro-btn" href="index.html" style="text-decoration:none;" title="Повернутися до Arcade Hub">🏠 ХАБ</a>
+                <button class="retro-btn" id="btnWide" title="Відкрити майже на весь екран (F)">⛶ ЕКРАН</button>
+                <button class="retro-btn" id="btnSound" title="Увімкнути/вимкнути звук">🔊 ЗВУК</button>
                 <button class="retro-btn" id="btnPause" title="Пауза (P)">⏸ ПАУЗА</button>
-                <button class="retro-btn" id="btnRestart" title="Перезапустить уровень (R)">↻</button>
+                <button class="retro-btn" id="btnRestart" title="Перезапустити рівень (R)">↻</button>
             </div>
         </header>
 
@@ -508,15 +508,15 @@
             <div class="overlay active" id="startOverlay">
                 <div class="overlay-card">
                     <h1 class="game-title">СУПЕР ВАСЯ</h1>
-                    <p class="overlay-subtitle">Приключение Васи в 6 уникальных мирах:<br>проходи уровни по порядку, чтобы открыть следующие!</p>
-                    <div class="progress-badge" id="progressBadge">Открыто уровней: 1 / 6</div>
+                    <p class="overlay-subtitle">Пригода Васі у 6 унікальних світах:<br>проходь рівні по черзі, щоб відкрити наступні!</p>
+                    <div class="progress-badge" id="progressBadge">Відкрито рівнів: 1 / 6</div>
                     <div class="controls-grid">
-                        <div><b>← → / A D</b> — Движение</div>
-                        <div><b>Пробел / Z / W / ↑</b> — Прыжок</div>
-                        <div><b>Shift · E / X</b> — Бег · Огненный шар</div>
-                        <div><b>P / R / F</b> — Пауза / Рестарт / Экран</div>
+                        <div><b>← → / A D</b> — Рух</div>
+                        <div><b>Пробіл / Z / W / ↑</b> — Стрибок</div>
+                        <div><b>Shift · E / X</b> — Біг · Вогняна куля</div>
+                        <div><b>P / R / F</b> — Пауза / Рестарт / Екран</div>
                     </div>
-                    <button class="retro-btn primary" id="btnStartGame">▶ НАЧАТЬ ИГРУ</button>
+                    <button class="retro-btn primary" id="btnStartGame">▶ ПОЧАТИ ГРУ</button>
                     <div class="level-buttons" id="startLevelButtons"></div>
                 </div>
             </div>
@@ -524,8 +524,8 @@
             <!-- Экран перехода между уровнями -->
             <div class="overlay" id="transitionOverlay">
                 <div class="overlay-card">
-                    <h2 class="game-title" id="transWorld">МИР 1-1</h2>
-                    <p class="overlay-subtitle" id="transName">Солнечная долина</p>
+                    <h2 class="game-title" id="transWorld">СВІТ 1-1</h2>
+                    <p class="overlay-subtitle" id="transName">Сонячна долина</p>
                     <p class="overlay-subtitle" id="transLives" style="color: #ff6b6b; font-size: 14px; margin-bottom: 8px;">♥ × 3</p>
                     <div class="mechanic-banner" id="transMechanic"></div>
                 </div>
@@ -537,14 +537,14 @@
                     <div class="dialogue-row">
                         <canvas id="dialoguePortrait" width="84" height="84"></canvas>
                         <div class="dialogue-content">
-                            <h3 class="dialogue-speaker" id="dialogueSpeaker">ТРУБОПРОВОДЧИК МИША</h3>
-                            <div class="dialogue-role" id="dialogueRole">Друг Васи</div>
+                            <h3 class="dialogue-speaker" id="dialogueSpeaker">ТРУБОПРОВІДНИК МИША</h3>
+                            <div class="dialogue-role" id="dialogueRole">Найкращий друг Васі</div>
                             <p class="dialogue-text" id="dialogueText"></p>
                         </div>
                     </div>
                     <div class="dialogue-actions">
-                        <button class="retro-btn" id="btnDialogueSkip">ПРОПУСТИТЬ ⏭</button>
-                        <button class="retro-btn gold" id="btnDialogueNext">ДАЛЕЕ ▶</button>
+                        <button class="retro-btn" id="btnDialogueSkip">ПРОПУСТИТИ ⏭</button>
+                        <button class="retro-btn gold" id="btnDialogueNext">ДАЛІ ▶</button>
                     </div>
                 </div>
             </div>
@@ -553,9 +553,9 @@
             <div class="overlay" id="pauseOverlay">
                 <div class="overlay-card">
                     <h2 class="game-title">ПАУЗА</h2>
-                    <p class="overlay-subtitle">Игра приостановлена. Выберите действие:</p>
+                    <p class="overlay-subtitle">Гру призупинено. Оберіть дію:</p>
                     <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-                        <button class="retro-btn green" id="btnResume">▶ ПРОДОЛЖИТЬ</button>
+                        <button class="retro-btn green" id="btnResume">▶ ПРОДОВЖИТИ</button>
                         <button class="retro-btn" id="btnPauseRestart">↻ ЗАНОВО</button>
                     </div>
                     <div class="level-buttons" id="pauseLevelButtons"></div>
@@ -565,38 +565,38 @@
             <!-- Экран проигрыша -->
             <div class="overlay" id="gameOverOverlay">
                 <div class="overlay-card">
-                    <h2 class="game-title" style="color:#ff5252;">ИГРА ОКОНЧЕНА</h2>
-                    <p class="overlay-subtitle" id="gameOverScore">Вася устал! Итоговый счёт: 0</p>
-                    <button class="retro-btn primary" id="btnGameOverRetry">↻ ИГРАТЬ СНОВА</button>
+                    <h2 class="game-title" style="color:#ff5252;">ГРУ ЗАВЕРШЕНО</h2>
+                    <p class="overlay-subtitle" id="gameOverScore">Вася втомився! Підсумковий рахунок: 0</p>
+                    <button class="retro-btn primary" id="btnGameOverRetry">↻ ГРАТИ ЗНОВУ</button>
                 </div>
             </div>
 
             <!-- Экран победы -->
             <div class="overlay" id="victoryOverlay">
                 <div class="overlay-card">
-                    <h2 class="game-title">🎉 ПОБЕДА! 🎉</h2>
-                    <p class="overlay-subtitle">Поздравляем! Супер Вася прошёл все уровни и покорил Огненную крепость!</p>
+                    <h2 class="game-title">🎉 ПЕРЕМОГА! 🎉</h2>
+                    <p class="overlay-subtitle">Вітаємо! Супер Вася пройшов усі рівні та підкорив Вогняну фортецю!</p>
                     <p class="overlay-subtitle" id="victoryStats" style="color:#fbd000; font-size: 13px;"></p>
-                    <button class="retro-btn primary" id="btnVictoryReplay">▶ СЫГРАТЬ СНОВА</button>
+                    <button class="retro-btn primary" id="btnVictoryReplay">▶ ЗІГРАТИ ЗНОВУ</button>
                 </div>
             </div>
         </main>
 
         <!-- Сенсорные кнопки для мобильных устройств -->
-        <section class="touch-controls" aria-label="Сенсорное управление">
+        <section class="touch-controls" aria-label="Сенсорне керування">
             <div class="touch-group">
                 <button class="touch-btn" id="touchLeft">◀</button>
                 <button class="touch-btn" id="touchRight">▶</button>
             </div>
             <div class="touch-group">
-                <button class="touch-btn fire-btn" id="touchFire" title="Огненный шар">🔥</button>
-                <button class="touch-btn sprint-btn" id="touchSprint">БЕГ</button>
-                <button class="touch-btn jump-btn" id="touchJump">ПРЫЖОК</button>
+                <button class="touch-btn fire-btn" id="touchFire" title="Вогняна куля">🔥</button>
+                <button class="touch-btn sprint-btn" id="touchSprint">БІГ</button>
+                <button class="touch-btn jump-btn" id="touchJump">СТРИБОК</button>
             </div>
         </section>
 
         <div class="footer-hint">
-            Совет: держите кнопку прыжка дольше для высокого прыжка • Большой Вася разбивает кирпичи!
+            Порада: тримайте кнопку стрибка довше для високого стрибка • Великий Вася розбиває цеглу!
         </div>
     </div>
 
@@ -824,28 +824,28 @@
 
         const LEVEL_META = [
             {
-                id: '1-1', shortName: 'Долина', name: 'Солнечная долина',
-                mechanic: '✨ Механика: блоки «?», Супер-гриб роста и колючие ёжики (прыгни на ёжика и пни клубок!).'
+                id: '1-1', shortName: 'Долина', name: 'Сонячна долина',
+                mechanic: '✨ Механіка: блоки «?», Супер-гриб, швидкі колючі їжаки (перестрибуй!) та равлики (стрибни й штовхай мушлю!).'
             },
             {
-                id: '1-2', shortName: 'Подземелье', name: 'Тёмное подземелье',
-                mechanic: '🔥 Новая механика: Огненный цветок! Найди его в «?» и жми E / X, чтобы бросать огненные шары.'
+                id: '1-2', shortName: 'Підземелля', name: 'Темне підземелля',
+                mechanic: '🔥 Нова механіка: Вогняна квітка! Знайди її в «?» і тисни E / X, щоб кидати вогняні кулі.'
             },
             {
-                id: '1-3', shortName: 'Небо', name: 'Небесные вершины',
-                mechanic: '🌀 Новая механика: красные пружины-батуты (супер-прыжок!) и летучие мыши в воздухе.'
+                id: '1-3', shortName: 'Небо', name: 'Небесні вершини',
+                mechanic: '🌀 Нова механіка: червоні пружини-батути (супер-стрибок!) та кажани в повітрі.'
             },
             {
-                id: '2-1', shortName: 'Лёд', name: 'Ледяные пики',
-                mechanic: '❄️ Новая механика: скользкий лёд (инерция при беге!) и прыгающие слизни-лягушата.'
+                id: '2-1', shortName: 'Лід', name: 'Крижані піки',
+                mechanic: '❄️ Нова механіка: слизький лід (інерція під час бігу!) та стрибучі слимаки-жабенята.'
             },
             {
-                id: '2-2', shortName: 'Ночь', name: 'Ночной лес',
-                mechanic: '⭐ Новая механика: мигающие мосты, Звезда неуязвимости и бронированные жуки (2 прыжка или огонь).'
+                id: '2-2', shortName: 'Ніч', name: 'Нічний ліс',
+                mechanic: '⭐ Нова механіка: миготливі мости, Зірка невразливості та броньовані жуки (2 стрибки або вогонь).'
             },
             {
-                id: '2-3', shortName: 'Крепость', name: 'Огненная крепость',
-                mechanic: '💥 Новая механика: хрупкие мосты над лавой (обрушиваются под ногами!) и финальный рывок к боссу.'
+                id: '2-3', shortName: 'Фортеця', name: 'Вогняна фортеця',
+                mechanic: '💥 Нова механіка: крихкі мости над лавою (обвалюються під ногами!) та фінальний ривок до боса.'
             }
         ];
         const TOTAL_LEVELS = LEVEL_META.length;
@@ -916,17 +916,17 @@
             const enemies = [
                 { type: 'goomba',   x: 19 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 30 * TILE, y: 12 * TILE },
-                { type: 'goomba',   x: 40 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 61 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 39 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 61 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 67 * TILE, y: 12 * TILE },
-                { type: 'goomba',   x: 84 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 95 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 84 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 95 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 109 * TILE, y: 12 * TILE }
             ];
 
             return {
                 id: '1-1',
-                name: 'Солнечная долина',
+                name: 'Сонячна долина',
                 theme: 'overworld',
                 cols,
                 grid,
@@ -1000,10 +1000,10 @@
 
             const enemies = [
                 { type: 'goomba',   x: 16 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 22 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 22 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 47 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 51 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 61 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 61 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 80 * TILE, y: 12 * TILE },
                 { type: 'hedgehog', x: 86 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 103 * TILE, y: 12 * TILE }
@@ -1011,7 +1011,7 @@
 
             return {
                 id: '1-2',
-                name: 'Тёмное подземелье',
+                name: 'Темне підземелля',
                 theme: 'underground',
                 cols,
                 grid,
@@ -1073,17 +1073,17 @@
                 { type: 'goomba',   x: 14 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 26 * TILE, y: 7 * TILE, minX: 23 * TILE, maxX: 31 * TILE },
                 { type: 'goomba',   x: 38 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 48 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 48 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 56 * TILE, y: 6.5 * TILE, minX: 52 * TILE, maxX: 61 * TILE },
-                { type: 'goomba',   x: 75 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 75 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 87 * TILE, y: 8 * TILE, minX: 83 * TILE, maxX: 93 * TILE },
-                { type: 'hedgehog', x: 105 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 105 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 110 * TILE, y: 12 * TILE }
             ];
 
             return {
                 id: '1-3',
-                name: 'Небесные вершины',
+                name: 'Небесні вершини',
                 theme: 'sky',
                 cols,
                 grid,
@@ -1137,16 +1137,16 @@
 
             const enemies = [
                 { type: 'hopper',   x: 23 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 44 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 44 * TILE, y: 12 * TILE },
                 { type: 'hopper',   x: 54 * TILE, y: 12 * TILE },
-                { type: 'goomba',   x: 82 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 82 * TILE, y: 12 * TILE },
                 { type: 'hopper',   x: 90 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 112 * TILE, y: 12 * TILE }
+                { type: 'snail',    x: 112 * TILE, y: 12 * TILE }
             ];
 
             return {
                 id: '2-1',
-                name: 'Ледяные пики',
+                name: 'Крижані піки',
                 theme: 'ice',
                 cols,
                 grid,
@@ -1203,17 +1203,17 @@
             const enemies = [
                 { type: 'goomba',   x: 14 * TILE, y: 12 * TILE },
                 { type: 'armored',  x: 22 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 41 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 41 * TILE, y: 12 * TILE },
                 { type: 'armored',  x: 52 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 65 * TILE, y: 7 * TILE, minX: 62 * TILE, maxX: 71 * TILE },
-                { type: 'hedgehog', x: 80 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 80 * TILE, y: 12 * TILE },
                 { type: 'hopper',   x: 89 * TILE, y: 12 * TILE },
-                { type: 'armored',  x: 108 * TILE, y: 12 * TILE }
+                { type: 'hedgehog', x: 108 * TILE, y: 12 * TILE }
             ];
 
             return {
                 id: '2-2',
-                name: 'Ночной лес',
+                name: 'Нічний ліс',
                 theme: 'night',
                 cols,
                 grid,
@@ -1304,10 +1304,10 @@
 
             const enemies = [
                 { type: 'goomba',   x: 15 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 29 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 29 * TILE, y: 12 * TILE },
                 { type: 'armored',  x: 49 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 62 * TILE, y: 6.5 * TILE, minX: 57 * TILE, maxX: 66 * TILE },
-                { type: 'hedgehog', x: 69 * TILE, y: 12 * TILE },
+                { type: 'snail',    x: 69 * TILE, y: 12 * TILE },
                 { type: 'armored',  x: 91 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 103 * TILE, y: 6.5 * TILE, minX: 98 * TILE, maxX: 107 * TILE },
                 { type: 'hedgehog', x: 110 * TILE, y: 12 * TILE }
@@ -1315,7 +1315,7 @@
 
             return {
                 id: '2-3',
-                name: 'Огненная крепость',
+                name: 'Вогняна фортеця',
                 theme: 'castle',
                 cols,
                 grid,
@@ -1399,30 +1399,30 @@
 
         const STORY_DIALOGUES = {
             0: [
-                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'Вася, наконец-то ты здесь! Беда приключилась: Дядя Босс Андрюша перекрыл все трубы района и утащил Повариху Машу вместе с секретным рецептом золотых пельменей!' },
-                { who: 'vasya', name: 'СУПЕР ВАСЯ', role: 'Синий герой без кепки', text: 'Ого, вот это наглость! Куда он потащил Машу и нашу кастрюлю?' },
-                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'В сторону Тёмного подземелья! Я припрятал там в блоках «?» Огненный цветок — жми E или X, чтобы метать огненные шары!' }
+                { who: 'misha', name: 'ТРУБОПРОВІДНИК МИША', role: 'Найкращий друг Васі', text: 'Васю, нарешті ти тут! Сталася біда: Дядя Бос Андрюша перекрив усі труби району й викрав Повариху Машу разом із секретним рецептом золотих вареників!' },
+                { who: 'vasya', name: 'СУПЕР ВАСЯ', role: 'Синій герой без кепки', text: 'Ого, оце так нахабство! Куди він потягнув Машу та нашу каструлю?' },
+                { who: 'misha', name: 'ТРУБОПРОВІДНИК МИША', role: 'Найкращий друг Васі', text: 'У бік Темного підземелля! Я заховав там у блоках «?» Вогняну квітку — тисни E або X, щоб кидати вогняні кулі!' }
             ],
             1: [
-                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'Отлично прошёл коллектор, дружище! Дальше путь ведёт наверх — через Небесные вершины.' },
-                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'Прыгай там на красные пружины-батуты и берегись летучих мышей, которых Андрюша оставил на посту!' }
+                { who: 'misha', name: 'ТРУБОПРОВІДНИК МИША', role: 'Найкращий друг Васі', text: 'Чудово пройшов колектор, друже! Далі шлях веде вгору — через Небесні вершини.' },
+                { who: 'misha', name: 'ТРУБОПРОВІДНИК МИША', role: 'Найкращий друг Васі', text: 'Стрибай там на червоні пружини-батути та стережися кажанів, яких Андрюша залишив на варті!' }
             ],
             2: [
-                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-повар (по рации)', text: 'Вася, приём! Это я, Маша! Я вырвалась из кладовки, но Дядя Босс Андрюша умчался через Ледяные пики со всеми золотыми пельменями!' },
-                { who: 'vasya', name: 'СУПЕР ВАСЯ', role: 'Синий герой без кепки', text: 'Держись, Маша! Я уже бегу за тобой — ни одна скользкая горка меня не остановит!' }
+                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-кухар (по рації)', text: 'Васю, прийом! Це я, Маша! Я вирвалася з комори, але Дядя Бос Андрюша помчав через Крижані піки з усіма золотими варениками!' },
+                { who: 'vasya', name: 'СУПЕР ВАСЯ', role: 'Синій герой без кепки', text: 'Тримайся, Машо! Я вже біжу по тебе — жодна слизька гірка мене не зупинить!' }
             ],
             3: [
-                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-повар', text: 'Молодец, Вася, согрейся горячим чаем! Впереди Ночной лес — там мигают волшебные мосты и патрулируют бронированные жуки.' },
-                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-повар', text: 'Обязательно найди Звезду неуязвимости, она поможет прорваться прямо к воротам крепости!' }
+                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-кухар', text: 'Молодець, Васю, зігрійся гарячим чаєм! Попереду Нічний ліс — там блимають чарівні мости й патрулюють броньовані жуки.' },
+                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-кухар', text: 'Обов’язково знайди Зірку невразливості — вона допоможе прорватися просто до воріт фортеці!' }
             ],
             4: [
-                { who: 'andryusha', name: 'ДЯДЯ БОСС АНДРЮША', role: 'Хитрый владелец крепости', text: 'Хе-хе, пухляш Вася! Не ожидал, что ты с Мишей и Машей доберёшься до самых ворот!' },
-                { who: 'andryusha', name: 'ДЯДЯ БОСС АНДРЮША', role: 'Хитрый владелец крепости', text: 'Но мою Огненную крепость тебе не пройти: под ногами рушатся мосты, а из лавы бьёт огонь. Удачи, ха-ха!' }
+                { who: 'andryusha', name: 'ДЯДЯ БОС АНДРЮША', role: 'Хитрий власник фортеці', text: 'Хе-хе, пухкенький Васю! Не очікував, що ти з Мишею та Машею дістанешся аж до самих воріт!' },
+                { who: 'andryusha', name: 'ДЯДЯ БОС АНДРЮША', role: 'Хитрий власник фортеці', text: 'Але мою Вогняну фортецю тобі не здолати: під ногами обвалюються мости, а з лави б’є вогонь. Хай щастить, ха-ха!' }
             ],
             5: [
-                { who: 'andryusha', name: 'ДЯДЯ БОСС АНДРЮША', role: 'Бывший злодей', text: 'Всё-всё, Вася, сдаюсь! Ты настоящий чемпион! Забирайте свои трубы, пельмени и рецепт — больше вредничать не буду!' },
-                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-повар', text: 'Ура! Вася спас кухню! Сегодня устраиваем пир на весь город — пельменей хватит даже Андрюше!' },
-                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'Трубы снова работают на полную мощность! С тобой хоть куда, пухляш Вася!' }
+                { who: 'andryusha', name: 'ДЯДЯ БОС АНДРЮША', role: 'Колишній лиходій', text: 'Усе-усе, Васю, здаюся! Ти справжній чемпіон! Забирайте свої труби, вареники та рецепт — більше шкодити не буду!' },
+                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-кухар', text: 'Ура! Вася врятував кухню! Сьогодні влаштовуємо бенкет на все місто — вареників вистачить навіть Андрюші!' },
+                { who: 'misha', name: 'ТРУБОПРОВІДНИК МИША', role: 'Найкращий друг Васі', text: 'Труби знову працюють на повну потужність! З тобою хоч куди, пухкенький Васю!' }
             ]
         };
 
@@ -1550,8 +1550,7 @@
             document.getElementById('dialogueSpeaker').textContent = line.name;
             document.getElementById('dialogueRole').textContent = line.role;
             document.getElementById('dialogueText').textContent = line.text.slice(0, dialogueState.charIdx);
-            document.getElementById('btnDialogueNext').textContent =
-                dialogueState.idx >= dialogueState.lines.length - 1 ? 'ДАЛЬШЕ ▶' : 'ДАЛЕЕ ▶';
+            document.getElementById('btnDialogueNext').textContent = 'ДАЛІ ▶';
         }
 
         function startDialogue(lines, onDone) {
@@ -1671,7 +1670,7 @@
                 ...e,
                 w: 28,
                 h: e.type === 'armored' ? 30 : 28,
-                vx: e.type === 'bat' ? -80 : e.type === 'armored' ? -55 : -65,
+                vx: e.type === 'hedgehog' ? -135 : e.type === 'bat' ? -80 : e.type === 'armored' ? -55 : -65,
                 vy: 0,
                 baseY: e.y,
                 phase: idx * 1.3,
@@ -1738,8 +1737,8 @@
             const badge = document.getElementById('progressBadge');
             if (badge) {
                 badge.textContent = unlockedProgress >= TOTAL_LEVELS
-                    ? `Все ${TOTAL_LEVELS} уровней пройдены! ★`
-                    : `Открыто уровней: ${unlockedCount} / ${TOTAL_LEVELS}`;
+                    ? `Усі ${TOTAL_LEVELS} рівнів пройдено! ★`
+                    : `Відкрито рівнів: ${unlockedCount} / ${TOTAL_LEVELS}`;
             }
 
             ['startLevelButtons', 'pauseLevelButtons'].forEach((containerId) => {
@@ -1769,7 +1768,7 @@
                         });
                     } else {
                         btn.textContent = `🔒 ${meta.id} ${meta.shortName}`;
-                        btn.title = 'Пройдите предыдущий уровень, чтобы открыть этот';
+                        btn.title = 'Пройдіть попередній рівень, щоб відкрити цей';
                     }
                     container.appendChild(btn);
                 });
@@ -1781,7 +1780,7 @@
             loadLevel(index, keepBig, keepFire);
             game.state = 'transition';
             game.stateTimer = 2.6;
-            document.getElementById('transWorld').textContent = `МИР ${game.level.id}`;
+            document.getElementById('transWorld').textContent = `СВІТ ${game.level.id}`;
             document.getElementById('transName').textContent = game.level.name;
             document.getElementById('transLives').textContent = `♥ × ${game.lives}`;
             const mechEl = document.getElementById('transMechanic');
@@ -2205,11 +2204,11 @@
                             player.h = 46;
                         }
                         player.hasFire = true;
-                        addScore(1000, player.x, player.y - 10, 'ОГОНЬ!');
+                        addScore(1000, player.x, player.y - 10, 'ВОГОНЬ!');
                     } else if (it.type === 'star') {
                         sfx.starPower();
                         player.starTimer = 8.0;
-                        addScore(1000, player.x, player.y - 10, 'ЗВЕЗДА!');
+                        addScore(1000, player.x, player.y - 10, 'ЗІРКА!');
                     }
                 }
             }
@@ -2245,10 +2244,15 @@
                 let hit = false;
                 for (const e of game.level.enemies) {
                     if (e.alive && e.state !== 'squished' && aabb(fb, e)) {
-                        e.alive = false;
-                        sfx.kick();
-                        spawnParticles(e.x + e.w / 2, e.y + e.h / 2, '#f97316', 10);
-                        addScore(e.type === 'armored' ? 300 : 200, e.x, e.y);
+                        if (e.type === 'hedgehog') {
+                            sfx.bump();
+                            spawnParticles(fb.x + 6, fb.y + 6, '#e2e8f0', 6);
+                        } else {
+                            e.alive = false;
+                            sfx.kick();
+                            spawnParticles(e.x + e.w / 2, e.y + e.h / 2, '#f97316', 10);
+                            addScore(e.type === 'armored' ? 300 : 200, e.x, e.y);
+                        }
                         hit = true;
                         break;
                     }
@@ -2313,14 +2317,21 @@
                     }
                 }
 
-                // Катящийся ёжик-клубок сбивает других врагов
+                // Катящаяся мушля равлика сбивает других врагов (от ёжика отскакивает)
                 if (e.state === 'shellSlide') {
                     for (const other of enemies) {
                         if (other !== e && other.alive && other.state !== 'squished' && aabb(e, other)) {
-                            other.alive = false;
-                            sfx.kick();
-                            spawnParticles(other.x + 14, other.y + 14, '#e52521', 8);
-                            addScore(200, other.x, other.y);
+                            if (other.type === 'hedgehog') {
+                                e.vx = -e.vx;
+                                e.x += Math.sign(e.vx) * 6;
+                                sfx.bump();
+                                spawnParticles(other.x + 14, other.y + 14, '#e2e8f0', 6);
+                            } else {
+                                other.alive = false;
+                                sfx.kick();
+                                spawnParticles(other.x + 14, other.y + 14, '#e52521', 8);
+                                addScore(200, other.x, other.y);
+                            }
                         }
                     }
                 }
@@ -2328,10 +2339,17 @@
                 // Взаимодействие с игроком
                 if (game.state === 'playing' && aabb(player, e)) {
                     if (player.starTimer > 0) {
-                        e.alive = false;
-                        sfx.kick();
-                        spawnParticles(e.x + 14, e.y + 14, '#fde047', 10);
-                        addScore(250, e.x, e.y);
+                        if (e.type !== 'hedgehog') {
+                            e.alive = false;
+                            sfx.kick();
+                            spawnParticles(e.x + 14, e.y + 14, '#fde047', 10);
+                            addScore(250, e.x, e.y);
+                        }
+                        continue;
+                    }
+                    if (e.type === 'hedgehog') {
+                        // Колючий быстрый ёжик — нельзя убить даже прыжком сверху!
+                        hurtPlayer();
                         continue;
                     }
                     const isStomp = player.vy > 0 && (player.y + player.h - player.vy * dt) <= e.y + e.h * 0.58;
@@ -2362,7 +2380,7 @@
                                 sfx.stomp();
                                 addScore(250, e.x, e.y);
                             }
-                        } else if (e.type === 'hedgehog') {
+                        } else if (e.type === 'snail') {
                             if (e.state === 'walk') {
                                 e.state = 'shell';
                                 e.vx = 0;
@@ -2381,7 +2399,7 @@
                             }
                         }
                     } else if (e.state === 'shell') {
-                        // Пнуть свернувшегося ёжика сбоку
+                        // Пнуть мушлю улитки сбоку
                         e.state = 'shellSlide';
                         e.vx = (player.x + player.w / 2 < e.x + e.w / 2) ? 330 : -330;
                         player.x += (e.vx > 0 ? -4 : 4);
@@ -2493,7 +2511,7 @@
                     game.lives--;
                     if (game.lives <= 0) {
                         game.state = 'gameOver';
-                        document.getElementById('gameOverScore').textContent = `Супер Вася проиграл! Итоговый счёт: ${game.score}`;
+                        document.getElementById('gameOverScore').textContent = `Супер Вася програв! Підсумковий рахунок: ${game.score}`;
                         showOverlay('gameOver');
                     } else {
                         startLevelWithTransition(game.levelIndex, false, false);
@@ -2532,7 +2550,7 @@
                             game.state = 'victory';
                             sfx.victory();
                             document.getElementById('victoryStats').textContent =
-                                `Счёт: ${game.score} • Монеты: ${game.coins} • Жизни: ${game.lives}`;
+                                `Рахунок: ${game.score} • Монети: ${game.coins} • Життя: ${game.lives}`;
                             showOverlay('victory');
                         }
                     };
@@ -3322,78 +3340,127 @@
                     ctx.fillRect(gx + 10, gy + 18, 2, 2);
                     ctx.fillRect(gx + 16, gy + 18, 2, 2);
                 } else if (e.type === 'hedgehog') {
+                    // Быстрый колючий неуязвимый ёжик
                     const hx = Math.round(e.x);
                     const hy = Math.round(e.y);
                     const dir = e.vx < 0 ? -1 : 1;
+                    const step = Math.sin(game.animTime * 24) * 3;
+                    ctx.save();
+                    ctx.translate(hx + e.w / 2, hy);
+                    ctx.scale(dir, 1);
+
+                    // Полосы скорости позади быстрого ёжика
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+                    ctx.fillRect(-19, 13, 6, 2);
+                    ctx.fillRect(-17, 19, 5, 2);
+
+                    // Лапки
+                    ctx.fillStyle = '#78350f';
+                    ctx.fillRect(-9 + step, 23, 6, 5);
+                    ctx.fillRect(2 - step, 23, 6, 5);
+
+                    // Острые колючки с красными/стальными кончиками
+                    ctx.fillStyle = '#292524';
+                    ctx.beginPath();
+                    ctx.moveTo(-15, 21);
+                    ctx.lineTo(-14, 7);
+                    ctx.lineTo(-8, 12);
+                    ctx.lineTo(-6, 0);
+                    ctx.lineTo(-1, 8);
+                    ctx.lineTo(3, -1);
+                    ctx.lineTo(6, 9);
+                    ctx.lineTo(8, 23);
+                    ctx.lineTo(-12, 23);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Красные предупреждающие кончики игл
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(-14, 7, 3, 3);
+                    ctx.fillRect(-7, 0, 3, 3);
+                    ctx.fillRect(2, -1, 3, 3);
+
+                    ctx.fillStyle = '#57534e';
+                    ctx.fillRect(-9, 13, 12, 8);
+
+                    // Мордочка ёжика
+                    ctx.fillStyle = '#fde68a';
+                    ctx.fillRect(2, 11, 10, 12);
+                    ctx.fillRect(10, 15, 4, 6);
+                    ctx.fillStyle = '#111827';
+                    ctx.fillRect(12, 15, 3, 3);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(5, 13, 4, 4);
+                    ctx.fillStyle = '#dc2626';
+                    ctx.fillRect(7, 14, 2, 3);
+                    ctx.fillRect(4, 11, 5, 2); // хмурая бровь
+
+                    ctx.restore();
+                } else if (e.type === 'snail') {
+                    // Боевой Равлик в спиральной ракушке (механика черепахи)
+                    const sx = Math.round(e.x);
+                    const sy = Math.round(e.y);
+                    const dir = e.vx < 0 ? -1 : 1;
 
                     if (e.state === 'shell' || e.state === 'shellSlide') {
-                        // Свернувшийся колючий ёжик-клубок
-                        const cx = hx + e.w / 2;
-                        const cy = hy + e.h / 2 + 1;
-                        const rot = e.state === 'shellSlide' ? game.animTime * 14 * Math.sign(e.vx || 1) : 0;
+                        const cx = sx + e.w / 2;
+                        const cy = sy + e.h / 2 + 1;
+                        const rot = e.state === 'shellSlide' ? game.animTime * 16 * Math.sign(e.vx || 1) : 0;
                         ctx.save();
                         ctx.translate(cx, cy);
                         ctx.rotate(rot);
-                        ctx.fillStyle = '#57534e';
-                        for (let s = 0; s < 8; s++) {
-                            const a = (s * Math.PI) / 4;
-                            ctx.beginPath();
-                            ctx.moveTo(Math.cos(a - 0.28) * 9, Math.sin(a - 0.28) * 9);
-                            ctx.lineTo(Math.cos(a) * 14, Math.sin(a) * 14);
-                            ctx.lineTo(Math.cos(a + 0.28) * 9, Math.sin(a + 0.28) * 9);
-                            ctx.closePath();
-                            ctx.fill();
-                        }
-                        ctx.fillStyle = '#78350f';
+                        ctx.fillStyle = '#0ea5e9';
                         ctx.beginPath();
-                        ctx.arc(0, 0, 10, 0, Math.PI * 2);
+                        ctx.arc(0, 0, 11, 0, Math.PI * 2);
                         ctx.fill();
-                        ctx.fillStyle = '#d6d3d1';
+                        ctx.strokeStyle = '#0c4a6e';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        ctx.strokeStyle = '#fde047';
+                        ctx.lineWidth = 2;
                         ctx.beginPath();
-                        ctx.arc(3, -2, 3, 0, Math.PI * 2);
-                        ctx.fill();
+                        ctx.arc(0, 0, 6, 0, Math.PI * 1.5);
+                        ctx.stroke();
+                        ctx.fillStyle = '#fef08a';
+                        ctx.fillRect(-2, -2, 4, 4);
                         ctx.restore();
                     } else {
-                        const step = Math.sin(game.animTime * 11) * 2.5;
+                        const slideWave = Math.sin(game.animTime * 10) * 1.5;
                         ctx.save();
-                        ctx.translate(hx + e.w / 2, hy);
+                        ctx.translate(sx + e.w / 2, sy);
                         ctx.scale(dir, 1);
 
-                        // Лапки
-                        ctx.fillStyle = '#92400e';
-                        ctx.fillRect(-9 + step, 23, 6, 5);
-                        ctx.fillRect(2 - step, 23, 6, 5);
-
-                        // Колючая спинка ёжика
-                        ctx.fillStyle = '#44403c';
-                        ctx.beginPath();
-                        ctx.moveTo(-14, 21);
-                        ctx.lineTo(-12, 9);
-                        ctx.lineTo(-7, 13);
-                        ctx.lineTo(-5, 3);
-                        ctx.lineTo(0, 9);
-                        ctx.lineTo(3, 2);
-                        ctx.lineTo(6, 10);
-                        ctx.lineTo(7, 23);
-                        ctx.lineTo(-11, 23);
-                        ctx.closePath();
-                        ctx.fill();
-                        ctx.fillStyle = '#78716c';
-                        ctx.fillRect(-9, 13, 12, 8);
-
-                        // Мордочка ёжика с чёрным носиком
+                        // Тело улитки
                         ctx.fillStyle = '#fde68a';
-                        ctx.fillRect(2, 11, 10, 12);
-                        ctx.fillRect(10, 15, 4, 6);
-                        ctx.fillStyle = '#111827';
-                        ctx.fillRect(12, 15, 3, 3);
-                        // Глазик и ушко
-                        ctx.fillStyle = '#ffffff';
-                        ctx.fillRect(5, 13, 4, 4);
-                        ctx.fillStyle = '#111827';
-                        ctx.fillRect(7, 14, 2, 3);
+                        ctx.fillRect(-11, 21, 24, 7);
+                        ctx.fillRect(5, 12, 8, 12);
                         ctx.fillStyle = '#f59e0b';
-                        ctx.fillRect(1, 9, 4, 4);
+                        ctx.fillRect(-10, 26, 22, 2);
+
+                        // Усики-глазки
+                        ctx.fillStyle = '#d97706';
+                        ctx.fillRect(7, 5 + slideWave * 0.5, 2, 7);
+                        ctx.fillRect(11, 6 - slideWave * 0.5, 2, 7);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(6, 3 + slideWave * 0.5, 4, 4);
+                        ctx.fillRect(10, 4 - slideWave * 0.5, 4, 4);
+                        ctx.fillStyle = '#111827';
+                        ctx.fillRect(8, 4 + slideWave * 0.5, 2, 2);
+                        ctx.fillRect(12, 5 - slideWave * 0.5, 2, 2);
+
+                        // Спиральная ракушка-панцирь
+                        ctx.fillStyle = '#0ea5e9';
+                        ctx.beginPath();
+                        ctx.arc(-3, 15, 10, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = '#0c4a6e';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        ctx.strokeStyle = '#fde047';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.arc(-3, 15, 5.5, 0, Math.PI * 1.6);
+                        ctx.stroke();
 
                         ctx.restore();
                     }
@@ -3671,14 +3738,14 @@
         const btnSound = document.getElementById('btnSound');
         btnSound.addEventListener('click', () => {
             sfx.muted = !sfx.muted;
-            btnSound.textContent = sfx.muted ? '🔇 БЕЗ ЗВУКА' : '🔊 ЗВУК';
+            btnSound.textContent = sfx.muted ? '🔇 БЕЗ ЗВУКУ' : '🔊 ЗВУК';
         });
 
         const WIDE_STORAGE_KEY = 'super_vasya_wide_mode';
         const btnWide = document.getElementById('btnWide');
         function setWideMode(enabled) {
             document.body.classList.toggle('wide-mode', enabled);
-            btnWide.textContent = enabled ? '🗗 ОБЫЧНЫЙ' : '⛶ ЭКРАН';
+            btnWide.textContent = enabled ? '🗗 ЗВИЧАЙНИЙ' : '⛶ ЕКРАН';
             btnWide.classList.toggle('gold', enabled);
             try {
                 localStorage.setItem(WIDE_STORAGE_KEY, enabled ? '1' : '0');

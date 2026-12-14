@@ -1,24 +1,42 @@
 (function () {
   'use strict';
 
+  function getVasyaProgressLabel() {
+    try {
+      var raw = localStorage.getItem('super_vasya_unlocked_level');
+      var parsed = parseInt(raw, 10);
+      if (!isNaN(parsed) && parsed > 0) {
+        if (parsed >= 6) return 'Усі 6 рівнів пройдено ★';
+        return 'Відкрито рівнів: ' + Math.min(6, parsed + 1) + ' / 6';
+      }
+    } catch (e) {}
+    return '6 рівнів • Сюжет та боси';
+  }
+
   var GAMES = [
     {
       title: 'Fluppi Birds',
-      description: 'Пролетай между колоннами, собирай звёзды, щиты и открывай новые скины.',
+      description: 'Пролітай між колонами, збирай зірки й щити, відкривай нові скіни та 16 унікальних карт.',
       genre: 'АРКАДА',
+      badge: '16 КАРТ',
+      meta: 'Рекорди • Магазин • Досягнення',
       icon: '🐥',
       theme: 'fluppi',
       url: 'fluppi-birds.html'
     },
     {
       title: 'Супер Вася',
-      description: 'Классический платформер: прыгай по блокам, собирай монеты и проходи уровни.',
+      description: 'Допоможи синьому Васі пройти 6 світів, здолати їжачків і Дядю Боса Андрюшу та врятувати Машу!',
       genre: 'ПЛАТФОРМЕР',
+      badge: '6 СВІТІВ',
+      meta: getVasyaProgressLabel(),
       icon: '🍄',
       theme: 'mario',
       url: 'super_vasya.html'
     }
   ];
+
+  var activeFilter = 'all';
 
   function isSafeUrl(url) {
     if (typeof url !== 'string' || !url.trim()) return false;
@@ -44,6 +62,13 @@
     var cover = document.createElement('div');
     cover.className = 'card-cover card-cover--' + (game.theme || 'soon');
 
+    if (game.badge) {
+      var leftBadge = document.createElement('span');
+      leftBadge.className = 'card-badge-left';
+      leftBadge.textContent = game.badge;
+      cover.appendChild(leftBadge);
+    }
+
     var icon = document.createElement('div');
     icon.className = 'card-icon';
     icon.setAttribute('aria-hidden', 'true');
@@ -51,7 +76,7 @@
 
     var tag = document.createElement('span');
     tag.className = 'card-tag';
-    tag.textContent = game.genre || 'ИГРА';
+    tag.textContent = game.genre || 'ГРА';
 
     cover.appendChild(icon);
     cover.appendChild(tag);
@@ -67,12 +92,19 @@
     desc.className = 'card-desc';
     desc.textContent = game.description;
 
-    var btn = document.createElement('div');
-    btn.className = 'play-btn';
-    btn.textContent = safe ? '▶ ИГРАТЬ' : 'СКОРО';
-
     body.appendChild(title);
     body.appendChild(desc);
+
+    if (game.meta) {
+      var meta = document.createElement('div');
+      meta.className = 'card-meta';
+      meta.textContent = game.meta;
+      body.appendChild(meta);
+    }
+
+    var btn = document.createElement('div');
+    btn.className = 'play-btn';
+    btn.textContent = safe ? '▶ ГРАТИ' : 'СКОРО';
     body.appendChild(btn);
 
     card.appendChild(cover);
@@ -88,20 +120,52 @@
 
     grid.textContent = '';
 
+    var filtered = GAMES.filter(function (game) {
+      return activeFilter === 'all' || game.genre === activeFilter;
+    });
+
     var activeCount = 0;
-    GAMES.forEach(function (game) {
+    filtered.forEach(function (game) {
       if (isSafeUrl(game.url)) activeCount++;
       grid.appendChild(createGameCard(game));
     });
 
     if (counter) {
-      counter.textContent = 'Доступно игр: ' + activeCount;
+      counter.textContent = 'Доступно ігор: ' + activeCount;
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', render);
-  } else {
+  function bindControls() {
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        filterBtns.forEach(function (other) {
+          other.classList.toggle('is-active', other === btn);
+        });
+        render();
+      });
+    });
+
+    var randomBtn = document.getElementById('random-game-btn');
+    if (randomBtn) {
+      randomBtn.addEventListener('click', function () {
+        var playable = GAMES.filter(function (g) { return isSafeUrl(g.url); });
+        if (!playable.length) return;
+        var chosen = playable[Math.floor(Math.random() * playable.length)];
+        window.location.href = chosen.url;
+      });
+    }
+  }
+
+  function init() {
+    bindControls();
     render();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
