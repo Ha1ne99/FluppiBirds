@@ -889,7 +889,8 @@
             grid[8][45] = T.COIN;
             grid[9][46] = T.COIN;
 
-            // Платформы из кирпичей и блоков "?"
+            // Платформы из кирпичей и блоков "?" (ступенька 55 позволяет легко запрыгнуть наверх)
+            fillRect(grid, 55, 11, 2, 2, T.HARD);
             fillRect(grid, 58, 9, 5, 1, T.BRICK);
             grid[9][60] = T.Q_COIN;
             fillRect(grid, 64, 6, 4, 1, T.BRICK);
@@ -915,13 +916,13 @@
 
             const enemies = [
                 { type: 'goomba',   x: 19 * TILE, y: 12 * TILE },
-                { type: 'goomba',   x: 30 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 39 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 30 * TILE, y: 12 * TILE }, // патрулирует между трубами 25 и 34
+                { type: 'goomba',   x: 40 * TILE, y: 12 * TILE },
                 { type: 'snail',    x: 61 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 67 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 84 * TILE, y: 12 * TILE },
-                { type: 'snail',    x: 95 * TILE, y: 12 * TILE },
-                { type: 'goomba',   x: 109 * TILE, y: 12 * TILE }
+                { type: 'goomba',   x: 84 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 95 * TILE, y: 12 * TILE }, // патрулирует между трубой 91 и лестницей 98
+                { type: 'snail',    x: 109 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -970,7 +971,8 @@
             // Скопление монет над первой ямой
             for (let c = 36; c <= 39; c++) grid[8][c] = T.COIN;
 
-            // Кирпичный коридор с Огненным цветком
+            // Кирпичный коридор с Огненным цветком (ступенька 43 для подъёма за цветком)
+            fillRect(grid, 43, 11, 2, 2, T.HARD);
             fillRect(grid, 45, 9, 8, 1, T.BRICK);
             grid[9][48] = T.Q_FLOWER;
             grid[9][50] = T.Q_MUSH;
@@ -981,7 +983,8 @@
             addPipe(grid, 57, 11);
             addPipe(grid, 76, 11);
 
-            // Бонусная платформа
+            // Бонусная платформа со ступенькой
+            fillRect(grid, 79, 11, 2, 2, T.HARD);
             fillRect(grid, 82, 9, 6, 1, T.BRICK);
             grid[9][84] = T.Q_FLOWER;
             grid[9][85] = T.Q_COIN;
@@ -1004,9 +1007,9 @@
                 { type: 'goomba',   x: 47 * TILE, y: 12 * TILE },
                 { type: 'goomba',   x: 51 * TILE, y: 12 * TILE },
                 { type: 'snail',    x: 61 * TILE, y: 12 * TILE },
-                { type: 'goomba',   x: 80 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 86 * TILE, y: 12 * TILE },
-                { type: 'goomba',   x: 103 * TILE, y: 12 * TILE }
+                { type: 'goomba',   x: 84 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 103 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 113 * TILE, y: 12 * TILE } // патрулирует между лестницами 110 и 117
             ];
 
             return {
@@ -1035,6 +1038,8 @@
             fillRect(grid, 86, 12, 3, 1, T.HARD);
             fillRect(grid, 92, 13, 48, 2, T.GROUND);
 
+            fillRect(grid, 7, 11, 2, 2, T.HARD);
+            fillRect(grid, 10, 9, 4, 1, T.BRICK);
             grid[9][10] = T.Q_MUSH;
             grid[9][12] = T.Q_FLOWER;
             grid[9][13] = T.Q_COIN;
@@ -1055,6 +1060,7 @@
             grid[9][74] = T.Q_COIN;
             grid[12][80] = T.SPRING;
             for (let c = 71; c <= 74; c++) grid[6][c] = T.COIN;
+            for (let c = 82; c <= 85; c++) grid[6][c] = T.COIN;
 
             addPipe(grid, 98, 11);
             fillRect(grid, 105, 9, 4, 1, T.BRICK);
@@ -1070,15 +1076,15 @@
             ];
 
             const enemies = [
-                { type: 'goomba',   x: 14 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 13 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 26 * TILE, y: 7 * TILE, minX: 23 * TILE, maxX: 31 * TILE },
                 { type: 'goomba',   x: 38 * TILE, y: 12 * TILE },
                 { type: 'snail',    x: 48 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 56 * TILE, y: 6.5 * TILE, minX: 52 * TILE, maxX: 61 * TILE },
-                { type: 'hedgehog', x: 75 * TILE, y: 12 * TILE },
-                { type: 'bat',      x: 87 * TILE, y: 8 * TILE, minX: 83 * TILE, maxX: 93 * TILE },
-                { type: 'snail',    x: 105 * TILE, y: 12 * TILE },
-                { type: 'goomba',   x: 110 * TILE, y: 12 * TILE }
+                { type: 'goomba',   x: 75 * TILE, y: 12 * TILE },
+                { type: 'bat',      x: 88 * TILE, y: 7.5 * TILE, minX: 84 * TILE, maxX: 93 * TILE },
+                { type: 'hedgehog', x: 106 * TILE, y: 12 * TILE }, // патрулирует между трубой 98 и лестницей 114
+                { type: 'snail',    x: 110 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -1106,6 +1112,8 @@
             fillRect(grid, 66, 13, 27, 2, T.GROUND);
             fillRect(grid, 102, 13, 43, 2, T.GROUND);
 
+            fillRect(grid, 7, 11, 2, 2, T.HARD);
+            fillRect(grid, 10, 9, 3, 1, T.BRICK);
             grid[9][11] = T.Q_MUSH;
             grid[9][12] = T.Q_FLOWER;
             fillRect(grid, 18, 11, 2, 2, T.HARD);
@@ -1137,11 +1145,11 @@
 
             const enemies = [
                 { type: 'hopper',   x: 23 * TILE, y: 12 * TILE },
-                { type: 'snail',    x: 44 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 45 * TILE, y: 12 * TILE }, // патрулирует между трубами 38 и 50
                 { type: 'hopper',   x: 54 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 82 * TILE, y: 12 * TILE },
-                { type: 'hopper',   x: 90 * TILE, y: 12 * TILE },
-                { type: 'snail',    x: 112 * TILE, y: 12 * TILE }
+                { type: 'snail',    x: 82 * TILE, y: 12 * TILE },
+                { type: 'hopper',   x: 89 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 113 * TILE, y: 12 * TILE } // патрулирует между блоком 107 и лестницей 118
             ];
 
             return {
@@ -1169,6 +1177,8 @@
             fillRect(grid, 72, 13, 27, 2, T.GROUND);
             fillRect(grid, 102, 13, 43, 2, T.GROUND);
 
+            fillRect(grid, 6, 11, 2, 2, T.HARD);
+            fillRect(grid, 9, 9, 3, 1, T.BRICK);
             grid[9][9] = T.Q_MUSH;
             grid[9][10] = T.Q_FLOWER;
             addPipe(grid, 18, 11);
@@ -1202,13 +1212,14 @@
 
             const enemies = [
                 { type: 'goomba',   x: 14 * TILE, y: 12 * TILE },
-                { type: 'armored',  x: 22 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 22 * TILE, y: 12 * TILE }, // патрулирует между трубами 18 и 26
                 { type: 'snail',    x: 41 * TILE, y: 12 * TILE },
                 { type: 'armored',  x: 52 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 65 * TILE, y: 7 * TILE, minX: 62 * TILE, maxX: 71 * TILE },
                 { type: 'snail',    x: 80 * TILE, y: 12 * TILE },
-                { type: 'hopper',   x: 89 * TILE, y: 12 * TILE },
-                { type: 'hedgehog', x: 108 * TILE, y: 12 * TILE }
+                { type: 'hedgehog', x: 88 * TILE, y: 12 * TILE }, // патрулирует между трубой 84 и колонной 92
+                { type: 'armored',  x: 108 * TILE, y: 12 * TILE },
+                { type: 'hopper',   x: 115 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -1248,7 +1259,9 @@
                 fillRect(grid, start, 13, width, 2, T.LAVA);
             }
 
-            // Стартовый гриб и цветок для подготовки
+            // Стартовый гриб и цветок для подготовки (ступенька 6 для подъёма за цветком)
+            fillRect(grid, 6, 11, 2, 2, T.HARD);
+            fillRect(grid, 9, 9, 3, 1, T.BRICK);
             grid[9][9] = T.Q_MUSH;
             grid[9][10] = T.Q_FLOWER;
 
@@ -1277,20 +1290,22 @@
             // Монеты над большой лавой
             for (let c = 78; c <= 83; c++) grid[7][c] = T.COIN;
 
-            // Финальный рывок к замку с хрупким мостиком
+            // Финальный рывок к замку с хрупкими мостиками (без перекрывающей движущейся платформы)
+            fillRect(grid, 87, 11, 2, 2, T.HARD);
             fillRect(grid, 90, 9, 4, 1, T.BRICK);
             grid[9][91] = T.Q_FLOWER;
             grid[9][92] = T.Q_COIN;
-            fillRect(grid, 100, 12, 4, 1, T.CRUMBLE);
+            fillRect(grid, 99, 12, 3, 1, T.CRUMBLE);
+            fillRect(grid, 103, 12, 3, 1, T.CRUMBLE);
 
+            grid[12][107] = T.HARD; // бортик, чтобы ёжик не падал в лаву
             addStairs(grid, 114, 6, true);
             grid[12][126] = T.HARD;
 
             const platforms = [
                 { x: 36 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 35.5 * TILE, maxX: 40 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 85, vy: 0 },
                 { x: 58 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 57 * TILE, maxX: 60 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 75, vy: 0 },
-                { x: 77 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 76.5 * TILE, maxX: 83 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 95, vy: 0 },
-                { x: 99 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 98.5 * TILE, maxX: 104 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 90, vy: 0 }
+                { x: 77 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 76.5 * TILE, maxX: 83 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 95, vy: 0 }
             ];
 
             // Прыгающие из лавы огненные шары
@@ -1310,7 +1325,7 @@
                 { type: 'snail',    x: 69 * TILE, y: 12 * TILE },
                 { type: 'armored',  x: 91 * TILE, y: 12 * TILE },
                 { type: 'bat',      x: 103 * TILE, y: 6.5 * TILE, minX: 98 * TILE, maxX: 107 * TILE },
-                { type: 'hedgehog', x: 110 * TILE, y: 12 * TILE }
+                { type: 'hedgehog', x: 111 * TILE, y: 12 * TILE } // патрулирует между бортиком 107 и лестницей 114
             ];
 
             return {
@@ -1761,7 +1776,7 @@
                             if (idx > unlockedProgress) return;
                             if (isPause && game.state === 'paused') {
                                 sfx.init();
-                                startLevelWithTransition(idx, player.isBig);
+                                startLevelWithTransition(idx, player.isBig, player.hasFire);
                             } else {
                                 startNewGame(idx);
                             }
