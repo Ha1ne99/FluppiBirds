@@ -179,6 +179,92 @@
             margin: 0 0 14px;
         }
 
+        .mechanic-banner {
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #fef08a;
+            background: rgba(251, 208, 0, 0.12);
+            border: 1px solid rgba(251, 208, 0, 0.4);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin: 10px 0 0;
+        }
+
+        /* Сюжетный диалог */
+        .dialogue-card {
+            background: linear-gradient(180deg, #1b213b 0%, #101426 100%);
+            border: 3px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 18px 20px;
+            max-width: 640px;
+            width: 95%;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+            text-align: left;
+        }
+
+        .dialogue-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        #dialoguePortrait {
+            width: 84px;
+            height: 84px;
+            border-radius: 12px;
+            border: 3px solid var(--accent-gold);
+            background: #0b0e1c;
+            flex-shrink: 0;
+            image-rendering: pixelated;
+        }
+
+        .dialogue-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dialogue-speaker {
+            font-size: 11px;
+            color: var(--accent-gold);
+            margin: 0 0 4px;
+            line-height: 1.4;
+        }
+
+        .dialogue-role {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            color: #93c5fd;
+            margin: 0 0 10px;
+        }
+
+        .dialogue-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.55;
+            color: #f1f5f9;
+            min-height: 54px;
+            margin: 0;
+        }
+
+        .dialogue-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .touch-btn.fire-btn {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+            color: #fff;
+            box-shadow: 0 5px 0 #7c2d12;
+            font-size: 18px;
+        }
+
         /* Контейнер игрового поля */
         .canvas-wrapper {
             position: relative;
@@ -427,7 +513,7 @@
                     <div class="controls-grid">
                         <div><b>← → / A D</b> — Движение</div>
                         <div><b>Пробел / Z / W / ↑</b> — Прыжок</div>
-                        <div><b>Shift</b> — Ускорение (Спринт)</div>
+                        <div><b>Shift · E / X</b> — Бег · Огненный шар</div>
                         <div><b>P / R / F</b> — Пауза / Рестарт / Экран</div>
                     </div>
                     <button class="retro-btn primary" id="btnStartGame">▶ НАЧАТЬ ИГРУ</button>
@@ -440,7 +526,26 @@
                 <div class="overlay-card">
                     <h2 class="game-title" id="transWorld">МИР 1-1</h2>
                     <p class="overlay-subtitle" id="transName">Солнечная долина</p>
-                    <p class="overlay-subtitle" id="transLives" style="color: #ff6b6b; font-size: 14px;">♥ × 3</p>
+                    <p class="overlay-subtitle" id="transLives" style="color: #ff6b6b; font-size: 14px; margin-bottom: 8px;">♥ × 3</p>
+                    <div class="mechanic-banner" id="transMechanic"></div>
+                </div>
+            </div>
+
+            <!-- Сюжетный диалог -->
+            <div class="overlay" id="dialogueOverlay">
+                <div class="dialogue-card">
+                    <div class="dialogue-row">
+                        <canvas id="dialoguePortrait" width="84" height="84"></canvas>
+                        <div class="dialogue-content">
+                            <h3 class="dialogue-speaker" id="dialogueSpeaker">ТРУБОПРОВОДЧИК МИША</h3>
+                            <div class="dialogue-role" id="dialogueRole">Друг Васи</div>
+                            <p class="dialogue-text" id="dialogueText"></p>
+                        </div>
+                    </div>
+                    <div class="dialogue-actions">
+                        <button class="retro-btn" id="btnDialogueSkip">ПРОПУСТИТЬ ⏭</button>
+                        <button class="retro-btn gold" id="btnDialogueNext">ДАЛЕЕ ▶</button>
+                    </div>
                 </div>
             </div>
 
@@ -484,6 +589,7 @@
                 <button class="touch-btn" id="touchRight">▶</button>
             </div>
             <div class="touch-group">
+                <button class="touch-btn fire-btn" id="touchFire" title="Огненный шар">🔥</button>
                 <button class="touch-btn sprint-btn" id="touchSprint">БЕГ</button>
                 <button class="touch-btn jump-btn" id="touchJump">ПРЫЖОК</button>
             </div>
@@ -619,6 +725,27 @@
                 const notes = [330, 392, 659, 523, 587, 784];
                 notes.forEach((n, i) => this.tone(n, 0.08, 'square', 0.11, null, i * 0.07));
             }
+
+            fireball() {
+                this.tone(720, 0.09, 'sawtooth', 0.08, 220);
+            }
+
+            spring() {
+                this.tone(240, 0.22, 'triangle', 0.15, 780);
+            }
+
+            starPower() {
+                const notes = [523, 659, 784, 1046, 1318];
+                notes.forEach((n, i) => this.tone(n, 0.06, 'square', 0.09, null, i * 0.045));
+            }
+
+            crumble() {
+                this.tone(130, 0.12, 'sawtooth', 0.09, 60);
+            }
+
+            blip() {
+                this.tone(540, 0.025, 'square', 0.035);
+            }
         }
 
         const sfx = new SoundFX();
@@ -647,12 +774,17 @@
             PIPE_BL: 9,     // Труба низ-лево
             PIPE_BR: 10,    // Труба низ-право
             LAVA: 11,       // Лава
-            COIN: 12        // Свободная монета в воздухе
+            COIN: 12,       // Свободная монета в воздухе
+            Q_FLOWER: 13,   // Блок "?" с Огненным цветком
+            Q_STAR: 14,     // Блок "?" со Звездой неуязвимости
+            SPRING: 15,     // Пружина-батут
+            BLINK: 16,      // Мигающий блок
+            CRUMBLE: 17     // Хрупкий мост над лавой
         };
 
         const SOLID_TILES = new Set([
-            T.GROUND, T.BRICK, T.Q_COIN, T.Q_MUSH, T.USED, T.HARD,
-            T.PIPE_TL, T.PIPE_TR, T.PIPE_BL, T.PIPE_BR
+            T.GROUND, T.BRICK, T.Q_COIN, T.Q_MUSH, T.Q_FLOWER, T.Q_STAR,
+            T.USED, T.HARD, T.PIPE_TL, T.PIPE_TR, T.PIPE_BL, T.PIPE_BR
         ]);
 
         // =========================================================================
@@ -691,12 +823,30 @@
         }
 
         const LEVEL_META = [
-            { id: '1-1', shortName: 'Долина', name: 'Солнечная долина' },
-            { id: '1-2', shortName: 'Подземелье', name: 'Тёмное подземелье' },
-            { id: '1-3', shortName: 'Небо', name: 'Небесные вершины' },
-            { id: '2-1', shortName: 'Лёд', name: 'Ледяные пики' },
-            { id: '2-2', shortName: 'Ночь', name: 'Ночной лес' },
-            { id: '2-3', shortName: 'Крепость', name: 'Огненная крепость' }
+            {
+                id: '1-1', shortName: 'Долина', name: 'Солнечная долина',
+                mechanic: '✨ Механика: блоки «?», Супер-гриб роста и колючие ёжики (прыгни на ёжика и пни клубок!).'
+            },
+            {
+                id: '1-2', shortName: 'Подземелье', name: 'Тёмное подземелье',
+                mechanic: '🔥 Новая механика: Огненный цветок! Найди его в «?» и жми E / X, чтобы бросать огненные шары.'
+            },
+            {
+                id: '1-3', shortName: 'Небо', name: 'Небесные вершины',
+                mechanic: '🌀 Новая механика: красные пружины-батуты (супер-прыжок!) и летучие мыши в воздухе.'
+            },
+            {
+                id: '2-1', shortName: 'Лёд', name: 'Ледяные пики',
+                mechanic: '❄️ Новая механика: скользкий лёд (инерция при беге!) и прыгающие слизни-лягушата.'
+            },
+            {
+                id: '2-2', shortName: 'Ночь', name: 'Ночной лес',
+                mechanic: '⭐ Новая механика: мигающие мосты, Звезда неуязвимости и бронированные жуки (2 прыжка или огонь).'
+            },
+            {
+                id: '2-3', shortName: 'Крепость', name: 'Огненная крепость',
+                mechanic: '💥 Новая механика: хрупкие мосты над лавой (обрушиваются под ногами!) и финальный рывок к боссу.'
+            }
         ];
         const TOTAL_LEVELS = LEVEL_META.length;
 
@@ -764,14 +914,14 @@
             grid[12][122] = T.HARD; // Основание флагштока
 
             const enemies = [
-                { type: 'goomba', x: 19 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 30 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 40 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 61 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 67 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 84 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 95 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 109 * TILE, y: 12 * TILE }
+                { type: 'goomba',   x: 19 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 30 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 40 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 61 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 67 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 84 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 95 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 109 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -820,9 +970,9 @@
             // Скопление монет над первой ямой
             for (let c = 36; c <= 39; c++) grid[8][c] = T.COIN;
 
-            // Кирпичный коридор с врагами и скрытым грибом
+            // Кирпичный коридор с Огненным цветком
             fillRect(grid, 45, 9, 8, 1, T.BRICK);
-            grid[9][48] = T.Q_COIN;
+            grid[9][48] = T.Q_FLOWER;
             grid[9][50] = T.Q_MUSH;
             fillRect(grid, 47, 5, 5, 1, T.BRICK);
             for (let c = 47; c <= 51; c++) grid[4][c] = T.COIN;
@@ -833,7 +983,7 @@
 
             // Бонусная платформа
             fillRect(grid, 82, 9, 6, 1, T.BRICK);
-            grid[9][84] = T.Q_COIN;
+            grid[9][84] = T.Q_FLOWER;
             grid[9][85] = T.Q_COIN;
             for (let c = 82; c <= 87; c++) grid[7][c] = T.COIN;
 
@@ -849,14 +999,14 @@
             ];
 
             const enemies = [
-                { type: 'goomba', x: 16 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 22 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 47 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 51 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 61 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 80 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 86 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 103 * TILE, y: 12 * TILE }
+                { type: 'goomba',   x: 16 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 22 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 47 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 51 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 61 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 80 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 86 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 103 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -886,12 +1036,15 @@
             fillRect(grid, 92, 13, 48, 2, T.GROUND);
 
             grid[9][10] = T.Q_MUSH;
-            grid[9][12] = T.Q_COIN;
+            grid[9][12] = T.Q_FLOWER;
             grid[9][13] = T.Q_COIN;
+            grid[12][15] = T.SPRING; // Первая пружина-батут!
             fillRect(grid, 16, 11, 3, 2, T.HARD);
+            for (let c = 16; c <= 18; c++) grid[7][c] = T.COIN;
 
             fillRect(grid, 35, 9, 5, 1, T.BRICK);
             grid[9][37] = T.Q_COIN;
+            grid[12][41] = T.SPRING;
             addPipe(grid, 43, 11);
 
             for (let c = 54; c <= 58; c++) grid[8][c] = T.COIN;
@@ -900,6 +1053,7 @@
             fillRect(grid, 70, 9, 6, 1, T.BRICK);
             grid[9][72] = T.Q_MUSH;
             grid[9][74] = T.Q_COIN;
+            grid[12][80] = T.SPRING;
             for (let c = 71; c <= 74; c++) grid[6][c] = T.COIN;
 
             addPipe(grid, 98, 11);
@@ -916,12 +1070,15 @@
             ];
 
             const enemies = [
-                { type: 'goomba', x: 14 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 38 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 48 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 75 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 105 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 110 * TILE, y: 12 * TILE }
+                { type: 'goomba',   x: 14 * TILE, y: 12 * TILE },
+                { type: 'bat',      x: 26 * TILE, y: 7 * TILE, minX: 23 * TILE, maxX: 31 * TILE },
+                { type: 'goomba',   x: 38 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 48 * TILE, y: 12 * TILE },
+                { type: 'bat',      x: 56 * TILE, y: 6.5 * TILE, minX: 52 * TILE, maxX: 61 * TILE },
+                { type: 'goomba',   x: 75 * TILE, y: 12 * TILE },
+                { type: 'bat',      x: 87 * TILE, y: 8 * TILE, minX: 83 * TILE, maxX: 93 * TILE },
+                { type: 'hedgehog', x: 105 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 110 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -950,7 +1107,7 @@
             fillRect(grid, 102, 13, 43, 2, T.GROUND);
 
             grid[9][11] = T.Q_MUSH;
-            grid[9][12] = T.Q_COIN;
+            grid[9][12] = T.Q_FLOWER;
             fillRect(grid, 18, 11, 2, 2, T.HARD);
             for (let c = 29; c <= 31; c++) grid[9][c] = T.COIN;
 
@@ -967,6 +1124,7 @@
             grid[9][83] = T.Q_MUSH;
             fillRect(grid, 86, 9, 4, 1, T.BRICK);
             grid[9][88] = T.Q_COIN;
+            grid[12][91] = T.SPRING;
 
             fillRect(grid, 107, 11, 2, 2, T.HARD);
             addStairs(grid, 118, 6, true);
@@ -978,12 +1136,12 @@
             ];
 
             const enemies = [
-                { type: 'goomba', x: 23 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 44 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 54 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 82 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 90 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 112 * TILE, y: 12 * TILE }
+                { type: 'hopper',   x: 23 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 44 * TILE, y: 12 * TILE },
+                { type: 'hopper',   x: 54 * TILE, y: 12 * TILE },
+                { type: 'goomba',   x: 82 * TILE, y: 12 * TILE },
+                { type: 'hopper',   x: 90 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 112 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -1012,40 +1170,45 @@
             fillRect(grid, 102, 13, 43, 2, T.GROUND);
 
             grid[9][9] = T.Q_MUSH;
-            grid[9][10] = T.Q_COIN;
+            grid[9][10] = T.Q_FLOWER;
             addPipe(grid, 18, 11);
             addPipe(grid, 26, 11);
 
             fillRect(grid, 38, 9, 8, 1, T.BRICK);
             grid[9][40] = T.Q_COIN;
-            grid[9][42] = T.Q_MUSH;
+            grid[9][42] = T.Q_STAR; // Звезда неуязвимости!
             grid[9][44] = T.Q_COIN;
             fillRect(grid, 40, 6, 4, 1, T.BRICK);
             for (let c = 40; c <= 43; c++) grid[5][c] = T.COIN;
 
+            // Мигающие блоки над ямой (альтернативный мост + платформа подстраховки)
+            fillRect(grid, 64, 10, 6, 1, T.BLINK);
+            for (let c = 65; c <= 68; c++) grid[8][c] = T.COIN;
+
             fillRect(grid, 76, 11, 2, 2, T.HARD);
             addPipe(grid, 84, 11);
             fillRect(grid, 92, 11, 2, 2, T.HARD);
+            fillRect(grid, 99, 12, 3, 1, T.BLINK); // Мигающий мостик через вторую яму
 
             grid[9][106] = T.Q_COIN;
-            grid[9][107] = T.Q_COIN;
+            grid[9][107] = T.Q_STAR;
             addPipe(grid, 111, 11);
             addStairs(grid, 118, 6, true);
             grid[12][129] = T.HARD;
 
             const platforms = [
-                { x: 64 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 63 * TILE, maxX: 69 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 90, vy: 0 }
+                { x: 64 * TILE, y: 12 * TILE, w: 3 * TILE, h: 16, minX: 63 * TILE, maxX: 69 * TILE, minY: 12 * TILE, maxY: 12 * TILE, vx: 90, vy: 0 }
             ];
 
             const enemies = [
-                { type: 'goomba', x: 14 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 22 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 41 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 52 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 58 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 80 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 89 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 108 * TILE, y: 12 * TILE }
+                { type: 'goomba',   x: 14 * TILE, y: 12 * TILE },
+                { type: 'armored',  x: 22 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 41 * TILE, y: 12 * TILE },
+                { type: 'armored',  x: 52 * TILE, y: 12 * TILE },
+                { type: 'bat',      x: 65 * TILE, y: 7 * TILE, minX: 62 * TILE, maxX: 71 * TILE },
+                { type: 'hedgehog', x: 80 * TILE, y: 12 * TILE },
+                { type: 'hopper',   x: 89 * TILE, y: 12 * TILE },
+                { type: 'armored',  x: 108 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -1085,14 +1248,15 @@
                 fillRect(grid, start, 13, width, 2, T.LAVA);
             }
 
-            // Стартовый гриб для подготовки
+            // Стартовый гриб и цветок для подготовки
             grid[9][9] = T.Q_MUSH;
-            grid[9][10] = T.Q_COIN;
+            grid[9][10] = T.Q_FLOWER;
 
-            // Мостик над первой лавой
-            fillRect(grid, 20, 11, 2, 1, T.HARD);
-            grid[8][20] = T.COIN;
-            grid[8][21] = T.COIN;
+            // Хрупкие мосты над первой лавой
+            fillRect(grid, 18, 12, 5, 1, T.CRUMBLE);
+            grid[9][19] = T.COIN;
+            grid[9][20] = T.COIN;
+            grid[9][21] = T.COIN;
 
             // Боевая площадка
             fillRect(grid, 27, 9, 4, 1, T.BRICK);
@@ -1101,9 +1265,10 @@
 
             // Островки и блоки между лавой
             fillRect(grid, 48, 9, 4, 1, T.BRICK);
-            grid[9][50] = T.Q_MUSH;
+            grid[9][50] = T.Q_STAR;
 
-            // Каменные ступени перед большой лавой
+            // Пружина и каменные ступени перед большой лавой
+            grid[12][64] = T.SPRING;
             fillRect(grid, 66, 11, 2, 2, T.HARD);
             fillRect(grid, 71, 11, 2, 2, T.HARD);
             grid[9][71] = T.COIN;
@@ -1112,10 +1277,11 @@
             // Монеты над большой лавой
             for (let c = 78; c <= 83; c++) grid[7][c] = T.COIN;
 
-            // Финальный рывок к замку
+            // Финальный рывок к замку с хрупким мостиком
             fillRect(grid, 90, 9, 4, 1, T.BRICK);
-            grid[9][91] = T.Q_COIN;
+            grid[9][91] = T.Q_FLOWER;
             grid[9][92] = T.Q_COIN;
+            fillRect(grid, 100, 12, 4, 1, T.CRUMBLE);
 
             addStairs(grid, 114, 6, true);
             grid[12][126] = T.HARD;
@@ -1137,12 +1303,14 @@
             ];
 
             const enemies = [
-                { type: 'goomba', x: 15 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 29 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 49 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 69 * TILE, y: 12 * TILE },
-                { type: 'goomba', x: 91 * TILE, y: 12 * TILE },
-                { type: 'koopa',  x: 110 * TILE, y: 12 * TILE }
+                { type: 'goomba',   x: 15 * TILE, y: 12 * TILE },
+                { type: 'hedgehog', x: 29 * TILE, y: 12 * TILE },
+                { type: 'armored',  x: 49 * TILE, y: 12 * TILE },
+                { type: 'bat',      x: 62 * TILE, y: 6.5 * TILE, minX: 57 * TILE, maxX: 66 * TILE },
+                { type: 'hedgehog', x: 69 * TILE, y: 12 * TILE },
+                { type: 'armored',  x: 91 * TILE, y: 12 * TILE },
+                { type: 'bat',      x: 103 * TILE, y: 6.5 * TILE, minX: 98 * TILE, maxX: 107 * TILE },
+                { type: 'hedgehog', x: 110 * TILE, y: 12 * TILE }
             ];
 
             return {
@@ -1164,7 +1332,7 @@
         // 4. СОСТОЯНИЕ ИГРЫ И ФИЗИКА
         // =========================================================================
         const game = {
-            state: 'start', // start, transition, playing, paused, dying, levelClear, gameOver, victory
+            state: 'start', // start, transition, playing, paused, dying, levelClear, dialogue, gameOver, victory
             levelIndex: 0,
             level: null,
             score: 0,
@@ -1176,22 +1344,28 @@
             animTime: 0,
             stateTimer: 0,
             flagY: 0,
-            items: [],      // Грибы
-            particles: [],  // Осколки кирпичей и искры
-            popups: [],     // Всплывающие очки
-            bumpedBlocks: [] // Анимация подпрыгивающих блоков
+            blinkTimer: 0,
+            crumbleMap: {},
+            items: [],
+            playerFireballs: [],
+            particles: [],
+            popups: [],
+            bumpedBlocks: []
         };
 
         const player = {
             x: 64,
             y: 320,
-            w: 24,
+            w: 26,
             h: 30,
             vx: 0,
             vy: 0,
             facing: 1,
             onGround: false,
             isBig: false,
+            hasFire: false,
+            starTimer: 0,
+            fireCooldown: 0,
             invulnTimer: 0,
             coyoteTimer: 0,
             jumpBuffer: 0,
@@ -1217,10 +1391,210 @@
         const overlays = {
             start: document.getElementById('startOverlay'),
             transition: document.getElementById('transitionOverlay'),
+            dialogue: document.getElementById('dialogueOverlay'),
             paused: document.getElementById('pauseOverlay'),
             gameOver: document.getElementById('gameOverOverlay'),
             victory: document.getElementById('victoryOverlay')
         };
+
+        const STORY_DIALOGUES = {
+            0: [
+                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'Вася, наконец-то ты здесь! Беда приключилась: Дядя Босс Андрюша перекрыл все трубы района и утащил Повариху Машу вместе с секретным рецептом золотых пельменей!' },
+                { who: 'vasya', name: 'СУПЕР ВАСЯ', role: 'Синий герой без кепки', text: 'Ого, вот это наглость! Куда он потащил Машу и нашу кастрюлю?' },
+                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'В сторону Тёмного подземелья! Я припрятал там в блоках «?» Огненный цветок — жми E или X, чтобы метать огненные шары!' }
+            ],
+            1: [
+                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'Отлично прошёл коллектор, дружище! Дальше путь ведёт наверх — через Небесные вершины.' },
+                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'Прыгай там на красные пружины-батуты и берегись летучих мышей, которых Андрюша оставил на посту!' }
+            ],
+            2: [
+                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-повар (по рации)', text: 'Вася, приём! Это я, Маша! Я вырвалась из кладовки, но Дядя Босс Андрюша умчался через Ледяные пики со всеми золотыми пельменями!' },
+                { who: 'vasya', name: 'СУПЕР ВАСЯ', role: 'Синий герой без кепки', text: 'Держись, Маша! Я уже бегу за тобой — ни одна скользкая горка меня не остановит!' }
+            ],
+            3: [
+                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-повар', text: 'Молодец, Вася, согрейся горячим чаем! Впереди Ночной лес — там мигают волшебные мосты и патрулируют бронированные жуки.' },
+                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-повар', text: 'Обязательно найди Звезду неуязвимости, она поможет прорваться прямо к воротам крепости!' }
+            ],
+            4: [
+                { who: 'andryusha', name: 'ДЯДЯ БОСС АНДРЮША', role: 'Хитрый владелец крепости', text: 'Хе-хе, пухляш Вася! Не ожидал, что ты с Мишей и Машей доберёшься до самых ворот!' },
+                { who: 'andryusha', name: 'ДЯДЯ БОСС АНДРЮША', role: 'Хитрый владелец крепости', text: 'Но мою Огненную крепость тебе не пройти: под ногами рушатся мосты, а из лавы бьёт огонь. Удачи, ха-ха!' }
+            ],
+            5: [
+                { who: 'andryusha', name: 'ДЯДЯ БОСС АНДРЮША', role: 'Бывший злодей', text: 'Всё-всё, Вася, сдаюсь! Ты настоящий чемпион! Забирайте свои трубы, пельмени и рецепт — больше вредничать не буду!' },
+                { who: 'masha', name: 'ПОВАРИХА МАША', role: 'Шеф-повар', text: 'Ура! Вася спас кухню! Сегодня устраиваем пир на весь город — пельменей хватит даже Андрюше!' },
+                { who: 'misha', name: 'ТРУБОПРОВОДЧИК МИША', role: 'Лучший друг Васи', text: 'Трубы снова работают на полную мощность! С тобой хоть куда, пухляш Вася!' }
+            ]
+        };
+
+        const dialogueState = { lines: [], idx: 0, charIdx: 0, timer: 0, onDone: null };
+        const portraitCanvas = document.getElementById('dialoguePortrait');
+        const pctx = portraitCanvas.getContext('2d');
+
+        function drawPortrait(who) {
+            pctx.clearRect(0, 0, 84, 84);
+            const bg = who === 'andryusha' ? '#241122' : who === 'masha' ? '#1e293b' : '#10203a';
+            pctx.fillStyle = bg;
+            pctx.fillRect(0, 0, 84, 84);
+
+            if (who === 'misha') {
+                // Трубопроводчик Миша (друг в оранжевой шапке/комбинезоне и с усами)
+                pctx.fillStyle = '#ea580c';
+                pctx.fillRect(16, 56, 52, 28);
+                pctx.fillStyle = '#2563eb';
+                pctx.fillRect(22, 60, 40, 24);
+                pctx.fillStyle = '#fed7aa';
+                pctx.fillRect(24, 24, 36, 34);
+                pctx.fillStyle = '#f97316';
+                pctx.fillRect(20, 10, 44, 18);
+                pctx.fillStyle = '#c2410c';
+                pctx.fillRect(18, 24, 48, 6);
+                pctx.fillStyle = '#ffffff';
+                pctx.fillRect(30, 34, 8, 8);
+                pctx.fillRect(46, 34, 8, 8);
+                pctx.fillStyle = '#111827';
+                pctx.fillRect(33, 36, 4, 5);
+                pctx.fillRect(49, 36, 4, 5);
+                pctx.fillStyle = '#451a03';
+                pctx.fillRect(29, 46, 26, 5);
+                pctx.fillStyle = '#fb923c';
+                pctx.fillRect(38, 41, 8, 5);
+            } else if (who === 'masha') {
+                // Повариха Маша (белый поварской колпак, фартук и румянец)
+                pctx.fillStyle = '#f8fafc';
+                pctx.fillRect(16, 56, 52, 28);
+                pctx.fillStyle = '#f43f5e';
+                pctx.fillRect(26, 56, 32, 8);
+                pctx.fillStyle = '#fed7aa';
+                pctx.fillRect(24, 26, 36, 32);
+                // Волосы
+                pctx.fillStyle = '#92400e';
+                pctx.fillRect(18, 28, 8, 24);
+                pctx.fillRect(58, 28, 8, 24);
+                // Поварской колпак
+                pctx.fillStyle = '#ffffff';
+                pctx.beginPath();
+                pctx.arc(32, 14, 11, 0, Math.PI * 2);
+                pctx.arc(42, 11, 13, 0, Math.PI * 2);
+                pctx.arc(52, 14, 11, 0, Math.PI * 2);
+                pctx.fill();
+                pctx.fillRect(22, 18, 40, 10);
+                pctx.fillStyle = '#cbd5e1';
+                pctx.fillRect(22, 25, 40, 3);
+                // Глаза, румянец и улыбка
+                pctx.fillStyle = '#111827';
+                pctx.fillRect(31, 36, 5, 6);
+                pctx.fillRect(48, 36, 5, 6);
+                pctx.fillStyle = '#fda4af';
+                pctx.fillRect(26, 43, 6, 4);
+                pctx.fillRect(52, 43, 6, 4);
+                pctx.fillStyle = '#be123c';
+                pctx.fillRect(36, 48, 12, 3);
+            } else if (who === 'andryusha') {
+                // Дядя Босс Андрюша (деловой костюм, красный галстук, хитрые брови и очки)
+                pctx.fillStyle = '#18181b';
+                pctx.fillRect(14, 56, 56, 28);
+                pctx.fillStyle = '#ffffff';
+                pctx.fillRect(34, 56, 16, 20);
+                pctx.fillStyle = '#dc2626';
+                pctx.fillRect(39, 58, 6, 22);
+                pctx.fillStyle = '#fed7aa';
+                pctx.fillRect(24, 22, 36, 36);
+                // Зачёсанные тёмные волосы
+                pctx.fillStyle = '#1f2937';
+                pctx.fillRect(22, 12, 40, 12);
+                pctx.fillRect(22, 22, 5, 10);
+                pctx.fillRect(57, 22, 5, 10);
+                // Очки и ухмылка
+                pctx.fillStyle = '#09090b';
+                pctx.fillRect(26, 33, 14, 8);
+                pctx.fillRect(44, 33, 14, 8);
+                pctx.fillRect(40, 35, 4, 3);
+                pctx.fillStyle = '#38bdf8';
+                pctx.fillRect(28, 35, 4, 2);
+                pctx.fillRect(46, 35, 4, 2);
+                pctx.fillStyle = '#3f3f46';
+                pctx.fillRect(30, 47, 24, 4);
+            } else {
+                // Синий пухленький Вася без кепки
+                pctx.fillStyle = '#3b82f6';
+                pctx.fillRect(14, 56, 56, 28);
+                pctx.fillStyle = '#1d4ed8';
+                pctx.fillRect(22, 60, 40, 24);
+                pctx.fillStyle = '#fed7aa';
+                pctx.fillRect(22, 24, 40, 34);
+                // Пышные каштановые волосы без кепки
+                pctx.fillStyle = '#78350f';
+                pctx.fillRect(20, 14, 44, 12);
+                pctx.fillRect(32, 9, 18, 7);
+                pctx.fillRect(19, 24, 5, 10);
+                pctx.fillRect(60, 24, 5, 10);
+                // Глаза, пухлые щёчки и улыбка
+                pctx.fillStyle = '#ffffff';
+                pctx.fillRect(29, 34, 8, 8);
+                pctx.fillRect(47, 34, 8, 8);
+                pctx.fillStyle = '#111827';
+                pctx.fillRect(32, 36, 4, 5);
+                pctx.fillRect(50, 36, 4, 5);
+                pctx.fillStyle = '#fda4af';
+                pctx.fillRect(24, 43, 6, 4);
+                pctx.fillRect(54, 43, 6, 4);
+                pctx.fillStyle = '#9a3412';
+                pctx.fillRect(36, 48, 12, 3);
+            }
+        }
+
+        function renderDialogueLine() {
+            const line = dialogueState.lines[dialogueState.idx];
+            if (!line) return;
+            drawPortrait(line.who);
+            document.getElementById('dialogueSpeaker').textContent = line.name;
+            document.getElementById('dialogueRole').textContent = line.role;
+            document.getElementById('dialogueText').textContent = line.text.slice(0, dialogueState.charIdx);
+            document.getElementById('btnDialogueNext').textContent =
+                dialogueState.idx >= dialogueState.lines.length - 1 ? 'ДАЛЬШЕ ▶' : 'ДАЛЕЕ ▶';
+        }
+
+        function startDialogue(lines, onDone) {
+            if (!lines || !lines.length) {
+                onDone();
+                return;
+            }
+            game.state = 'dialogue';
+            dialogueState.lines = lines;
+            dialogueState.idx = 0;
+            dialogueState.charIdx = 0;
+            dialogueState.timer = 0;
+            dialogueState.onDone = onDone;
+            renderDialogueLine();
+            showOverlay('dialogue');
+        }
+
+        function advanceDialogue() {
+            const line = dialogueState.lines[dialogueState.idx];
+            if (!line) return;
+            if (dialogueState.charIdx < line.text.length) {
+                dialogueState.charIdx = line.text.length;
+                renderDialogueLine();
+                return;
+            }
+            dialogueState.idx++;
+            if (dialogueState.idx >= dialogueState.lines.length) {
+                const cb = dialogueState.onDone;
+                dialogueState.onDone = null;
+                if (cb) cb();
+            } else {
+                dialogueState.charIdx = 0;
+                dialogueState.timer = 0;
+                sfx.blip();
+                renderDialogueLine();
+            }
+        }
+
+        function finishDialogue() {
+            const cb = dialogueState.onDone;
+            dialogueState.onDone = null;
+            if (cb) cb();
+        }
 
         function showOverlay(name) {
             Object.entries(overlays).forEach(([key, el]) => {
@@ -1277,33 +1651,43 @@
             }
         }
 
-        function loadLevel(index, keepBig = false) {
+        function loadLevel(index, keepBig = false, keepFire = false) {
             game.levelIndex = index;
             game.level = buildLevelData(index);
             game.timeLeft = game.level.timeLimit;
             game.timeAcc = 0;
             game.cameraX = 0;
+            game.blinkTimer = 0;
+            game.crumbleMap = {};
             game.items = [];
+            game.playerFireballs = [];
             game.particles = [];
             game.popups = [];
             game.bumpedBlocks = [];
             game.flagY = 4 * TILE + 12;
 
             // Инициализация врагов
-            game.level.enemies = game.level.enemies.map(e => ({
+            game.level.enemies = game.level.enemies.map((e, idx) => ({
                 ...e,
                 w: 28,
-                h: e.type === 'koopa' ? 32 : 28,
-                vx: -65,
+                h: e.type === 'armored' ? 30 : 28,
+                vx: e.type === 'bat' ? -80 : e.type === 'armored' ? -55 : -65,
                 vy: 0,
+                baseY: e.y,
+                phase: idx * 1.3,
+                hopTimer: 0.7 + (idx % 3) * 0.4,
+                hp: e.type === 'armored' ? 2 : 1,
                 state: 'walk', // walk, squished, shell, shellSlide
                 deadTimer: 0,
                 alive: true
             }));
 
             // Сброс игрока
-            player.isBig = keepBig;
-            player.w = 24;
+            player.isBig = keepBig || keepFire;
+            player.hasFire = keepFire;
+            player.starTimer = 0;
+            player.fireCooldown = 0;
+            player.w = 26;
             player.h = player.isBig ? 46 : 30;
             player.x = 3 * TILE;
             player.y = 13 * TILE - player.h;
@@ -1392,14 +1776,18 @@
             });
         }
 
-        function startLevelWithTransition(index, keepBig = false) {
+        function startLevelWithTransition(index, keepBig = false, keepFire = false) {
             if (index < 0 || index >= TOTAL_LEVELS || index > unlockedProgress) return;
-            loadLevel(index, keepBig);
+            loadLevel(index, keepBig, keepFire);
             game.state = 'transition';
-            game.stateTimer = 1.8;
+            game.stateTimer = 2.6;
             document.getElementById('transWorld').textContent = `МИР ${game.level.id}`;
             document.getElementById('transName').textContent = game.level.name;
             document.getElementById('transLives').textContent = `♥ × ${game.lives}`;
+            const mechEl = document.getElementById('transMechanic');
+            if (mechEl) {
+                mechEl.textContent = LEVEL_META[index] ? LEVEL_META[index].mechanic : '';
+            }
             showOverlay('transition');
         }
 
@@ -1411,7 +1799,7 @@
             game.score = 0;
             game.coins = 0;
             game.lives = 3;
-            startLevelWithTransition(startLevelIdx, false);
+            startLevelWithTransition(startLevelIdx, false, false);
         }
 
         // =========================================================================
@@ -1423,6 +1811,20 @@
             if (r < 0) return T.EMPTY;
             if (r >= ROWS) return T.EMPTY;
             return game.level.grid[r][c];
+        }
+
+        function isBlinkSolid() {
+            return (game.blinkTimer % 3.0) < 2.1;
+        }
+
+        function isTileSolid(c, r) {
+            const tile = getTile(c, r);
+            if (tile === T.BLINK) return isBlinkSolid();
+            if (tile === T.CRUMBLE) {
+                const st = game.crumbleMap[`${c},${r}`];
+                return !(st && st.state === 'fallen');
+            }
+            return SOLID_TILES.has(tile);
         }
 
         function setTile(c, r, val) {
@@ -1470,6 +1872,32 @@
                     vx: 85,
                     vy: -120
                 });
+            } else if (tile === T.Q_FLOWER) {
+                setTile(c, r, T.USED);
+                game.bumpedBlocks.push({ c, r, offset: -8, timer: 0.14 });
+                sfx.mushroomAppear();
+                game.items.push({
+                    type: 'flower',
+                    x: c * TILE + 2,
+                    y: (r - 1) * TILE,
+                    w: 28,
+                    h: 28,
+                    vx: 0,
+                    vy: -90
+                });
+            } else if (tile === T.Q_STAR) {
+                setTile(c, r, T.USED);
+                game.bumpedBlocks.push({ c, r, offset: -8, timer: 0.14 });
+                sfx.mushroomAppear();
+                game.items.push({
+                    type: 'star',
+                    x: c * TILE + 2,
+                    y: (r - 1) * TILE,
+                    w: 26,
+                    h: 26,
+                    vx: 105,
+                    vy: -240
+                });
             } else if (tile === T.BRICK) {
                 if (player.isBig) {
                     setTile(c, r, T.EMPTY);
@@ -1487,8 +1915,12 @@
         }
 
         function hurtPlayer() {
-            if (player.invulnTimer > 0 || game.state !== 'playing') return;
-            if (player.isBig) {
+            if (player.invulnTimer > 0 || player.starTimer > 0 || game.state !== 'playing') return;
+            if (player.hasFire) {
+                player.hasFire = false;
+                player.invulnTimer = 2.0;
+                sfx.hurt();
+            } else if (player.isBig) {
                 player.isBig = false;
                 player.y += 16;
                 player.h = 30;
@@ -1497,6 +1929,22 @@
             } else {
                 killPlayer();
             }
+        }
+
+        function shootFireball() {
+            if (game.state !== 'playing' || !player.hasFire || player.fireCooldown > 0) return;
+            if (game.playerFireballs.length >= 3) return;
+            player.fireCooldown = 0.26;
+            sfx.fireball();
+            game.playerFireballs.push({
+                x: player.facing > 0 ? player.x + player.w : player.x - 10,
+                y: player.y + player.h * 0.42,
+                w: 12,
+                h: 12,
+                vx: player.facing * 370,
+                vy: 50,
+                life: 2.2
+            });
         }
 
         function killPlayer() {
@@ -1527,6 +1975,8 @@
 
         function updatePlayer(dt) {
             if (player.invulnTimer > 0) player.invulnTimer -= dt;
+            if (player.starTimer > 0) player.starTimer = Math.max(0, player.starTimer - dt);
+            if (player.fireCooldown > 0) player.fireCooldown = Math.max(0, player.fireCooldown - dt);
 
             // Перенос игрока движущейся платформой
             if (player.onPlatform) {
@@ -1534,9 +1984,11 @@
                 player.y += (player.onPlatform.y - player.onPlatform.prevY);
             }
 
-            const maxSpeed = input.sprint ? 290 : 205;
-            const accel = player.onGround ? 1450 : 950;
-            const friction = player.onGround ? 1300 : 220;
+            const isIce = game.level.theme === 'ice' && player.onGround;
+            const starBoost = player.starTimer > 0 ? 1.22 : 1;
+            const maxSpeed = (input.sprint ? 290 : 205) * starBoost;
+            const accel = player.onGround ? (isIce ? 760 : 1450) : 950;
+            const friction = player.onGround ? (isIce ? 260 : 1300) : 220;
 
             if (input.left) {
                 player.vx -= accel * dt;
@@ -1591,11 +2043,11 @@
             let bottomRow = Math.floor((player.y + player.h - 0.01) / TILE);
 
             for (let r = topRow; r <= bottomRow; r++) {
-                if (player.vx > 0 && SOLID_TILES.has(getTile(rightCol, r))) {
+                if (player.vx > 0 && isTileSolid(rightCol, r)) {
                     player.x = rightCol * TILE - player.w;
                     player.vx = 0;
                     break;
-                } else if (player.vx < 0 && SOLID_TILES.has(getTile(leftCol, r))) {
+                } else if (player.vx < 0 && isTileSolid(leftCol, r)) {
                     player.x = (leftCol + 1) * TILE;
                     player.vx = 0;
                     break;
@@ -1615,10 +2067,17 @@
 
             if (player.vy >= 0) {
                 for (let c = leftCol; c <= rightCol; c++) {
-                    if (SOLID_TILES.has(getTile(c, bottomRow))) {
+                    if (isTileSolid(c, bottomRow)) {
                         player.y = bottomRow * TILE - player.h;
                         player.vy = 0;
                         player.onGround = true;
+                        if (getTile(c, bottomRow) === T.CRUMBLE) {
+                            const key = `${c},${bottomRow}`;
+                            if (!game.crumbleMap[key]) {
+                                game.crumbleMap[key] = { state: 'shaking', timer: 0.6 };
+                                sfx.crumble();
+                            }
+                        }
                         break;
                     }
                 }
@@ -1638,7 +2097,7 @@
                 }
             } else if (player.vy < 0) {
                 for (let c = leftCol; c <= rightCol; c++) {
-                    if (SOLID_TILES.has(getTile(c, topRow))) {
+                    if (isTileSolid(c, topRow)) {
                         player.y = (topRow + 1) * TILE;
                         player.vy = 0;
                         hitBlockFromBelow(c, topRow);
@@ -1647,7 +2106,7 @@
                 }
             }
 
-            // Сбор свободных монет и проверка лавы
+            // Сбор свободных монет, пружины-батуты и проверка лавы
             const c1 = Math.floor(player.x / TILE);
             const c2 = Math.floor((player.x + player.w) / TILE);
             const r1 = Math.floor(player.y / TILE);
@@ -1658,6 +2117,13 @@
                     if (t === T.COIN) {
                         setTile(c, r, T.EMPTY);
                         addCoin(c * TILE + 16, r * TILE + 16);
+                    } else if (t === T.SPRING && player.vy >= 0) {
+                        player.y = r * TILE - player.h + 4;
+                        player.vy = -790;
+                        player.onGround = false;
+                        sfx.spring();
+                        game.bumpedBlocks.push({ c, r, offset: 6, timer: 0.14 });
+                        spawnParticles(c * TILE + 16, r * TILE + 12, '#ef4444', 6);
                     } else if (t === T.LAVA) {
                         killPlayer();
                         return;
@@ -1704,30 +2170,91 @@
                 it.vy = Math.min(600, it.vy + 1200 * dt);
                 it.x += it.vx * dt;
 
-                // Стены для гриба
-                const col = it.vx > 0 ? Math.floor((it.x + it.w) / TILE) : Math.floor(it.x / TILE);
-                const midRow = Math.floor((it.y + it.h / 2) / TILE);
-                if (SOLID_TILES.has(getTile(col, midRow))) {
-                    it.vx = -it.vx;
+                // Стены для бонусов
+                if (it.vx !== 0) {
+                    const col = it.vx > 0 ? Math.floor((it.x + it.w) / TILE) : Math.floor(it.x / TILE);
+                    const midRow = Math.floor((it.y + it.h / 2) / TILE);
+                    if (isTileSolid(col, midRow)) {
+                        it.vx = -it.vx;
+                    }
                 }
 
                 it.y += it.vy * dt;
                 const botRow = Math.floor((it.y + it.h) / TILE);
                 const midCol = Math.floor((it.x + it.w / 2) / TILE);
-                if (SOLID_TILES.has(getTile(midCol, botRow))) {
+                if (isTileSolid(midCol, botRow)) {
                     it.y = botRow * TILE - it.h;
-                    it.vy = 0;
+                    it.vy = it.type === 'star' ? -360 : 0;
                 }
 
                 if (aabb(player, it)) {
                     game.items.splice(i, 1);
-                    sfx.powerup();
-                    if (!player.isBig) {
-                        player.isBig = true;
-                        player.y -= 16;
-                        player.h = 46;
+                    if (it.type === 'mushroom') {
+                        sfx.powerup();
+                        if (!player.isBig) {
+                            player.isBig = true;
+                            player.y -= 16;
+                            player.h = 46;
+                        }
+                        addScore(1000, player.x, player.y - 10, '+1000');
+                    } else if (it.type === 'flower') {
+                        sfx.powerup();
+                        if (!player.isBig) {
+                            player.isBig = true;
+                            player.y -= 16;
+                            player.h = 46;
+                        }
+                        player.hasFire = true;
+                        addScore(1000, player.x, player.y - 10, 'ОГОНЬ!');
+                    } else if (it.type === 'star') {
+                        sfx.starPower();
+                        player.starTimer = 8.0;
+                        addScore(1000, player.x, player.y - 10, 'ЗВЕЗДА!');
                     }
-                    addScore(1000, player.x, player.y - 10, '+1000');
+                }
+            }
+        }
+
+        function updatePlayerFireballs(dt) {
+            for (let i = game.playerFireballs.length - 1; i >= 0; i--) {
+                const fb = game.playerFireballs[i];
+                fb.life -= dt;
+                if (fb.life <= 0) {
+                    game.playerFireballs.splice(i, 1);
+                    continue;
+                }
+                fb.vy = Math.min(550, fb.vy + 1300 * dt);
+                fb.x += fb.vx * dt;
+
+                const sideCol = fb.vx > 0 ? Math.floor((fb.x + fb.w) / TILE) : Math.floor(fb.x / TILE);
+                const midRow = Math.floor((fb.y + fb.h / 2) / TILE);
+                if (isTileSolid(sideCol, midRow)) {
+                    spawnParticles(fb.x + 6, fb.y + 6, '#f97316', 6);
+                    game.playerFireballs.splice(i, 1);
+                    continue;
+                }
+
+                fb.y += fb.vy * dt;
+                const botRow = Math.floor((fb.y + fb.h) / TILE);
+                const midCol = Math.floor((fb.x + fb.w / 2) / TILE);
+                if (isTileSolid(midCol, botRow)) {
+                    fb.y = botRow * TILE - fb.h;
+                    fb.vy = -290;
+                }
+
+                let hit = false;
+                for (const e of game.level.enemies) {
+                    if (e.alive && e.state !== 'squished' && aabb(fb, e)) {
+                        e.alive = false;
+                        sfx.kick();
+                        spawnParticles(e.x + e.w / 2, e.y + e.h / 2, '#f97316', 10);
+                        addScore(e.type === 'armored' ? 300 : 200, e.x, e.y);
+                        hit = true;
+                        break;
+                    }
+                }
+                if (hit || fb.y > VIEW_H + 30) {
+                    game.playerFireballs.splice(i, 1);
                 }
             }
         }
@@ -1745,33 +2272,48 @@
                     continue;
                 }
 
-                e.vy = Math.min(700, e.vy + 1400 * dt);
-                e.x += e.vx * dt;
+                if (e.type === 'bat') {
+                    // Летающий враг: патруль в воздухе по синусоиде
+                    e.x += e.vx * dt;
+                    if (e.minX !== undefined && e.x <= e.minX) { e.x = e.minX; e.vx = Math.abs(e.vx); }
+                    if (e.maxX !== undefined && e.x >= e.maxX) { e.x = e.maxX; e.vx = -Math.abs(e.vx); }
+                    e.y = e.baseY + Math.sin(game.animTime * 4 + e.phase) * 24;
+                } else {
+                    e.vy = Math.min(700, e.vy + 1400 * dt);
+                    e.x += e.vx * dt;
 
-                // Коллизия со стенами
-                const sideCol = e.vx > 0 ? Math.floor((e.x + e.w) / TILE) : Math.floor(e.x / TILE);
-                const midRow = Math.floor((e.y + e.h / 2) / TILE);
-                if (SOLID_TILES.has(getTile(sideCol, midRow))) {
-                    e.vx = -e.vx;
-                    e.x += Math.sign(e.vx) * 2;
+                    // Коллизия со стенами
+                    const sideCol = e.vx > 0 ? Math.floor((e.x + e.w) / TILE) : Math.floor(e.x / TILE);
+                    const midRow = Math.floor((e.y + e.h / 2) / TILE);
+                    if (isTileSolid(sideCol, midRow)) {
+                        e.vx = -e.vx;
+                        e.x += Math.sign(e.vx) * 2;
+                    }
+
+                    e.y += e.vy * dt;
+                    const botRow = Math.floor((e.y + e.h) / TILE);
+                    const c1 = Math.floor((e.x + 4) / TILE);
+                    const c2 = Math.floor((e.x + e.w - 4) / TILE);
+                    if (isTileSolid(c1, botRow) || isTileSolid(c2, botRow)) {
+                        e.y = botRow * TILE - e.h;
+                        e.vy = 0;
+                        if (e.type === 'hopper') {
+                            e.hopTimer -= dt;
+                            if (e.hopTimer <= 0) {
+                                e.vy = -410;
+                                e.hopTimer = 1.35;
+                            }
+                        }
+                    }
+
+                    // Падение врага в яму/лаву
+                    if (e.y > VIEW_H + 40 || getTile(c1, botRow) === T.LAVA) {
+                        e.alive = false;
+                        continue;
+                    }
                 }
 
-                e.y += e.vy * dt;
-                const botRow = Math.floor((e.y + e.h) / TILE);
-                const c1 = Math.floor((e.x + 4) / TILE);
-                const c2 = Math.floor((e.x + e.w - 4) / TILE);
-                if (SOLID_TILES.has(getTile(c1, botRow)) || SOLID_TILES.has(getTile(c2, botRow))) {
-                    e.y = botRow * TILE - e.h;
-                    e.vy = 0;
-                }
-
-                // Падение врага в яму/лаву
-                if (e.y > VIEW_H + 40 || getTile(c1, botRow) === T.LAVA) {
-                    e.alive = false;
-                    continue;
-                }
-
-                // Скользящий панцирь сбивает других врагов
+                // Катящийся ёжик-клубок сбивает других врагов
                 if (e.state === 'shellSlide') {
                     for (const other of enemies) {
                         if (other !== e && other.alive && other.state !== 'squished' && aabb(e, other)) {
@@ -1785,26 +2327,52 @@
 
                 // Взаимодействие с игроком
                 if (game.state === 'playing' && aabb(player, e)) {
-                    const isStomp = player.vy > 0 && (player.y + player.h - player.vy * dt) <= e.y + e.h * 0.55;
+                    if (player.starTimer > 0) {
+                        e.alive = false;
+                        sfx.kick();
+                        spawnParticles(e.x + 14, e.y + 14, '#fde047', 10);
+                        addScore(250, e.x, e.y);
+                        continue;
+                    }
+                    const isStomp = player.vy > 0 && (player.y + player.h - player.vy * dt) <= e.y + e.h * 0.58;
                     if (isStomp) {
-                        player.vy = input.jump ? -440 : -310;
-                        if (e.type === 'goomba') {
+                        player.vy = input.jump ? -460 : -320;
+                        if (e.type === 'goomba' || e.type === 'hopper') {
                             e.state = 'squished';
                             e.deadTimer = 0.45;
                             e.vx = 0;
                             sfx.stomp();
-                            addScore(100, e.x, e.y);
-                        } else if (e.type === 'koopa') {
+                            addScore(e.type === 'hopper' ? 150 : 100, e.x, e.y);
+                        } else if (e.type === 'bat') {
+                            e.alive = false;
+                            sfx.stomp();
+                            spawnParticles(e.x + 14, e.y + 14, '#a855f7', 10);
+                            addScore(150, e.x, e.y);
+                        } else if (e.type === 'armored') {
+                            if (e.hp > 1) {
+                                e.hp = 1;
+                                e.vx = Math.sign(e.vx || -1) * 90;
+                                sfx.kick();
+                                spawnParticles(e.x + 14, e.y + 8, '#94a3b8', 8);
+                                addScore(100, e.x, e.y, 'БРОНЯ!');
+                            } else {
+                                e.state = 'squished';
+                                e.deadTimer = 0.45;
+                                e.vx = 0;
+                                sfx.stomp();
+                                addScore(250, e.x, e.y);
+                            }
+                        } else if (e.type === 'hedgehog') {
                             if (e.state === 'walk') {
                                 e.state = 'shell';
                                 e.vx = 0;
                                 e.h = 22;
-                                e.y += 10;
+                                e.y += 6;
                                 sfx.stomp();
                                 addScore(100, e.x, e.y);
                             } else if (e.state === 'shell') {
                                 e.state = 'shellSlide';
-                                e.vx = (player.x < e.x) ? 320 : -320;
+                                e.vx = (player.x < e.x) ? 330 : -330;
                                 sfx.kick();
                             } else if (e.state === 'shellSlide') {
                                 e.state = 'shell';
@@ -1813,7 +2381,7 @@
                             }
                         }
                     } else if (e.state === 'shell') {
-                        // Пнуть неподвижный панцирь сбоку
+                        // Пнуть свернувшегося ёжика сбоку
                         e.state = 'shellSlide';
                         e.vx = (player.x + player.w / 2 < e.x + e.w / 2) ? 330 : -330;
                         player.x += (e.vx > 0 ? -4 : 4);
@@ -1875,10 +2443,38 @@
                 b.timer -= dt;
                 if (b.timer <= 0) game.bumpedBlocks.splice(i, 1);
             }
+
+            // Хрупкие мосты: тряска -> обрушение -> восстановление
+            for (const key of Object.keys(game.crumbleMap)) {
+                const st = game.crumbleMap[key];
+                st.timer -= dt;
+                if (st.state === 'shaking' && st.timer <= 0) {
+                    st.state = 'fallen';
+                    st.timer = 2.8;
+                    const [cc, rr] = key.split(',').map(Number);
+                    spawnParticles(cc * TILE + 16, rr * TILE + 16, '#78716c', 6);
+                } else if (st.state === 'fallen' && st.timer <= 0) {
+                    delete game.crumbleMap[key];
+                }
+            }
         }
 
         function update(dt) {
             game.animTime += dt;
+
+            if (game.state === 'dialogue') {
+                const line = dialogueState.lines[dialogueState.idx];
+                if (line && dialogueState.charIdx < line.text.length) {
+                    dialogueState.timer += dt;
+                    while (dialogueState.timer >= 0.022 && dialogueState.charIdx < line.text.length) {
+                        dialogueState.timer -= 0.022;
+                        dialogueState.charIdx++;
+                        if (dialogueState.charIdx % 4 === 0) sfx.blip();
+                    }
+                    renderDialogueLine();
+                }
+                return;
+            }
 
             if (game.state === 'transition') {
                 game.stateTimer -= dt;
@@ -1900,7 +2496,7 @@
                         document.getElementById('gameOverScore').textContent = `Супер Вася проиграл! Итоговый счёт: ${game.score}`;
                         showOverlay('gameOver');
                     } else {
-                        startLevelWithTransition(game.levelIndex, false);
+                        startLevelWithTransition(game.levelIndex, false, false);
                     }
                     updateHUD();
                 }
@@ -1928,20 +2524,26 @@
 
                 game.stateTimer -= dt;
                 if (game.stateTimer <= 0) {
-                    if (game.levelIndex < TOTAL_LEVELS - 1) {
-                        startLevelWithTransition(game.levelIndex + 1, player.isBig);
-                    } else {
-                        game.state = 'victory';
-                        sfx.victory();
-                        document.getElementById('victoryStats').textContent =
-                            `Счёт: ${game.score} • Монеты: ${game.coins} • Жизни: ${game.lives}`;
-                        showOverlay('victory');
-                    }
+                    const finishedIdx = game.levelIndex;
+                    const proceed = () => {
+                        if (finishedIdx < TOTAL_LEVELS - 1) {
+                            startLevelWithTransition(finishedIdx + 1, player.isBig, player.hasFire);
+                        } else {
+                            game.state = 'victory';
+                            sfx.victory();
+                            document.getElementById('victoryStats').textContent =
+                                `Счёт: ${game.score} • Монеты: ${game.coins} • Жизни: ${game.lives}`;
+                            showOverlay('victory');
+                        }
+                    };
+                    startDialogue(STORY_DIALOGUES[finishedIdx], proceed);
                 }
                 return;
             }
 
             if (game.state !== 'playing') return;
+
+            game.blinkTimer += dt;
 
             // Таймер уровня
             game.timeLeft -= dt;
@@ -1960,6 +2562,7 @@
             updatePlatforms(dt);
             updatePlayer(dt);
             updateItems(dt);
+            updatePlayerFireballs(dt);
             updateEnemies(dt);
             updateFireballs(dt);
             updateEffects(dt);
@@ -2282,9 +2885,11 @@
                         ctx.fillRect(x + 14, y, 3, 14);
                         ctx.fillRect(x + 7, y + 17, 3, 15);
                         ctx.fillRect(x + 22, y + 17, 3, 15);
-                    } else if (tile === T.Q_COIN || tile === T.Q_MUSH) {
+                    } else if (tile === T.Q_COIN || tile === T.Q_MUSH || tile === T.Q_FLOWER || tile === T.Q_STAR) {
                         const glow = Math.sin(game.animTime * 6 + c * 0.5) > 0;
-                        ctx.fillStyle = glow ? '#fde047' : '#f59e0b';
+                        ctx.fillStyle = tile === T.Q_FLOWER ? (glow ? '#fb923c' : '#ea580c')
+                            : tile === T.Q_STAR ? (glow ? '#f472b6' : '#a855f7')
+                            : (glow ? '#fde047' : '#f59e0b');
                         ctx.fillRect(x, y, TILE, TILE);
                         // Объёмная золотая рамка
                         ctx.fillStyle = '#fef9c3';
@@ -2310,6 +2915,59 @@
                         ctx.fillText('?', x + TILE / 2 + 2, y + TILE / 2 + 3);
                         ctx.fillStyle = '#fffbeb';
                         ctx.fillText('?', x + TILE / 2, y + TILE / 2 + 1);
+                    } else if (tile === T.SPRING) {
+                        const comp = Math.max(0, getBumpOffset(c, r));
+                        ctx.fillStyle = '#64748b';
+                        ctx.fillRect(x + 4, y + TILE - 6, TILE - 8, 6);
+                        // Пружинные витки
+                        ctx.strokeStyle = '#e2e8f0';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.moveTo(x + 8, y + TILE - 6);
+                        ctx.lineTo(x + 24, y + 18 + comp);
+                        ctx.lineTo(x + 8, y + 13 + comp);
+                        ctx.stroke();
+                        // Красная упругая шапка батута
+                        ctx.fillStyle = '#ef4444';
+                        ctx.fillRect(x + 2, y + 8 + comp, TILE - 4, 8);
+                        ctx.fillStyle = '#fca5a5';
+                        ctx.fillRect(x + 4, y + 9 + comp, TILE - 8, 3);
+                        ctx.strokeStyle = '#7f1d1d';
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeRect(x + 2, y + 8 + comp, TILE - 4, 8);
+                    } else if (tile === T.BLINK) {
+                        const phase = game.blinkTimer % 3.0;
+                        const solid = phase < 2.1;
+                        const warn = phase >= 1.5 && phase < 2.1 && Math.floor(game.animTime * 16) % 2 === 0;
+                        ctx.save();
+                        ctx.globalAlpha = !solid ? 0.22 : warn ? 0.55 : 1;
+                        ctx.fillStyle = '#06b6d4';
+                        ctx.fillRect(x, y, TILE, TILE);
+                        ctx.fillStyle = '#67e8f9';
+                        ctx.fillRect(x + 2, y + 2, TILE - 4, 5);
+                        ctx.strokeStyle = '#164e63';
+                        ctx.lineWidth = 2;
+                        ctx.strokeRect(x + 1, y + 1, TILE - 2, TILE - 2);
+                        ctx.restore();
+                    } else if (tile === T.CRUMBLE) {
+                        const st = game.crumbleMap[`${c},${r}`];
+                        if (st && st.state === 'fallen') continue;
+                        const shakeX = st && st.state === 'shaking' ? Math.sin(game.animTime * 55) * 2.5 : 0;
+                        ctx.fillStyle = st ? '#a8a29e' : '#78716c';
+                        ctx.fillRect(x + shakeX, y, TILE, 14);
+                        ctx.fillStyle = '#57534e';
+                        ctx.fillRect(x + shakeX, y + 10, TILE, 4);
+                        // Трещины на хрупком мосту
+                        ctx.strokeStyle = '#1c1917';
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeRect(x + shakeX + 1, y + 1, TILE - 2, 12);
+                        ctx.beginPath();
+                        ctx.moveTo(x + shakeX + 9, y + 1);
+                        ctx.lineTo(x + shakeX + 13, y + 8);
+                        ctx.lineTo(x + shakeX + 10, y + 13);
+                        ctx.moveTo(x + shakeX + 22, y + 2);
+                        ctx.lineTo(x + shakeX + 20, y + 11);
+                        ctx.stroke();
                     } else if (tile === T.USED) {
                         ctx.fillStyle = '#6b4c35';
                         ctx.fillRect(x, y, TILE, TILE);
@@ -2500,7 +3158,7 @@
                 ctx.strokeRect(p.x, p.y, p.w, p.h);
             }
 
-            // Супер-грибы с глазами и обводкой
+            // Бонусы: Супер-гриб, Огненный цветок и Звезда
             for (const it of game.items) {
                 if (it.type === 'mushroom') {
                     ctx.fillStyle = '#fde68a';
@@ -2525,7 +3183,57 @@
                     ctx.arc(it.x + 20, it.y + 8, 3.5, 0, Math.PI * 2);
                     ctx.arc(it.x + 14, it.y + 4, 2.5, 0, Math.PI * 2);
                     ctx.fill();
+                } else if (it.type === 'flower') {
+                    ctx.fillStyle = '#16a34a';
+                    ctx.fillRect(it.x + 12, it.y + 14, 4, 14);
+                    ctx.fillRect(it.x + 6, it.y + 19, 6, 4);
+                    ctx.fillRect(it.x + 16, it.y + 19, 6, 4);
+                    ctx.fillStyle = '#f97316';
+                    ctx.beginPath();
+                    ctx.ellipse(it.x + 14, it.y + 9, 11, 7, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#fde047';
+                    ctx.beginPath();
+                    ctx.ellipse(it.x + 14, it.y + 9, 6, 4, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#111827';
+                    ctx.fillRect(it.x + 11, it.y + 7, 2, 3);
+                    ctx.fillRect(it.x + 15, it.y + 7, 2, 3);
+                } else if (it.type === 'star') {
+                    const cx = it.x + 13;
+                    const cy = it.y + 13;
+                    const hue = (game.animTime * 280) % 360;
+                    ctx.fillStyle = `hsl(${hue}, 95%, 60%)`;
+                    ctx.beginPath();
+                    for (let k = 0; k < 10; k++) {
+                        const rad = k % 2 === 0 ? 13 : 6;
+                        const ang = -Math.PI / 2 + (k * Math.PI) / 5;
+                        const sx = cx + Math.cos(ang) * rad;
+                        const sy = cy + Math.sin(ang) * rad;
+                        if (k === 0) ctx.moveTo(sx, sy);
+                        else ctx.lineTo(sx, sy);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.strokeStyle = '#78350f';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                    ctx.fillStyle = '#111827';
+                    ctx.fillRect(cx - 4, cy - 3, 2, 4);
+                    ctx.fillRect(cx + 2, cy - 3, 2, 4);
                 }
+            }
+
+            // Огненные шары игрока
+            for (const fb of game.playerFireballs) {
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(fb.x + 6, fb.y + 6, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fef08a';
+                ctx.beginPath();
+                ctx.arc(fb.x + 6, fb.y + 6, 3.5, 0, Math.PI * 2);
+                ctx.fill();
             }
 
             // Пылающие огненные шары из лавы
@@ -2613,75 +3321,175 @@
                     ctx.fillStyle = '#ffffff';
                     ctx.fillRect(gx + 10, gy + 18, 2, 2);
                     ctx.fillRect(gx + 16, gy + 18, 2, 2);
-                } else if (e.type === 'koopa') {
-                    const kx = Math.round(e.x);
-                    const ky = Math.round(e.y);
+                } else if (e.type === 'hedgehog') {
+                    const hx = Math.round(e.x);
+                    const hy = Math.round(e.y);
                     const dir = e.vx < 0 ? -1 : 1;
 
                     if (e.state === 'shell' || e.state === 'shellSlide') {
-                        ctx.fillStyle = '#16a34a';
+                        // Свернувшийся колючий ёжик-клубок
+                        const cx = hx + e.w / 2;
+                        const cy = hy + e.h / 2 + 1;
+                        const rot = e.state === 'shellSlide' ? game.animTime * 14 * Math.sign(e.vx || 1) : 0;
+                        ctx.save();
+                        ctx.translate(cx, cy);
+                        ctx.rotate(rot);
+                        ctx.fillStyle = '#57534e';
+                        for (let s = 0; s < 8; s++) {
+                            const a = (s * Math.PI) / 4;
+                            ctx.beginPath();
+                            ctx.moveTo(Math.cos(a - 0.28) * 9, Math.sin(a - 0.28) * 9);
+                            ctx.lineTo(Math.cos(a) * 14, Math.sin(a) * 14);
+                            ctx.lineTo(Math.cos(a + 0.28) * 9, Math.sin(a + 0.28) * 9);
+                            ctx.closePath();
+                            ctx.fill();
+                        }
+                        ctx.fillStyle = '#78350f';
                         ctx.beginPath();
-                        ctx.arc(kx + e.w / 2, ky + e.h - 4, 13, Math.PI, 0);
-                        ctx.closePath();
+                        ctx.arc(0, 0, 10, 0, Math.PI * 2);
                         ctx.fill();
-                        ctx.strokeStyle = '#052e16';
-                        ctx.lineWidth = 2;
-                        ctx.stroke();
-
-                        // Блеск/вращение панциря при скольжении
-                        const stripeShift = e.state === 'shellSlide' ? Math.sin(game.animTime * 26) * 7 : 0;
-                        ctx.fillStyle = '#86efac';
-                        ctx.fillRect(kx + e.w / 2 - 2 + stripeShift, ky + 7, 4, e.h - 12);
-                        ctx.fillStyle = '#fef08a';
-                        ctx.fillRect(kx + 2, ky + e.h - 5, e.w - 4, 5);
+                        ctx.fillStyle = '#d6d3d1';
+                        ctx.beginPath();
+                        ctx.arc(3, -2, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
                     } else {
                         const step = Math.sin(game.animTime * 11) * 2.5;
                         ctx.save();
-                        ctx.translate(kx + e.w / 2, ky);
+                        ctx.translate(hx + e.w / 2, hy);
                         ctx.scale(dir, 1);
 
-                        // Лапки и хвост
-                        ctx.fillStyle = '#f59e0b';
-                        ctx.fillRect(-10 + step, 25, 8, 7);
-                        ctx.fillRect(2 - step, 25, 8, 7);
-                        ctx.fillStyle = '#86efac';
-                        ctx.fillRect(-12, 20, 4, 4);
+                        // Лапки
+                        ctx.fillStyle = '#92400e';
+                        ctx.fillRect(-9 + step, 23, 6, 5);
+                        ctx.fillRect(2 - step, 23, 6, 5);
 
-                        // Сегментированный панцирь
-                        ctx.fillStyle = '#15803d';
+                        // Колючая спинка ёжика
+                        ctx.fillStyle = '#44403c';
                         ctx.beginPath();
-                        ctx.arc(-2, 19, 10.5, Math.PI * 0.5, Math.PI * 1.5);
-                        ctx.lineTo(7, 8);
-                        ctx.lineTo(7, 26);
+                        ctx.moveTo(-14, 21);
+                        ctx.lineTo(-12, 9);
+                        ctx.lineTo(-7, 13);
+                        ctx.lineTo(-5, 3);
+                        ctx.lineTo(0, 9);
+                        ctx.lineTo(3, 2);
+                        ctx.lineTo(6, 10);
+                        ctx.lineTo(7, 23);
+                        ctx.lineTo(-11, 23);
                         ctx.closePath();
                         ctx.fill();
-                        ctx.fillStyle = '#22c55e';
-                        ctx.fillRect(-9, 11, 14, 13);
-                        ctx.fillStyle = '#fef08a';
-                        ctx.fillRect(4, 10, 4, 16);
-                        ctx.strokeStyle = '#052e16';
-                        ctx.lineWidth = 1.5;
-                        ctx.strokeRect(-10, 9, 17, 17);
-                        // Узор шестиугольников на панцире
-                        ctx.strokeStyle = '#86efac';
-                        ctx.lineWidth = 1;
-                        ctx.strokeRect(-7, 12, 8, 8);
+                        ctx.fillStyle = '#78716c';
+                        ctx.fillRect(-9, 13, 12, 8);
 
-                        // Голова стража-черепахи
-                        ctx.fillStyle = '#fde047';
-                        ctx.fillRect(3, 1, 11, 12);
-                        ctx.fillStyle = '#facc15';
-                        ctx.fillRect(11, 5, 4, 6);
-                        // Гребень и глаз
-                        ctx.fillStyle = '#16a34a';
-                        ctx.fillRect(4, 0, 6, 3);
-                        ctx.fillStyle = '#ffffff';
-                        ctx.fillRect(7, 3, 4, 5);
+                        // Мордочка ёжика с чёрным носиком
+                        ctx.fillStyle = '#fde68a';
+                        ctx.fillRect(2, 11, 10, 12);
+                        ctx.fillRect(10, 15, 4, 6);
                         ctx.fillStyle = '#111827';
-                        ctx.fillRect(9, 4, 2, 4);
+                        ctx.fillRect(12, 15, 3, 3);
+                        // Глазик и ушко
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(5, 13, 4, 4);
+                        ctx.fillStyle = '#111827';
+                        ctx.fillRect(7, 14, 2, 3);
+                        ctx.fillStyle = '#f59e0b';
+                        ctx.fillRect(1, 9, 4, 4);
 
                         ctx.restore();
                     }
+                } else if (e.type === 'hopper') {
+                    // Прыгающий слизень-лягушонок
+                    const hx = Math.round(e.x);
+                    const hy = Math.round(e.y);
+                    if (e.state === 'squished') {
+                        ctx.fillStyle = '#0d9488';
+                        ctx.fillRect(hx, hy + e.h - 9, e.w, 9);
+                        continue;
+                    }
+                    const jumpStretch = e.vy < -40 ? -3 : 0;
+                    ctx.fillStyle = '#14b8a6';
+                    ctx.beginPath();
+                    ctx.arc(hx + e.w / 2, hy + 15 + jumpStretch, 12, Math.PI, 0);
+                    ctx.fill();
+                    ctx.fillRect(hx + 2, hy + 14 + jumpStretch, e.w - 4, 10 - jumpStretch);
+                    ctx.strokeStyle = '#134e4a';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(hx + 2, hy + 13 + jumpStretch, e.w - 4, 11 - jumpStretch);
+                    ctx.fillStyle = '#0f766e';
+                    ctx.fillRect(hx + 1, hy + 22, 8, 6);
+                    ctx.fillRect(hx + e.w - 9, hy + 22, 8, 6);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(hx + 5, hy + 5 + jumpStretch, 6, 7);
+                    ctx.fillRect(hx + 17, hy + 5 + jumpStretch, 6, 7);
+                    ctx.fillStyle = '#111827';
+                    ctx.fillRect(hx + 7, hy + 7 + jumpStretch, 3, 4);
+                    ctx.fillRect(hx + 19, hy + 7 + jumpStretch, 3, 4);
+                } else if (e.type === 'bat') {
+                    // Летучая мышь
+                    const bx = Math.round(e.x);
+                    const by = Math.round(e.y);
+                    const flap = Math.sin(game.animTime * 18) * 6;
+                    ctx.fillStyle = '#6b21a8';
+                    ctx.beginPath();
+                    ctx.moveTo(bx + 14, by + 13);
+                    ctx.lineTo(bx - 6, by + 6 + flap);
+                    ctx.lineTo(bx + 4, by + 18);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(bx + 14, by + 13);
+                    ctx.lineTo(bx + 34, by + 6 + flap);
+                    ctx.lineTo(bx + 24, by + 18);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.fillStyle = '#4c1d95';
+                    ctx.beginPath();
+                    ctx.arc(bx + 14, by + 14, 9, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillRect(bx + 7, by + 3, 4, 6);
+                    ctx.fillRect(bx + 17, by + 3, 4, 6);
+                    ctx.fillStyle = '#fde047';
+                    ctx.fillRect(bx + 9, by + 11, 3, 3);
+                    ctx.fillRect(bx + 16, by + 11, 3, 3);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(bx + 10, by + 17, 2, 3);
+                    ctx.fillRect(bx + 16, by + 17, 2, 3);
+                } else if (e.type === 'armored') {
+                    // Бронированный жук-танк
+                    const ax = Math.round(e.x);
+                    const ay = Math.round(e.y);
+                    if (e.state === 'squished') {
+                        ctx.fillStyle = '#ea580c';
+                        ctx.fillRect(ax, ay + e.h - 9, e.w, 9);
+                        continue;
+                    }
+                    const dir = e.vx < 0 ? -1 : 1;
+                    const step = Math.sin(game.animTime * 12) * 2.5;
+                    ctx.save();
+                    ctx.translate(ax + e.w / 2, ay);
+                    ctx.scale(dir, 1);
+
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(-10 + step, 24, 6, 6);
+                    ctx.fillRect(4 - step, 24, 6, 6);
+
+                    ctx.fillStyle = e.hp > 1 ? '#475569' : '#ea580c';
+                    ctx.beginPath();
+                    ctx.arc(0, 20, 13, Math.PI, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.strokeStyle = '#0f172a';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    if (e.hp > 1) {
+                        ctx.fillStyle = '#cbd5e1';
+                        ctx.fillRect(-3, 2, 5, 6);
+                        ctx.fillRect(10, 12, 5, 4);
+                    }
+                    ctx.fillStyle = e.hp > 1 ? '#38bdf8' : '#fef08a';
+                    ctx.fillRect(5, 13, 6, 4);
+                    ctx.restore();
                 }
             }
         }
@@ -2697,15 +3505,23 @@
             const big = player.isBig;
             const dir = player.facing;
 
-            // Тень под Васей, когда он на земле
+            // Тень под Васей
             if (player.onGround) {
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.26)';
                 ctx.beginPath();
-                ctx.ellipse(px + pw / 2, py + ph + 1, pw * 0.48, 3, 0, 0, Math.PI * 2);
+                ctx.ellipse(px + pw / 2, py + ph + 1, pw * 0.54, 3.5, 0, 0, Math.PI * 2);
                 ctx.fill();
             }
 
-            // Переворачиваем систему координат по горизонтали относительно центра Васи
+            // Радужное сияние под Звездой неуязвимости
+            if (player.starTimer > 0) {
+                const hue = (game.animTime * 360) % 360;
+                ctx.fillStyle = `hsla(${hue}, 95%, 60%, 0.38)`;
+                ctx.beginPath();
+                ctx.ellipse(px + pw / 2, py + ph / 2, pw * 0.85, ph * 0.65, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
             ctx.translate(px + pw / 2, py);
             ctx.scale(dir, 1);
 
@@ -2713,70 +3529,80 @@
             const running = player.onGround && Math.abs(player.vx) > 15;
             const stride = !player.onGround ? 4 : running ? Math.sin(player.walkFrame * 2.3) * 4 : 0;
 
-            // Задняя рука
-            ctx.fillStyle = '#b91c1c';
-            ctx.fillRect(-hw + 1 - stride * 0.5, big ? 17 : 11, 5, big ? 10 : 7);
+            // Палитра: синий пухленький Вася (или с огненной отделкой)
+            const sweaterMain = player.hasFire ? '#38bdf8' : '#3b82f6';
+            const sweaterShade = player.hasFire ? '#0284c7' : '#2563eb';
+            const overallColor = player.hasFire ? '#1e40af' : '#1d4ed8';
+            const cuffColor = player.hasFire ? '#fb923c' : '#93c5fd';
+
+            // Задняя пухлая рука
+            ctx.fillStyle = sweaterShade;
+            ctx.fillRect(-hw - 1 - stride * 0.5, big ? 18 : 11, 6, big ? 10 : 7);
             ctx.fillStyle = '#fde68a';
-            ctx.fillRect(-hw + 1 - stride * 0.5, big ? 25 : 16, 4, 4);
+            ctx.fillRect(-hw - 1 - stride * 0.5, big ? 26 : 16, 5, 4);
 
             // Ноги и ботинки
             ctx.fillStyle = '#1e3a8a';
-            ctx.fillRect(-7 - stride * 0.6, ph - (big ? 12 : 9), 6, big ? 7 : 5);
-            ctx.fillRect(1 + stride * 0.6, ph - (big ? 12 : 9), 6, big ? 7 : 5);
+            ctx.fillRect(-8 - stride * 0.6, ph - (big ? 12 : 9), 7, big ? 7 : 5);
+            ctx.fillRect(1 + stride * 0.6, ph - (big ? 12 : 9), 7, big ? 7 : 5);
             ctx.fillStyle = '#451a03';
-            ctx.fillRect(-8 - stride * 0.6, ph - 5, 8, 5);
-            ctx.fillRect(1 + stride * 0.6, ph - 5, 8, 5);
+            ctx.fillRect(-9 - stride * 0.6, ph - 5, 9, 5);
+            ctx.fillRect(1 + stride * 0.6, ph - 5, 9, 5);
 
-            // Синий комбинезон + лямки + золотые пуговицы
+            // Пухленькое туловище в синей кофте и синем комбинезоне
             const bodyTop = big ? 16 : 10;
-            ctx.fillStyle = '#dc2626';
-            ctx.fillRect(-hw + 2, bodyTop, pw - 4, big ? 10 : 7);
-            ctx.fillStyle = '#2563eb';
-            ctx.fillRect(-hw + 3, bodyTop + (big ? 6 : 4), pw - 6, big ? 14 : 9);
-            ctx.fillRect(-hw + 4, bodyTop + 1, 3, big ? 6 : 4);
-            ctx.fillRect(hw - 7, bodyTop + 1, 3, big ? 6 : 4);
+            const bellyH = big ? 21 : 14;
+            ctx.fillStyle = sweaterMain;
+            ctx.beginPath();
+            ctx.ellipse(0, bodyTop + bellyH / 2, hw + 2, bellyH / 2 + 1, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = overallColor;
+            ctx.beginPath();
+            ctx.ellipse(0, bodyTop + bellyH * 0.62, hw + 1, bellyH * 0.44, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillRect(-hw + 3, bodyTop + 1, 4, big ? 7 : 4);
+            ctx.fillRect(hw - 7, bodyTop + 1, 4, big ? 7 : 4);
             ctx.fillStyle = '#facc15';
-            ctx.fillRect(-hw + 5, bodyTop + (big ? 7 : 4), 2, 2);
-            ctx.fillRect(hw - 6, bodyTop + (big ? 7 : 4), 2, 2);
+            ctx.fillRect(-hw + 4, bodyTop + (big ? 8 : 5), 2, 2);
+            ctx.fillRect(hw - 6, bodyTop + (big ? 8 : 5), 2, 2);
 
-            // Передняя рука (поднята вверх в прыжке)
-            const armY = !player.onGround ? (big ? 10 : 6) : (big ? 18 : 11) + stride * 0.4;
-            ctx.fillStyle = '#ef4444';
-            ctx.fillRect(-1 + stride * 0.4, armY, 6, big ? 9 : 6);
+            // Передняя пухлая рука
+            const armY = !player.onGround ? (big ? 11 : 6) : (big ? 18 : 11) + stride * 0.4;
+            ctx.fillStyle = sweaterMain;
+            ctx.fillRect(-1 + stride * 0.4, armY, 7, big ? 9 : 6);
+            ctx.fillStyle = cuffColor;
+            ctx.fillRect(-1 + stride * 0.4, armY + (big ? 6 : 4), 7, 2);
             ctx.fillStyle = '#fde68a';
-            ctx.fillRect(0 + stride * 0.4, armY + (big ? 7 : 5), 5, 4);
+            ctx.fillRect(0 + stride * 0.4, armY + (big ? 8 : 5), 5, 4);
 
-            // Голова, ухо, волосы, нос, глаз и усы
+            // Пухленькое лицо БЕЗ КЕПОЧКИ с волосами и румянцем
             const headY = big ? 4 : 2;
-            const headH = big ? 13 : 10;
+            const headH = big ? 14 : 11;
             ctx.fillStyle = '#fed7aa';
-            ctx.fillRect(-hw + 4, headY, pw - 8, headH);
-            // Волосы сзади
-            ctx.fillStyle = '#451a03';
-            ctx.fillRect(-hw + 3, headY + 2, 4, headH - 3);
-            // Нос
-            ctx.fillStyle = '#fdba74';
-            ctx.fillRect(hw - 4, headY + (big ? 5 : 4), 4, big ? 4 : 3);
-            // Глаз (белок + зрачок)
+            ctx.beginPath();
+            ctx.ellipse(0, headY + headH / 2, hw - 1, headH / 2 + 1, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Пышные каштановые волосы на макушке (без кепки)
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(-hw + 1, headY - 2, pw - 4, big ? 5 : 4);
+            ctx.fillRect(-hw, headY + 1, 5, headH - 3);
+            ctx.fillRect(-2, headY - 4, 6, 3);
+            ctx.fillStyle = '#92400e';
+            ctx.fillRect(1, headY - 2, 5, 2);
+
+            // Глаз, пухлый румянец, носик и улыбка
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(2, headY + (big ? 3 : 2), 4, big ? 4 : 3);
             ctx.fillStyle = '#111827';
             ctx.fillRect(4, headY + (big ? 4 : 2), 2, big ? 3 : 3);
-            // Усы
-            ctx.fillStyle = '#451a03';
-            ctx.fillRect(1, headY + (big ? 9 : 7), 8, 2);
-            ctx.fillRect(3, headY + (big ? 8 : 6), 4, 1);
-
-            // Фирменная кепка Васи с эмблемой и козырьком
-            ctx.fillStyle = '#e52521';
-            ctx.fillRect(-hw + 3, 0, pw - 6, big ? 7 : 5);
-            ctx.fillStyle = '#b91c1c';
-            ctx.fillRect(-hw + 2, big ? 4 : 3, pw - 1, 3);
-            // Белая нашивка на кепке
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 1, 5, big ? 4 : 3);
-            ctx.fillStyle = '#e52521';
-            ctx.fillRect(2, 2, 1, big ? 2 : 1);
+            ctx.fillStyle = '#fb7185';
+            ctx.fillRect(-2, headY + (big ? 8 : 6), 4, 2);
+            ctx.fillStyle = '#fdba74';
+            ctx.fillRect(hw - 3, headY + (big ? 5 : 4), 3, 3);
+            ctx.fillStyle = '#9a3412';
+            ctx.fillRect(2, headY + (big ? 10 : 8), 5, 2);
 
             ctx.restore();
         }
@@ -2888,21 +3714,35 @@
             el.addEventListener('pointerleave', release);
         }
 
+        document.getElementById('btnDialogueNext').addEventListener('click', advanceDialogue);
+        document.getElementById('btnDialogueSkip').addEventListener('click', finishDialogue);
+
         bindTouchButton('touchLeft', () => { input.left = true; }, () => { input.left = false; });
         bindTouchButton('touchRight', () => { input.right = true; }, () => { input.right = false; });
         bindTouchButton('touchSprint', () => { input.sprint = true; }, () => { input.sprint = false; });
+        bindTouchButton('touchFire', () => { shootFireball(); }, () => {});
         bindTouchButton('touchJump',
             () => { if (!input.jump) input.jumpPressed = true; input.jump = true; },
             () => { input.jump = false; }
         );
 
         window.addEventListener('keydown', (e) => {
+            if (game.state === 'dialogue') {
+                if (e.code === 'Space' || e.code === 'Enter') {
+                    e.preventDefault();
+                    advanceDialogue();
+                } else if (e.code === 'Escape') {
+                    finishDialogue();
+                }
+                return;
+            }
             if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'Space'].includes(e.code) && game.state !== 'start') {
                 e.preventDefault();
             }
             if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
             if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
             if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') input.sprint = true;
+            if (e.code === 'KeyE' || e.code === 'KeyX') shootFireball();
             if (e.code === 'Space' || e.code === 'KeyZ' || e.code === 'ArrowUp' || e.code === 'KeyW') {
                 if (!input.jump) input.jumpPressed = true;
                 input.jump = true;
@@ -2910,7 +3750,7 @@
             if (e.code === 'KeyP' || e.code === 'Escape') togglePause();
             if (e.code === 'KeyF') setWideMode(!document.body.classList.contains('wide-mode'));
             if (e.code === 'KeyR' && (game.state === 'playing' || game.state === 'paused')) {
-                startLevelWithTransition(game.levelIndex, false);
+                startLevelWithTransition(game.levelIndex, false, false);
             }
         });
 
