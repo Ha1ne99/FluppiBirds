@@ -665,8 +665,8 @@
 
             // Трубы
             addPipe(grid, 25, 11);
-            addPipe(grid, 34, 10);
-            addPipe(grid, 51, 9);
+            addPipe(grid, 34, 11);
+            addPipe(grid, 51, 11);
 
             // Монеты над пропастью
             grid[9][44] = T.COIN;
@@ -687,7 +687,7 @@
             fillRect(grid, 82, 9, 4, 1, T.BRICK);
             grid[9][83] = T.Q_COIN;
             grid[9][84] = T.Q_COIN;
-            addPipe(grid, 91, 10);
+            addPipe(grid, 91, 11);
 
             // Ступеньки перед пропастью
             addStairs(grid, 98, 4, true);
@@ -745,11 +745,11 @@
             grid[9][13] = T.Q_COIN;
 
             // Подземные колонны и бонусные монеты
-            fillRect(grid, 19, 10, 2, 3, T.HARD);
-            fillRect(grid, 25, 8, 2, 5, T.HARD);
-            grid[7][25] = T.COIN;
-            grid[7][26] = T.COIN;
-            fillRect(grid, 30, 10, 2, 3, T.HARD);
+            fillRect(grid, 19, 11, 2, 2, T.HARD);
+            fillRect(grid, 25, 11, 2, 2, T.HARD);
+            grid[9][25] = T.COIN;
+            grid[9][26] = T.COIN;
+            fillRect(grid, 30, 11, 2, 2, T.HARD);
 
             // Скопление монет над первой ямой
             for (let c = 36; c <= 39; c++) grid[8][c] = T.COIN;
@@ -762,8 +762,8 @@
             for (let c = 47; c <= 51; c++) grid[4][c] = T.COIN;
 
             // Трубы в подземелье
-            addPipe(grid, 57, 10);
-            addPipe(grid, 76, 9);
+            addPipe(grid, 57, 11);
+            addPipe(grid, 76, 11);
 
             // Бонусная платформа
             fillRect(grid, 82, 9, 6, 1, T.BRICK);
@@ -778,7 +778,7 @@
 
             const platforms = [
                 { x: 36 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 35.5 * TILE, maxX: 38.5 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 65, vy: 0 },
-                { x: 65 * TILE, y: 10 * TILE, w: 3 * TILE, h: 16, minX: 64.5 * TILE, maxX: 69 * TILE, minY: 10 * TILE, maxY: 10 * TILE, vx: 80, vy: 0 },
+                { x: 65 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 64.5 * TILE, maxX: 69 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 80, vy: 0 },
                 { x: 95.5 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 95.5 * TILE, maxX: 95.5 * TILE, minY: 7.5 * TILE, maxY: 12 * TILE, vx: 0, vy: 70 }
             ];
 
@@ -850,9 +850,9 @@
 
             // Каменные ступени перед большой лавой
             fillRect(grid, 66, 11, 2, 2, T.HARD);
-            fillRect(grid, 71, 10, 2, 3, T.HARD);
-            grid[8][71] = T.COIN;
-            grid[8][72] = T.COIN;
+            fillRect(grid, 71, 11, 2, 2, T.HARD);
+            grid[9][71] = T.COIN;
+            grid[9][72] = T.COIN;
 
             // Монеты над большой лавой
             for (let c = 78; c <= 83; c++) grid[7][c] = T.COIN;
@@ -866,9 +866,9 @@
             grid[12][126] = T.HARD;
 
             const platforms = [
-                { x: 36 * TILE, y: 10.5 * TILE, w: 3 * TILE, h: 16, minX: 35.5 * TILE, maxX: 40 * TILE, minY: 10.5 * TILE, maxY: 10.5 * TILE, vx: 85, vy: 0 },
-                { x: 58 * TILE, y: 10 * TILE, w: 3 * TILE, h: 16, minX: 57 * TILE, maxX: 60 * TILE, minY: 10 * TILE, maxY: 10 * TILE, vx: 75, vy: 0 },
-                { x: 77 * TILE, y: 10 * TILE, w: 3 * TILE, h: 16, minX: 76.5 * TILE, maxX: 83 * TILE, minY: 10 * TILE, maxY: 10 * TILE, vx: 95, vy: 0 },
+                { x: 36 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 35.5 * TILE, maxX: 40 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 85, vy: 0 },
+                { x: 58 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 57 * TILE, maxX: 60 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 75, vy: 0 },
+                { x: 77 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 76.5 * TILE, maxX: 83 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 95, vy: 0 },
                 { x: 99 * TILE, y: 11 * TILE, w: 3 * TILE, h: 16, minX: 98.5 * TILE, maxX: 104 * TILE, minY: 11 * TILE, maxY: 11 * TILE, vx: 90, vy: 0 }
             ];
 
@@ -1231,7 +1231,7 @@
             }
 
             if (player.jumpBuffer > 0 && player.coyoteTimer > 0) {
-                player.vy = -545;
+                player.vy = -585;
                 player.onGround = false;
                 player.onPlatform = null;
                 player.coyoteTimer = 0;
