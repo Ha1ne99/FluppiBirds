@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>Arcade Hub — Выбор игры</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" referrerpolicy="no-referrer">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕹️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="header">
+      <div class="badge">PLAYER 1 READY</div>
+      <h1>ARCADE HUB</h1>
+      <p class="subtitle">Выбери игру, чтобы начать</p>
+    </header>
+
+    <main>
+      <div id="games-grid" class="games-grid" aria-live="polite"></div>
+    </main>
+
+    <footer class="footer">
+      <span id="games-count">Доступно игр: 0</span>
+    </footer>
+  </div>
+
+  <script src="games.js" defer></script>
+</body>
+</html>

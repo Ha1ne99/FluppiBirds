@@ -1,0 +1,248 @@
+:root {
+  color-scheme: dark;
+  --bg: #1a1033;
+  --panel: #2a1c55;
+  --panel-hover: #36246d;
+  --ink: #fff3c4;
+  --muted: #9a8fc4;
+  --btn: #ffcc00;
+  --btn-ink: #1a1033;
+  --line: #0b0618;
+  --pink: #ff4d8d;
+  --cyan: #27e1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px 40px;
+  user-select: none;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.12) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.container {
+  width: min(100%, 820px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.badge {
+  font-size: 0.55rem;
+  color: var(--cyan);
+  background: var(--line);
+  border: 3px solid var(--cyan);
+  padding: 6px 12px;
+  letter-spacing: 1px;
+}
+
+h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 5vw, 2.2rem);
+  line-height: 1.4;
+  color: var(--btn);
+  text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 var(--line);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.65rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: var(--panel);
+  border: 4px solid var(--line);
+  box-shadow:
+    0 0 0 4px var(--btn),
+    0 0 0 8px var(--line),
+    10px 10px 0 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+  overflow: hidden;
+}
+
+.game-card:hover {
+  transform: translate(-3px, -3px);
+  background: var(--panel-hover);
+}
+
+.game-card:active {
+  transform: translate(3px, 3px);
+}
+
+.game-card:focus-visible {
+  outline: 3px dashed var(--cyan);
+  outline-offset: 8px;
+}
+
+.card-cover {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-bottom: 4px solid var(--line);
+  overflow: hidden;
+}
+
+.card-cover--mario {
+  background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 68%, #22c55e 68%, #15803d 100%);
+}
+
+.card-cover--fluppi {
+  background: linear-gradient(180deg, #3b3a72 0%, #d9708c 55%, #ffc58a 100%);
+}
+
+.card-cover--soon {
+  background: linear-gradient(135deg, #24194a 0%, #160e30 100%);
+}
+
+.card-icon {
+  font-size: 4rem;
+  line-height: 1;
+  filter: drop-shadow(4px 4px 0 rgba(11, 6, 24, 0.8));
+}
+
+.card-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.45rem;
+  padding: 5px 8px;
+  background: var(--line);
+  color: var(--btn);
+  border: 2px solid var(--btn);
+}
+
+.card-body {
+  padding: 18px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.card-title {
+  margin: 0;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--btn);
+  text-shadow: 2px 2px 0 var(--line);
+}
+
+.card-desc {
+  margin: 0;
+  font-size: 0.52rem;
+  line-height: 1.9;
+  color: var(--ink);
+  opacity: 0.9;
+  flex: 1;
+}
+
+.play-btn {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 0.72rem;
+  padding: 12px 14px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  box-shadow:
+    inset -4px -4px 0 rgba(0, 0, 0, 0.25),
+    inset 4px 4px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 3px var(--line),
+    4px 4px 0 3px var(--line);
+}
+
+.game-card:hover .play-btn {
+  background: var(--pink);
+  color: #ffffff;
+}
+
+.game-card.is-soon {
+  opacity: 0.65;
+  cursor: default;
+  box-shadow:
+    0 0 0 4px var(--muted),
+    0 0 0 8px var(--line),
+    8px 8px 0 8px rgba(0, 0, 0, 0.35);
+}
+
+.game-card.is-soon:hover,
+.game-card.is-soon:active {
+  transform: none;
+  background: var(--panel);
+}
+
+.game-card.is-soon .play-btn {
+  background: var(--line);
+  color: var(--muted);
+  box-shadow: 0 0 0 3px var(--muted);
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.52rem;
+  color: var(--muted);
+  padding-top: 8px;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px 32px;
+  }
+
+  .games-grid {
+    gap: 20px;
+  }
+}
