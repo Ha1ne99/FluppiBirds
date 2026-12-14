@@ -1191,9 +1191,9 @@
             fillRect(grid, 40, 6, 4, 1, T.BRICK);
             for (let c = 40; c <= 43; c++) grid[5][c] = T.COIN;
 
-            // Мигающие блоки над ямой (альтернативный мост + платформа подстраховки)
-            fillRect(grid, 64, 10, 6, 1, T.BLINK);
-            for (let c = 65; c <= 68; c++) grid[8][c] = T.COIN;
+            // Миготливий міст над першою ямою (чистий прохід без платформи знизу)
+            fillRect(grid, 64, 12, 7, 1, T.BLINK);
+            for (let c = 65; c <= 69; c++) grid[10][c] = T.COIN;
 
             fillRect(grid, 76, 11, 2, 2, T.HARD);
             addPipe(grid, 84, 11);
@@ -1206,9 +1206,7 @@
             addStairs(grid, 118, 6, true);
             grid[12][129] = T.HARD;
 
-            const platforms = [
-                { x: 64 * TILE, y: 12 * TILE, w: 3 * TILE, h: 16, minX: 63 * TILE, maxX: 69 * TILE, minY: 12 * TILE, maxY: 12 * TILE, vx: 90, vy: 0 }
-            ];
+            const platforms = [];
 
             const enemies = [
                 { type: 'goomba',   x: 14 * TILE, y: 12 * TILE },
@@ -1828,7 +1826,7 @@
         }
 
         function isBlinkSolid() {
-            return (game.blinkTimer % 3.0) < 2.1;
+            return (game.blinkTimer % 3.4) < 2.4;
         }
 
         function isTileSolid(c, r) {
@@ -2969,18 +2967,25 @@
                         ctx.lineWidth = 1.5;
                         ctx.strokeRect(x + 2, y + 8 + comp, TILE - 4, 8);
                     } else if (tile === T.BLINK) {
-                        const phase = game.blinkTimer % 3.0;
-                        const solid = phase < 2.1;
-                        const warn = phase >= 1.5 && phase < 2.1 && Math.floor(game.animTime * 16) % 2 === 0;
+                        const phase = game.blinkTimer % 3.4;
+                        const solid = phase < 2.4;
+                        const warn = phase >= 1.7 && phase < 2.4 && Math.floor(game.animTime * 16) % 2 === 0;
                         ctx.save();
-                        ctx.globalAlpha = !solid ? 0.22 : warn ? 0.55 : 1;
-                        ctx.fillStyle = '#06b6d4';
-                        ctx.fillRect(x, y, TILE, TILE);
-                        ctx.fillStyle = '#67e8f9';
-                        ctx.fillRect(x + 2, y + 2, TILE - 4, 5);
-                        ctx.strokeStyle = '#164e63';
-                        ctx.lineWidth = 2;
-                        ctx.strokeRect(x + 1, y + 1, TILE - 2, TILE - 2);
+                        if (!solid) {
+                            ctx.strokeStyle = 'rgba(103, 232, 249, 0.38)';
+                            ctx.lineWidth = 1.5;
+                            ctx.setLineDash([4, 4]);
+                            ctx.strokeRect(x + 1, y + 1, TILE - 2, TILE - 2);
+                        } else {
+                            ctx.globalAlpha = warn ? 0.55 : 1;
+                            ctx.fillStyle = warn ? '#f59e0b' : '#06b6d4';
+                            ctx.fillRect(x, y, TILE, TILE);
+                            ctx.fillStyle = warn ? '#fef08a' : '#67e8f9';
+                            ctx.fillRect(x + 2, y + 2, TILE - 4, 5);
+                            ctx.strokeStyle = '#164e63';
+                            ctx.lineWidth = 2;
+                            ctx.strokeRect(x + 1, y + 1, TILE - 2, TILE - 2);
+                        }
                         ctx.restore();
                     } else if (tile === T.CRUMBLE) {
                         const st = game.crumbleMap[`${c},${r}`];
