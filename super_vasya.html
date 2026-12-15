@@ -477,12 +477,13 @@
                 max-width: 100%;
                 gap: 8px;
                 height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 14px);
-                justify-content: space-between;
+                justify-content: flex-start;
             }
             .hud-bar,
             body.wide-mode .hud-bar {
                 padding: 7px 10px;
                 gap: 7px;
+                flex-shrink: 0;
             }
             .hud-stats {
                 gap: 6px;
@@ -509,11 +510,12 @@
             }
             .canvas-wrapper,
             body.wide-mode .canvas-wrapper {
-                width: min(100%, calc((100dvh - 205px) * 800 / 480));
+                width: min(100%, calc((100dvh - 230px) * 800 / 480));
                 height: auto;
                 max-height: none;
                 border-width: 3px;
-                margin: auto 0;
+                flex-shrink: 0;
+                margin: 0 auto;
             }
             .overlay {
                 position: fixed;
@@ -546,7 +548,18 @@
             }
             .touch-controls {
                 display: flex;
-                padding-bottom: max(2px, env(safe-area-inset-bottom));
+                flex: 1 1 auto;
+                min-height: 88px;
+                align-items: center;
+                justify-content: space-between;
+                background: linear-gradient(180deg, #171b2d 0%, #0e111e 100%);
+                border: 3px solid var(--border-color);
+                border-radius: 16px;
+                padding: 10px 14px;
+                box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.45);
+            }
+            .touch-btn.fire-btn:not(.is-ready) {
+                opacity: 0.4;
             }
             .hud-label { font-size: 7px; }
             .hud-value { font-size: 10px; }
@@ -555,47 +568,64 @@
         }
 
         @media (max-width: 420px) {
+            .touch-controls {
+                padding: 8px 10px;
+            }
             .touch-group {
                 gap: 6px;
             }
             .touch-btn {
-                width: 50px;
-                height: 52px;
-                font-size: 16px;
-                border-radius: 13px;
+                width: 52px;
+                height: 54px;
+                font-size: 17px;
+                border-radius: 14px;
             }
             .touch-btn.fire-btn,
             .touch-btn.sprint-btn {
-                width: 46px;
-                height: 46px;
+                width: 48px;
+                height: 48px;
                 font-size: 9px;
             }
             .touch-btn.fire-btn {
-                font-size: 15px;
+                font-size: 16px;
             }
             .touch-btn.jump-btn {
-                width: 62px;
-                height: 62px;
-                font-size: 9px;
+                width: 64px;
+                height: 64px;
+                font-size: 20px;
             }
         }
 
-        /* Горизонтальный режим на Android и iPhone */
-        @media (max-height: 520px) and (pointer: coarse), (max-height: 520px) and (hover: none) {
+        /* Полноэкранный широкоформатный режим в горизонтальной ориентации на телефонах */
+        @media (max-height: 540px) and (pointer: coarse), (max-height: 540px) and (hover: none) {
             body,
             body.wide-mode {
-                padding: 4px max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+                padding: 0;
+                background: #000;
             }
             .game-shell,
             body.wide-mode .game-shell {
-                gap: 4px;
-                height: calc(100dvh - 8px);
-                justify-content: flex-start;
+                width: 100vw;
+                height: 100dvh;
+                max-width: 100vw;
+                gap: 0;
+                position: relative;
             }
             .hud-bar,
             body.wide-mode .hud-bar {
-                padding: 4px 10px;
+                position: fixed;
+                top: max(6px, env(safe-area-inset-top));
+                left: max(10px, env(safe-area-inset-left));
+                right: max(10px, env(safe-area-inset-right));
+                width: auto;
+                padding: 5px 10px;
                 flex-wrap: nowrap;
+                background: rgba(14, 17, 30, 0.68);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border: 2px solid rgba(255, 255, 255, 0.16);
+                border-radius: 10px;
+                z-index: 20;
             }
             .hud-stats {
                 width: auto;
@@ -608,39 +638,64 @@
             .hud-actions .retro-btn {
                 flex: 0 0 auto;
                 padding: 5px 8px;
+                font-size: 8px;
             }
             .canvas-wrapper,
             body.wide-mode .canvas-wrapper {
-                width: min(100%, calc((100dvh - 58px) * 800 / 480));
-                height: auto;
-                max-height: none;
-                margin: auto;
+                width: 100%;
+                height: 100%;
+                aspect-ratio: auto;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
+                margin: 0;
+            }
+            canvas {
+                object-fit: cover;
             }
             .touch-controls {
                 position: fixed;
-                left: max(10px, env(safe-area-inset-left));
-                right: max(10px, env(safe-area-inset-right));
-                bottom: max(8px, env(safe-area-inset-bottom));
+                left: max(12px, env(safe-area-inset-left));
+                right: max(12px, env(safe-area-inset-right));
+                bottom: max(12px, env(safe-area-inset-bottom));
                 width: auto;
+                flex: none;
+                min-height: 0;
+                background: none;
+                border: 0;
+                box-shadow: none;
                 z-index: 20;
                 pointer-events: none;
                 padding: 0;
             }
             .touch-btn {
                 pointer-events: auto;
-                opacity: 0.78;
-                width: 50px;
-                height: 50px;
+                background: rgba(15, 20, 36, 0.62);
+                border: 2px solid rgba(255, 255, 255, 0.28);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+                width: 54px;
+                height: 54px;
+                font-size: 18px;
             }
-            .touch-btn.fire-btn,
+            .touch-btn.fire-btn {
+                background: rgba(234, 88, 12, 0.78);
+                width: 48px;
+                height: 48px;
+                font-size: 17px;
+            }
             .touch-btn.sprint-btn {
-                width: 46px;
-                height: 46px;
+                background: rgba(217, 159, 0, 0.78);
+                width: 48px;
+                height: 48px;
+                font-size: 9px;
             }
             .touch-btn.jump-btn {
-                width: 58px;
-                height: 58px;
-                font-size: 9px;
+                background: rgba(220, 38, 38, 0.82);
+                width: 64px;
+                height: 64px;
+                font-size: 22px;
             }
         }
     </style>
@@ -771,7 +826,7 @@
             <div class="touch-group">
                 <button class="touch-btn fire-btn" id="touchFire" title="Вогняна куля">🔥</button>
                 <button class="touch-btn sprint-btn" id="touchSprint">БІГ</button>
-                <button class="touch-btn jump-btn" id="touchJump">СТРИБОК</button>
+                <button class="touch-btn jump-btn" id="touchJump" aria-label="Стрибок">▲</button>
             </div>
         </section>
 
@@ -934,11 +989,34 @@
         // 2. КОНСТАНТЫ И НАСТРОЙКИ ИГРЫ
         // =========================================================================
         const canvas = document.getElementById('gameCanvas');
+        const canvasWrapper = canvas.parentElement;
         const ctx = canvas.getContext('2d');
-        const VIEW_W = 800;
+        let VIEW_W = 800;
         const VIEW_H = 480;
         const TILE = 32;
         const ROWS = 15; // 15 * 32 = 480px
+
+        function syncCanvasViewport() {
+            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches;
+            const isMobileLandscape = isTouchDevice && window.innerHeight <= 540 && window.innerWidth > window.innerHeight;
+            let nextW = 800;
+            if (isMobileLandscape && canvasWrapper) {
+                const rect = canvasWrapper.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                    nextW = Math.max(760, Math.min(1180, Math.round(VIEW_H * (rect.width / rect.height))));
+                }
+            }
+            if (VIEW_W !== nextW || canvas.width !== nextW) {
+                VIEW_W = nextW;
+                canvas.width = VIEW_W;
+                canvas.height = VIEW_H;
+            }
+        }
+        window.addEventListener('resize', syncCanvasViewport);
+        window.addEventListener('orientationchange', () => setTimeout(syncCanvasViewport, 120));
+        if (window.ResizeObserver && canvasWrapper) {
+            new ResizeObserver(syncCanvasViewport).observe(canvasWrapper);
+        }
 
         // Типы тайлов карты
         const T = {
@@ -1800,6 +1878,8 @@
             elLevel.textContent = game.level ? game.level.id : '1-1';
             elLives.textContent = '♥ ' + game.lives;
             elTime.textContent = String(Math.max(0, Math.ceil(game.timeLeft))).padStart(3, '0');
+            const fireBtn = document.getElementById('touchFire');
+            if (fireBtn) fireBtn.classList.toggle('is-ready', player.hasFire);
         }
 
         function addScore(pts, x, y, label = null) {
@@ -2112,6 +2192,7 @@
                 player.hasFire = false;
                 player.invulnTimer = 2.0;
                 sfx.hurt();
+                updateHUD();
             } else if (player.isBig) {
                 player.isBig = false;
                 player.y += 16;
@@ -4057,6 +4138,7 @@
         });
 
         // Инициализация стартового экрана и запуск цикла
+        syncCanvasViewport();
         loadLevel(0, false);
         showOverlay('start');
 
