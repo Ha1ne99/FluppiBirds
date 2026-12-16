@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0d14">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
     <title>Супер Вася — Класичний Платформер</title>
     <!-- Пиксельный шрифт с поддержкой кириллицы -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -441,52 +444,102 @@
             text-align: center;
         }
 
-        /* Режим почти на весь экран */
+        /* Повноекранний режим без рамок (на ПК і телефонах) */
         body.wide-mode {
-            padding: 6px 10px;
+            padding: 0;
+            margin: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: #000;
             justify-content: flex-start;
         }
 
         body.wide-mode .game-shell {
-            max-width: min(98vw, 1520px);
-            gap: 6px;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            max-width: none;
+            gap: 0;
+            position: relative;
         }
 
         body.wide-mode .hud-bar {
-            padding: 7px 12px;
+            position: fixed;
+            top: max(8px, env(safe-area-inset-top));
+            left: max(10px, env(safe-area-inset-left));
+            right: max(10px, env(safe-area-inset-right));
+            width: auto;
+            padding: 6px 12px;
+            flex-wrap: nowrap;
+            background: rgba(14, 17, 30, 0.62);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            z-index: 20;
         }
 
         body.wide-mode .canvas-wrapper {
-            width: min(98vw, calc((100dvh - 96px) * 800 / 480));
-            height: auto;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            max-width: none;
+            max-height: none;
+            aspect-ratio: auto;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            margin: 0;
+        }
+
+        body.wide-mode canvas {
+            object-fit: fill;
         }
 
         body.wide-mode .footer-hint {
             display: none;
         }
 
-        @media (max-width: 768px), (pointer: coarse), (hover: none) {
-            body,
-            body.wide-mode {
-                justify-content: flex-start;
-                padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+        @media (max-width: 900px), (pointer: coarse), (hover: none) {
+            body {
+                padding: 0;
+                margin: 0;
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
                 overflow: hidden;
-            }
-            .game-shell,
-            body.wide-mode .game-shell {
-                max-width: 100%;
-                gap: 8px;
-                height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 14px);
+                background: #000;
                 justify-content: flex-start;
             }
-            .hud-bar,
-            body.wide-mode .hud-bar {
-                padding: 7px 10px;
-                gap: 7px;
-                flex-shrink: 0;
+            .game-shell {
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                max-width: none;
+                gap: 0;
+                position: relative;
+            }
+            .hud-bar {
+                position: fixed;
+                top: max(6px, env(safe-area-inset-top));
+                left: max(8px, env(safe-area-inset-left));
+                right: max(8px, env(safe-area-inset-right));
+                width: auto;
+                padding: 6px 10px;
+                gap: 6px;
+                background: rgba(14, 17, 30, 0.62);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                border: 1.5px solid rgba(255, 255, 255, 0.16);
+                border-radius: 12px;
+                z-index: 20;
             }
             .hud-stats {
-                gap: 6px;
+                gap: 8px;
                 width: 100%;
                 justify-content: space-between;
                 flex-wrap: nowrap;
@@ -499,23 +552,32 @@
                 width: 100%;
                 justify-content: space-between;
                 flex-wrap: nowrap;
-                gap: 6px;
+                gap: 5px;
             }
             .hud-actions .retro-btn {
                 flex: 1 1 0;
                 min-width: 0;
-                padding: 7px 4px;
+                padding: 6px 4px;
                 font-size: 8px;
                 white-space: nowrap;
+                text-align: center;
             }
-            .canvas-wrapper,
-            body.wide-mode .canvas-wrapper {
-                width: min(100%, calc((100dvh - 230px) * 800 / 480));
-                height: auto;
+            .canvas-wrapper {
+                position: fixed;
+                inset: 0;
+                width: 100vw;
+                height: 100vh;
+                height: 100dvh;
+                max-width: none;
                 max-height: none;
-                border-width: 3px;
-                flex-shrink: 0;
-                margin: 0 auto;
+                aspect-ratio: auto;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none;
+                margin: 0;
+            }
+            canvas {
+                object-fit: fill;
             }
             .overlay {
                 position: fixed;
@@ -548,29 +610,47 @@
             }
             .touch-controls {
                 display: flex;
-                flex: 1 1 auto;
-                min-height: 88px;
-                align-items: center;
+                position: fixed;
+                left: max(10px, env(safe-area-inset-left));
+                right: max(10px, env(safe-area-inset-right));
+                bottom: max(12px, env(safe-area-inset-bottom));
+                width: auto;
+                min-height: 0;
+                align-items: flex-end;
                 justify-content: space-between;
-                background: linear-gradient(180deg, #171b2d 0%, #0e111e 100%);
-                border: 3px solid var(--border-color);
-                border-radius: 16px;
-                padding: 10px 14px;
-                box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.45);
+                background: none;
+                border: 0;
+                box-shadow: none;
+                z-index: 20;
+                pointer-events: none;
+                padding: 0;
+            }
+            .touch-btn {
+                pointer-events: auto;
+                background: rgba(15, 20, 36, 0.58);
+                border: 2px solid rgba(255, 255, 255, 0.28);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+            }
+            .touch-btn.fire-btn {
+                background: rgba(234, 88, 12, 0.78);
             }
             .touch-btn.fire-btn:not(.is-ready) {
                 opacity: 0.4;
             }
+            .touch-btn.sprint-btn {
+                background: rgba(217, 159, 0, 0.78);
+            }
+            .touch-btn.jump-btn {
+                background: rgba(220, 38, 38, 0.82);
+            }
             .hud-label { font-size: 7px; }
             .hud-value { font-size: 10px; }
             .retro-btn { font-size: 9px; padding: 8px 9px; }
-            #btnWide { display: none; }
         }
 
         @media (max-width: 420px) {
-            .touch-controls {
-                padding: 8px 10px;
-            }
             .touch-group {
                 gap: 6px;
             }
@@ -596,36 +676,12 @@
             }
         }
 
-        /* Полноэкранный широкоформатный режим в горизонтальной ориентации на телефонах */
+        /* Компактний HUD у горизонтальній орієнтації на телефонах */
         @media (max-height: 540px) and (pointer: coarse), (max-height: 540px) and (hover: none) {
-            body,
-            body.wide-mode {
-                padding: 0;
-                background: #000;
-            }
-            .game-shell,
-            body.wide-mode .game-shell {
-                width: 100vw;
-                height: 100dvh;
-                max-width: 100vw;
-                gap: 0;
-                position: relative;
-            }
             .hud-bar,
             body.wide-mode .hud-bar {
-                position: fixed;
-                top: max(6px, env(safe-area-inset-top));
-                left: max(10px, env(safe-area-inset-left));
-                right: max(10px, env(safe-area-inset-right));
-                width: auto;
                 padding: 5px 10px;
                 flex-wrap: nowrap;
-                background: rgba(14, 17, 30, 0.68);
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-                border: 2px solid rgba(255, 255, 255, 0.16);
-                border-radius: 10px;
-                z-index: 20;
             }
             .hud-stats {
                 width: auto;
@@ -640,59 +696,22 @@
                 padding: 5px 8px;
                 font-size: 8px;
             }
-            .canvas-wrapper,
-            body.wide-mode .canvas-wrapper {
-                width: 100%;
-                height: 100%;
-                aspect-ratio: auto;
-                border: 0;
-                border-radius: 0;
-                box-shadow: none;
-                margin: 0;
-            }
-            canvas {
-                object-fit: cover;
-            }
-            .touch-controls {
-                position: fixed;
-                left: max(12px, env(safe-area-inset-left));
-                right: max(12px, env(safe-area-inset-right));
-                bottom: max(12px, env(safe-area-inset-bottom));
-                width: auto;
-                flex: none;
-                min-height: 0;
-                background: none;
-                border: 0;
-                box-shadow: none;
-                z-index: 20;
-                pointer-events: none;
-                padding: 0;
-            }
             .touch-btn {
-                pointer-events: auto;
-                background: rgba(15, 20, 36, 0.62);
-                border: 2px solid rgba(255, 255, 255, 0.28);
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-                backdrop-filter: blur(4px);
-                -webkit-backdrop-filter: blur(4px);
                 width: 54px;
                 height: 54px;
                 font-size: 18px;
             }
             .touch-btn.fire-btn {
-                background: rgba(234, 88, 12, 0.78);
                 width: 48px;
                 height: 48px;
                 font-size: 17px;
             }
             .touch-btn.sprint-btn {
-                background: rgba(217, 159, 0, 0.78);
                 width: 48px;
                 height: 48px;
                 font-size: 9px;
             }
             .touch-btn.jump-btn {
-                background: rgba(220, 38, 38, 0.82);
                 width: 64px;
                 height: 64px;
                 font-size: 22px;
@@ -991,23 +1010,38 @@
         const canvas = document.getElementById('gameCanvas');
         const canvasWrapper = canvas.parentElement;
         const ctx = canvas.getContext('2d');
-        let VIEW_W = 800;
-        const VIEW_H = 480;
         const TILE = 32;
         const ROWS = 15; // 15 * 32 = 480px
+        const WORLD_H = ROWS * TILE;
+        let VIEW_W = 800;
+        let VIEW_H = WORLD_H;
+        let worldOffsetY = 0;
 
         function syncCanvasViewport() {
-            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches;
-            const isMobileLandscape = isTouchDevice && window.innerHeight <= 540 && window.innerWidth > window.innerHeight;
+            const isTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches || window.innerWidth <= 900;
+            const isFullViewport = isTouchDevice || document.body.classList.contains('wide-mode');
             let nextW = 800;
-            if (isMobileLandscape && canvasWrapper) {
+            let nextH = WORLD_H;
+            let nextOffsetY = 0;
+            if (isFullViewport && canvasWrapper) {
                 const rect = canvasWrapper.getBoundingClientRect();
                 if (rect.width > 0 && rect.height > 0) {
-                    nextW = Math.max(760, Math.min(1180, Math.round(VIEW_H * (rect.width / rect.height))));
+                    const aspect = rect.width / rect.height;
+                    if (aspect >= 1) {
+                        nextH = WORLD_H;
+                        nextW = Math.max(640, Math.min(1600, Math.round(WORLD_H * aspect)));
+                        nextOffsetY = 0;
+                    } else {
+                        nextW = 540;
+                        nextH = Math.max(WORLD_H, Math.min(1400, Math.round(nextW / aspect)));
+                        nextOffsetY = Math.round((nextH - WORLD_H) * 0.44);
+                    }
                 }
             }
-            if (VIEW_W !== nextW || canvas.width !== nextW) {
+            worldOffsetY = nextOffsetY;
+            if (VIEW_W !== nextW || VIEW_H !== nextH || canvas.width !== nextW || canvas.height !== nextH) {
                 VIEW_W = nextW;
+                VIEW_H = nextH;
                 canvas.width = VIEW_W;
                 canvas.height = VIEW_H;
             }
@@ -2405,7 +2439,7 @@
             }
 
             // Падение в пропасть
-            if (player.y > VIEW_H + 40) {
+            if (player.y > WORLD_H + 40) {
                 killPlayer();
                 return;
             }
@@ -2531,7 +2565,7 @@
                         break;
                     }
                 }
-                if (hit || fb.y > VIEW_H + 30) {
+                if (hit || fb.y > WORLD_H + 30) {
                     game.playerFireballs.splice(i, 1);
                 }
             }
@@ -2585,7 +2619,7 @@
                     }
 
                     // Падение врага в яму/лаву
-                    if (e.y > VIEW_H + 40 || getTile(c1, botRow) === T.LAVA) {
+                    if (e.y > WORLD_H + 40 || getTile(c1, botRow) === T.LAVA) {
                         e.alive = false;
                         continue;
                     }
@@ -2870,8 +2904,11 @@
         // =========================================================================
         function drawBackground() {
             const theme = game.level ? game.level.theme : 'overworld';
+            const horizonY = worldOffsetY + WORLD_H;
+            const groundY = 13 * TILE + worldOffsetY;
+            const skyAnchor = Math.max(46, Math.round(worldOffsetY * 0.55) + 56);
             if (theme === 'overworld' || theme === 'sky') {
-                const sky = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+                const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
                 sky.addColorStop(0, theme === 'sky' ? '#1d4ed8' : '#3b82f6');
                 sky.addColorStop(1, theme === 'sky' ? '#bae6fd' : '#a5d8ff');
                 ctx.fillStyle = sky;
@@ -2880,19 +2917,19 @@
                 // Солнце
                 ctx.fillStyle = 'rgba(253, 224, 71, 0.9)';
                 ctx.beginPath();
-                ctx.arc(VIEW_W - 95, 72, 30, 0, Math.PI * 2);
+                ctx.arc(VIEW_W - 95, skyAnchor + 16, 30, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.fillStyle = 'rgba(253, 224, 71, 0.22)';
                 ctx.beginPath();
-                ctx.arc(VIEW_W - 95, 72, 44, 0, Math.PI * 2);
+                ctx.arc(VIEW_W - 95, skyAnchor + 16, 44, 0, Math.PI * 2);
                 ctx.fill();
 
                 // Облака с параллаксом
                 const cloudOffset = game.cameraX * 0.25;
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-                for (let i = 0; i < 12; i++) {
+                for (let i = 0; i < 14; i++) {
                     const cx = ((i * 260 - cloudOffset) % (VIEW_W + 300) + (VIEW_W + 300)) % (VIEW_W + 300) - 120;
-                    const cy = 54 + (i % 3) * 40;
+                    const cy = skyAnchor + (i % 3) * 40;
                     ctx.beginPath();
                     ctx.arc(cx, cy, 20, 0, Math.PI * 2);
                     ctx.arc(cx + 20, cy - 8, 24, 0, Math.PI * 2);
@@ -2902,22 +2939,22 @@
 
                 if (theme === 'overworld') {
                     const hillOffset = game.cameraX * 0.45;
-                    for (let i = 0; i < 10; i++) {
+                    for (let i = 0; i < 12; i++) {
                         const hx = ((i * 340 - hillOffset) % (VIEW_W + 400) + (VIEW_W + 400)) % (VIEW_W + 400) - 160;
                         ctx.fillStyle = '#2f8f3e';
                         ctx.beginPath();
-                        ctx.arc(hx + 70, 13 * TILE, 82, Math.PI, 0);
+                        ctx.arc(hx + 70, groundY, 82, Math.PI, 0);
                         ctx.fill();
                         ctx.fillStyle = '#3eb550';
                         ctx.beginPath();
-                        ctx.arc(hx + 70, 13 * TILE, 64, Math.PI, 0);
+                        ctx.arc(hx + 70, groundY, 64, Math.PI, 0);
                         ctx.fill();
                     }
                 } else {
                     // Далёкие облачные хребты внизу для Небесных вершин
                     const mistOffset = game.cameraX * 0.35;
                     ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-                    for (let i = 0; i < 14; i++) {
+                    for (let i = 0; i < 16; i++) {
                         const mx = ((i * 180 - mistOffset) % (VIEW_W + 240) + (VIEW_W + 240)) % (VIEW_W + 240) - 100;
                         ctx.beginPath();
                         ctx.arc(mx, VIEW_H - 10, 56, Math.PI, 0);
@@ -2934,29 +2971,29 @@
 
                 // Заснеженные горы
                 const mOffset = game.cameraX * 0.3;
-                for (let i = 0; i < 10; i++) {
+                for (let i = 0; i < 12; i++) {
                     const mx = ((i * 260 - mOffset) % (VIEW_W + 320) + (VIEW_W + 320)) % (VIEW_W + 320) - 140;
                     ctx.fillStyle = '#3b82f6';
                     ctx.beginPath();
-                    ctx.moveTo(mx, 13 * TILE);
-                    ctx.lineTo(mx + 95, 190);
-                    ctx.lineTo(mx + 190, 13 * TILE);
+                    ctx.moveTo(mx, groundY);
+                    ctx.lineTo(mx + 95, groundY - 226);
+                    ctx.lineTo(mx + 190, groundY);
                     ctx.closePath();
                     ctx.fill();
 
                     ctx.fillStyle = '#f0f9ff';
                     ctx.beginPath();
-                    ctx.moveTo(mx + 95, 190);
-                    ctx.lineTo(mx + 62, 265);
-                    ctx.lineTo(mx + 95, 252);
-                    ctx.lineTo(mx + 128, 265);
+                    ctx.moveTo(mx + 95, groundY - 226);
+                    ctx.lineTo(mx + 62, groundY - 151);
+                    ctx.lineTo(mx + 95, groundY - 164);
+                    ctx.lineTo(mx + 128, groundY - 151);
                     ctx.closePath();
                     ctx.fill();
                 }
 
                 // Снежинки
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-                for (let i = 0; i < 28; i++) {
+                for (let i = 0; i < 36; i++) {
                     const sx = (i * 73 + game.animTime * 22 + Math.sin(game.animTime + i) * 14) % VIEW_W;
                     const sy = (i * 59 + game.animTime * 48) % VIEW_H;
                     ctx.fillRect(sx, sy, 3, 3);
@@ -2969,38 +3006,38 @@
                 ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 
                 // Звёзды и луна
-                for (let i = 0; i < 36; i++) {
+                for (let i = 0; i < 48; i++) {
                     const sx = (i * 113 + 37) % VIEW_W;
-                    const sy = (i * 67 + 19) % 240;
+                    const sy = (i * 67 + 19) % (worldOffsetY + 240);
                     const alpha = 0.4 + 0.5 * Math.abs(Math.sin(game.animTime * 2 + i));
                     ctx.fillStyle = `rgba(255, 255, 224, ${alpha.toFixed(2)})`;
                     ctx.fillRect(sx, sy, 2, 2);
                 }
                 ctx.fillStyle = '#fef08a';
                 ctx.beginPath();
-                ctx.arc(VIEW_W - 105, 75, 24, 0, Math.PI * 2);
+                ctx.arc(VIEW_W - 105, skyAnchor + 19, 24, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.fillStyle = '#0c1330';
                 ctx.beginPath();
-                ctx.arc(VIEW_W - 95, 69, 21, 0, Math.PI * 2);
+                ctx.arc(VIEW_W - 95, skyAnchor + 13, 21, 0, Math.PI * 2);
                 ctx.fill();
 
                 // Силуэты ёлок и светлячки
                 const tOffset = game.cameraX * 0.4;
                 ctx.fillStyle = '#0f2430';
-                for (let i = 0; i < 16; i++) {
+                for (let i = 0; i < 18; i++) {
                     const tx = ((i * 150 - tOffset) % (VIEW_W + 200) + (VIEW_W + 200)) % (VIEW_W + 200) - 80;
                     ctx.beginPath();
-                    ctx.moveTo(tx, 13 * TILE);
-                    ctx.lineTo(tx + 35, 260 + (i % 3) * 20);
-                    ctx.lineTo(tx + 70, 13 * TILE);
+                    ctx.moveTo(tx, groundY);
+                    ctx.lineTo(tx + 35, groundY - 156 + (i % 3) * 20);
+                    ctx.lineTo(tx + 70, groundY);
                     ctx.closePath();
                     ctx.fill();
                 }
                 ctx.fillStyle = 'rgba(163, 230, 53, 0.85)';
-                for (let i = 0; i < 14; i++) {
+                for (let i = 0; i < 16; i++) {
                     const fx = ((i * 130 - game.cameraX * 0.6 + Math.sin(game.animTime * 2 + i) * 20) % VIEW_W + VIEW_W) % VIEW_W;
-                    const fy = 260 + (i % 4) * 34 + Math.cos(game.animTime * 3 + i) * 10;
+                    const fy = groundY - 156 + (i % 4) * 34 + Math.cos(game.animTime * 3 + i) * 10;
                     ctx.fillRect(fx, fy, 3, 3);
                 }
             } else if (theme === 'underground') {
@@ -3013,9 +3050,9 @@
                 // Фоновые каменные колонны пещеры
                 const cOffset = game.cameraX * 0.3;
                 ctx.fillStyle = 'rgba(30, 41, 82, 0.35)';
-                for (let i = 0; i < 12; i++) {
+                for (let i = 0; i < 14; i++) {
                     const cx = ((i * 220 - cOffset) % (VIEW_W + 240) + (VIEW_W + 240)) % (VIEW_W + 240) - 80;
-                    ctx.fillRect(cx, 64, 34, VIEW_H - 128);
+                    ctx.fillRect(cx, 0, 34, VIEW_H);
                 }
             } else {
                 const grad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
@@ -3026,18 +3063,18 @@
 
                 // Факелы крепости на фоне
                 const tOffset = game.cameraX * 0.5;
-                for (let i = 0; i < 10; i++) {
+                for (let i = 0; i < 12; i++) {
                     const tx = ((i * 240 - tOffset) % (VIEW_W + 260) + (VIEW_W + 260)) % (VIEW_W + 260) - 60;
                     ctx.fillStyle = '#4b5563';
-                    ctx.fillRect(tx, 210, 6, 22);
+                    ctx.fillRect(tx, 210 + worldOffsetY, 6, 22);
                     const flicker = Math.sin(game.animTime * 14 + i) * 2;
                     ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
                     ctx.beginPath();
-                    ctx.arc(tx + 3, 204, 18 + flicker, 0, Math.PI * 2);
+                    ctx.arc(tx + 3, 204 + worldOffsetY, 18 + flicker, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.fillStyle = '#fbbf24';
                     ctx.beginPath();
-                    ctx.arc(tx + 3, 204, 6 + flicker * 0.4, 0, Math.PI * 2);
+                    ctx.arc(tx + 3, 204 + worldOffsetY, 6 + flicker * 0.4, 0, Math.PI * 2);
                     ctx.fill();
                 }
             }
@@ -3960,7 +3997,27 @@
             if (!game.level) return;
 
             ctx.save();
-            ctx.translate(-Math.round(game.cameraX), 0);
+            ctx.translate(-Math.round(game.cameraX), worldOffsetY);
+
+            // Продовжуємо глибоку землю/лаву нижче WORLD_H у вертикальному режимі
+            const extraBottom = VIEW_H - worldOffsetY - WORLD_H;
+            if (extraBottom > 0) {
+                const startCol = Math.max(0, Math.floor(game.cameraX / TILE));
+                const endCol = Math.min(game.level.cols - 1, Math.ceil((game.cameraX + VIEW_W) / TILE));
+                const botRow = ROWS - 1;
+                const theme = game.level.theme;
+                const deepColor = theme === 'ice' ? '#075985' : theme === 'underground' ? '#1e293b' : theme === 'castle' ? '#1f2937' : '#522914';
+                for (let c = startCol; c <= endCol; c++) {
+                    const bt = game.level.grid[botRow][c];
+                    if (bt === T.GROUND) {
+                        ctx.fillStyle = deepColor;
+                        ctx.fillRect(c * TILE, WORLD_H, TILE + 1, extraBottom + 2);
+                    } else if (bt === T.LAVA) {
+                        ctx.fillStyle = '#ea580c';
+                        ctx.fillRect(c * TILE, WORLD_H, TILE + 1, extraBottom + 2);
+                    }
+                }
+            }
 
             drawTiles();
             drawFlagAndCastle();
@@ -4026,20 +4083,47 @@
         const btnWide = document.getElementById('btnWide');
         function setWideMode(enabled) {
             document.body.classList.toggle('wide-mode', enabled);
-            btnWide.textContent = enabled ? '🗗 ЗВИЧАЙНИЙ' : '⛶ ЕКРАН';
-            btnWide.classList.toggle('gold', enabled);
+            const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            btnWide.textContent = isFs ? '🗗 ВИЙТИ' : '⛶ ЕКРАН';
+            btnWide.classList.toggle('gold', enabled || isFs);
             try {
                 localStorage.setItem(WIDE_STORAGE_KEY, enabled ? '1' : '0');
             } catch (e) {}
+            syncCanvasViewport();
+        }
+        function toggleFullscreenMode() {
+            const root = document.documentElement;
+            const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+            if (fsEl) {
+                const exit = document.exitFullscreen || document.webkitExitFullscreen;
+                if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+                setWideMode(true);
+                return;
+            }
+            const req = root.requestFullscreen || root.webkitRequestFullscreen;
+            if (req) {
+                setWideMode(true);
+                try {
+                    const res = req.call(root, { navigationUI: 'hide' });
+                    if (res && typeof res.catch === 'function') {
+                        res.catch(() => setWideMode(!document.body.classList.contains('wide-mode')));
+                    }
+                } catch (err) {
+                    setWideMode(!document.body.classList.contains('wide-mode'));
+                }
+            } else {
+                setWideMode(!document.body.classList.contains('wide-mode'));
+            }
         }
         try {
-            if (localStorage.getItem(WIDE_STORAGE_KEY) === '1') {
-                setWideMode(true);
-            }
-        } catch (e) {}
-        btnWide.addEventListener('click', () => {
-            setWideMode(!document.body.classList.contains('wide-mode'));
-        });
+            const savedWide = localStorage.getItem(WIDE_STORAGE_KEY);
+            setWideMode(savedWide !== '0');
+        } catch (e) {
+            setWideMode(true);
+        }
+        btnWide.addEventListener('click', toggleFullscreenMode);
+        document.addEventListener('fullscreenchange', () => setWideMode(document.body.classList.contains('wide-mode')));
+        document.addEventListener('webkitfullscreenchange', () => setWideMode(document.body.classList.contains('wide-mode')));
 
         renderLevelButtons();
 
@@ -4124,7 +4208,7 @@
                 input.jump = true;
             }
             if (e.code === 'KeyP' || e.code === 'Escape') togglePause();
-            if (e.code === 'KeyF') setWideMode(!document.body.classList.contains('wide-mode'));
+            if (e.code === 'KeyF') toggleFullscreenMode();
             if (e.code === 'KeyR' && (game.state === 'playing' || game.state === 'paused')) {
                 startLevelWithTransition(game.levelIndex, false, false);
             }

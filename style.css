@@ -34,7 +34,7 @@ body {
   font-family: "Press Start 2P", "Courier New", monospace;
   display: flex;
   justify-content: center;
-  padding: max(24px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   user-select: none;
   -webkit-user-select: none;
   overflow-x: hidden;
@@ -108,10 +108,12 @@ body {
 }
 
 .container {
-  width: min(100%, 880px);
+  width: min(100%, 1320px);
+  min-height: calc(100dvh - 48px);
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  justify-content: space-between;
+  gap: 28px;
   position: relative;
   z-index: 2;
 }
@@ -386,12 +388,18 @@ h1 {
   font-weight: 700;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   body {
-    padding: 20px 12px 30px;
+    padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  .container {
+    min-height: calc(100dvh - 28px);
+    gap: 18px;
   }
 
   .games-grid {
-    gap: 22px;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
